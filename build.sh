@@ -12,10 +12,41 @@ work=$(mktemp -d)
 die() { echo "guest-test: $*" >&2; exit 1; }
 # without the runner's CMake in /usr/local/bin and its compiler settings
 clean() { env -i HOME="$HOME" CI=true PERL_USE_UNSAFE_INC=1 PATH=/usr/sbin:/usr/bin:/sbin:/bin "$@"; }
+failed() { # <log>
+	grep -nE 'error:|\*\*\*' "$1" | tail -30 || :
+	tail -25 "$1"
+	die "failed, see logs/${1##*/}"
+}
 logged() { # <name> <command>...
 	local log=$out/logs/$1.log
 	shift
-	"$@" > "$log" 2>&1 || { grep -nE 'error:|\*\*\*' "$log" | tail -30 || :; tail -25 "$log"; die "failed, see logs/${log##*/}"; }
+	"$@" > "$log" 2>&1 || failed "$log"
+}
+# Some CMakeLists link a library without declaring the dependency, which only a full build hides. ld64
+# names the file it lacks in the build tree: build the directory that makes it, then try again.
+build_dir() { # <log name> <directory in the build tree> [depth]
+	local depth=${3:-0} round=0 log missing previous='' paths path dir i
+	while log=$out/logs/make-$1-$round.log; ! clean make -C "$build/$2" -j"$(nproc)" > "$log" 2>&1; do
+		missing=$(sed -n "s#.*ignoring -dylib_file option, file not found: $build/\([^ ]*\).*#\1#p" "$log" | sort -u)
+		# the warning alone also comes with links that succeed
+		grep -q 'ld: file not found: ' "$log" && [[ -n $missing && $missing != "$previous" ]] && ((round < 8)) || failed "$log"
+		((depth < 6)) || die "missing libraries nest too deep, probably a cycle, at $2: see logs/${log##*/}"
+		previous=$missing
+		round=$((round + 1))
+		mapfile -t paths <<< "$missing"
+		for i in "${!paths[@]}"; do
+			path=${paths[i]} dir=${paths[i]}
+			while [[ $dir == */* ]]; do
+				dir=${dir%/*}
+				[[ ! -f $build/$dir/Makefile ]] || break
+			done
+			# these build nearly everything
+			case $dir in src | src/external | src/frameworks | src/private-frameworks) dir=none ;; esac
+			[[ -f $build/$dir/Makefile ]] || die "no directory of its own builds $path"
+			echo "make-$1 round $round: $2 lacks $path, building $dir"
+			build_dir "$1.$round.$i" "$dir" $((depth + 1))
+		done
+	done
 }
 
 mkdir -p "$out/logs"
@@ -45,7 +76,7 @@ if [[ -s $out/build ]]; then
 	while read -r dir <&3; do
 		n=$((n + 1))
 		[[ -f $build/$dir/Makefile ]] || die "$dir has no Makefile in the build tree"
-		logged "make-$n" clean make -C "$build/$dir" -j"$(nproc)"
+		build_dir "$n" "$dir"
 		logged "install-$n" clean DESTDIR="$work/stage$n" cmake --install "$build/$dir"
 		[[ -d $work/stage$n && -n $(find "$work/stage$n" ! -type d -print -quit) ]] || die "$dir installs nothing"
 		cp -a "$work/stage$n/." "$work/overlay/"
