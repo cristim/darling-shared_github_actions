@@ -60,6 +60,8 @@ if [[ $arm64 ]]; then
 	compiler=$(clang++ --version | sha256sum | cut -c1-12)
 	fex_build=$fex_cache/$compiler
 	if [[ ! -e $fex_build/complete ]]; then
+		# the script looks for its fmt in lib, but it lands in lib64 on Fedora
+		mkdir -p "$fex_build/fmt-prefix/lib"; ln -sfn lib "$fex_build/fmt-prefix/lib64"
 		"$src/tests/mldr/build-fex-for-shim.sh" "$fex_src" "$fex_build"
 		# fmt goes into the shim: the headers are FEX's (12.x), which a distribution's libfmt need
 		# not match, and nothing installs or finds the shared copy the script above builds
@@ -67,11 +69,11 @@ if [[ $arm64 ]]; then
 			-DCMAKE_C_COMPILER=clang -DCMAKE_CXX_COMPILER=clang++ -DBUILD_SHARED_LIBS=OFF \
 			-DCMAKE_POSITION_INDEPENDENT_CODE=ON -DFMT_TEST=OFF -DFMT_DOC=OFF
 		cmake --build "$fex_build/fmt-static" -j "$(nproc)"
+		# CMake takes FEX's cache on trust; this checks that it was built with preserve_all, among others
+		FEXCORE_SOURCE_DIR=$fex_src FEXCORE_BUILD_DIR=$fex_build python3 "$src/tests/mldr/build-fexcore-shim.py" --check
 		touch "$fex_build/complete"
 	fi
 	echo "$compiler" > "$fex_cache/compiler-id"
-	# CMake takes FEX's cache on trust; this checks that it was built with preserve_all, among others
-	FEXCORE_SOURCE_DIR=$fex_src FEXCORE_BUILD_DIR=$fex_build python3 "$src/tests/mldr/build-fexcore-shim.py" --check
 	options+=(-DWITH_FEXCORE=ON "-DFEXCORE_SOURCE_DIR=$fex_src" "-DFEXCORE_BUILD_DIR=$fex_build"
 		"-DFEXCORE_FMT_LIBRARY=$fex_build/fmt-static/libfmt.a")
 fi
