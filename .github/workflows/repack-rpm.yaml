@@ -49,20 +49,8 @@ jobs:
         rpm -qp --requires */*.rpm | sort -u > requires; rpm -qp --provides */*.rpm | sort -u > provides
         if rpm -q perl-generators; then echo "perl-generators is installed"; fi
         if grep -E '^/usr/(bin/perl5|local/)|^perl\(' requires; then echo "guest requirement found"; exit 1; fi
-        echo "perl() provides: $(grep -c '^perl(' provides || true)"
+        if grep -E '^perl\(' provides; then echo "the guest's Perl modules are offered to the host"; exit 1; fi
         # every file of the trees is in a package (cli_dev is the separate darling-cli-devenv)
         (cd "$GITHUB_WORKSPACE/trees" && for c in *; do (cd $c && find . ! -type d -printf '/%P\n'); done) | sort -u > want
         rpm -qlp */*.rpm | sort -u > have; comm -23 want have | tee missing | head; [ ! -s missing ]
         echo "what a plain Fedora would miss, as these trees were built on Ubuntu:"; dnf install --assumeno $(ls $PWD/*/darling-*.rpm | grep -v -E 'devenv-0|macho-deps') 2>&1 | grep -iE 'nothing provides|conflict' | sort -u | head -20 || true
-  unsigned:
-    runs-on: ubuntu-latest
-    container: fedora:45
-    timeout-minutes: 15
-    steps:
-    - name: How does this release treat a local package without a signature?
-      run: |
-        dnf install -yq rpm-build >/dev/null; rpm --version; rpm --eval '%{_pkgverify_level} %{_pkgverify_flags}'
-        printf 'Name: probe\nVersion: 1\nRelease: 1\nSummary: x\nLicense: MIT\nBuildArch: noarch\n%%description\nx\n%%files\n' > probe.spec
-        rpmbuild -bb probe.spec > /dev/null 2>&1; r=$(ls ~/rpmbuild/RPMS/noarch/probe*.rpm)
-        t() { echo "\$ $*"; if "$@" > out 2>&1; then echo "status 0"; else echo "status $?"; fi; tail -4 out; if rpm -q probe; then rpm -e probe; fi; }
-        t rpm -U $r; t rpm -U --nosignature $r; t dnf install -y $r; t dnf install -y --no-gpgchecks $r
