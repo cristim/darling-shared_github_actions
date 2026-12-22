@@ -1,7 +1,2 @@
-DARLING=cristim/darling@ci-proof/guest-batch-1
-SUB=src/external/cocotron=cristim/darling-cocotron@ci-proof/guest-batch-1
-BUILD=src/private-frameworks/UIFoundation
-BUILD=src/external/cocotron/CoreGraphics
-BUILD=src/external/cocotron/Onyx2D
-BUILD=src/external/cocotron/CoreText
-BUILD=src/external/cocotron/AppKit
+DARLING=cristim/darling@ci-proof/vimage-shared-nightly
+BUILD=src/frameworks/Accelerate
