@@ -1,2 +1,3 @@
-60 src/external/foundation/tests/secure-coding-conformance.m
-60 src/external/foundation/tests/typedstream_numberformatter.m
+60 src/frameworks/CoreMedia/tests/CMNotificationCenterTest.c
+60 src/private-frameworks/Calculate/tests/calculate_objc_surface.m
+60 src/external/foundation/tests/nsxpcinterface-default-classes.m

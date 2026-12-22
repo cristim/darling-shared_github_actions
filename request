@@ -1,2 +1,5 @@
-SUB=src/external/foundation=cristim/darling-foundation@ci-proof/arm64-coding
+DARLING=cristim/darling@ci-proof/cl-macos-apps-guest-tests
+SUB=src/external/foundation=cristim/darling-foundation@ci-proof/nsxpcinterface-default-classes
+BUILD=src/frameworks/CoreMedia
+BUILD=src/private-frameworks/Calculate
 BUILD=src/external/foundation
