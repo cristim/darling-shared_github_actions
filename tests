@@ -1,1 +1,2 @@
-60 src/external/xnu/darling/tests/semctl_guest.c
+60 src/external/foundation/tests/secure-coding-conformance.m
+60 src/external/foundation/tests/typedstream_numberformatter.m

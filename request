@@ -1,2 +1,2 @@
-SUB=src/external/xnu=cristim/darling-xnu@ci-proof/semctl-guest
-BUILD=src/external/xnu/darling/src/libsystem_kernel
+SUB=src/external/foundation=cristim/darling-foundation@ci-proof/arm64-coding
+BUILD=src/external/foundation
