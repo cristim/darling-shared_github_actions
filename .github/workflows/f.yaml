@@ -1,0 +1,17 @@
+name: fedora libavformat
+on: { push: { branches: [ "ci-proof/fedora-avformat" ] } }
+permissions: { contents: read }
+jobs:
+  look:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy: { fail-fast: false, matrix: { v: [ 44, 45 ] } }
+    container: "fedora:${{ matrix.v }}"
+    steps:
+    - run: |
+        cat /etc/dnf/dnf.conf; dnf repolist
+        echo "== provides"; dnf -q repoquery --whatprovides 'libavformat.so.62()(64bit)'; dnf -q repoquery --provides libavformat-free | sort -u
+        echo "== alone"; dnf install -y libavformat-free > a.log 2>&1 && echo installed || tail -40 a.log
+        echo "== with weak dependencies on, as a dry run of the whole set"
+        dnf install --assumeno --setopt=install_weak_deps=True 'libavcodec.so.62()(64bit)' 'libavformat.so.62()(64bit)' 'libswscale.so.9()(64bit)' libtiff libjpeg-turbo 2>&1 | grep -vE '^ +[a-z]' | tail -40 || true
+        ls -l /usr/lib64/libavformat* || true
