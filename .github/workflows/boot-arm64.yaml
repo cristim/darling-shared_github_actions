@@ -1,7 +1,7 @@
-name: proof boot arm64
+name: proof boot arm64 with FEX
 on: { push: { branches: [ "ci-proof/boot-arm64" ] } }
 permissions: { contents: read, actions: read }
-env: { DEBS_RUN: "50941846061", NATIVE_RUN: "51053630386" }
+env: { DEBS_RUN: "50941846061", NATIVE_RUN: "51058882659" }
 defaults: { run: { shell: bash } }
 jobs:
   trees:
@@ -59,3 +59,7 @@ jobs:
         DEBIAN_FRONTEND=noninteractive apt-get install -yq ./debs/*.deb > install.log 2>&1 || { tail -40 install.log; exit 1; }
         dpkg -l | grep -E ' (darling|libavcodec|libllvm|libgbm|ocl-icd|libvulkan)' | awk '{print $2,$3}'; ls -l /usr/bin/darling; file -b /usr/bin/darling 2>/dev/null || true; getconf PAGESIZE; dpkg --print-architecture
     - run: bash repack.sh boot
+    - name: Run an x86_64 program
+      run: |
+        dpkg -L darling-core-native | grep fexcore; dpkg -s libxxhash0 | grep -E '^(Status|Version)'
+        su tester -c 'DPREFIX=/prefix/p bash fex-check.sh'
