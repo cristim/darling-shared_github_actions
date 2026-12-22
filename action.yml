@@ -18,7 +18,14 @@ runs:
     # runs in parallel, and Git LFS files (such as darling-swift's runtime
     # dylibs) are downloaded instead of being left as pointer files.
     - name: Checkout submodules
-      run: git submodule update --init --recursive --depth 1 --jobs 8
+      # Connections to github.com time out now and then; a second run fetches only what is missing.
+      run: |
+        for attempt in 1 2 3; do
+          git submodule update --init --recursive --depth 1 --jobs 8 && exit 0
+          echo "::warning::Submodule checkout attempt $attempt failed"
+          sleep 30
+        done
+        exit 1
       shell: bash
     
     - name: Delete '${{ inputs.submodule-path }}' submodule
