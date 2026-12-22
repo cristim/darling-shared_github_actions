@@ -24,11 +24,18 @@ jobs:
       run: |
         run() { env -i HOME="$HOME" CI=true PERL_USE_UNSAFE_INC=1 PATH=/usr/sbin:/usr/bin:/sbin:/bin "$@"; }
         run make -f debian/rules override_dh_auto_configure-indep > configure.log 2>&1 || { tail -50 configure.log; exit 1; }
-        mk() { # the modules do not declare every library they link: build what the linker misses, then try again
-          for try in 1 2 3 4 5 6 7 8; do run make -C debbuild -j$(nproc) py27__ctypes ruby_fiddle > "$1.log" 2>&1 && return
-            missing=$(sed -nE 's|^ld: file not found: .*/([^/ ]+) for architecture.*|\1|p' "$1.log" | sort -u); echo "try $try, missing: $missing"; [ -n "$missing" ] || return 1
-            run make -C debbuild -j$(nproc) $missing > "$1-missing-$try.log" 2>&1 || { tail -25 "$1-missing-$try.log"; return 1; }; done; return 1; }
-        one() { mk "$1" || { grep -nE '(error|Error [0-9]+)(:|$)|\*\*\*' "$1.log" | tail -30 || true; tail -25 "$1.log"; exit 1; }
+        # as build_dir of guest-test: build the directory of the file that ld64 misses, then try again
+        mk() { local name=$1 round=0 prev="" missing path dir; shift
+          while ! run make -j$(nproc) "$@" > "$name.log" 2>&1; do
+            missing=$(sed -n "s#.*ignoring -dylib_file option, file not found: $PWD/debbuild/\\([^ ]*\\).*#\\1#p" "$name.log" | sort -u)
+            if [ -z "$missing" ] || [ "$missing" = "$prev" ] || [ $round -ge 12 ] || [ ${#name} -gt 40 ]; then
+              echo "FAILED $name"; grep -nE 'error:|not found|\*\*\*' "$name.log" | tail -20 || true; tail -15 "$name.log"; exit 1; fi
+            prev=$missing; round=$((round + 1)); cp "$name.log" "$name-try$round.log"
+            for path in $missing; do dir=${path%/*}
+              while [ ! -f "debbuild/$dir/Makefile" ] && [ "$dir" != "${dir%/*}" ]; do dir=${dir%/*}; done
+              case $dir in src|src/external|src/frameworks|src/private-frameworks) echo "no directory for $path"; exit 1;; esac
+              echo "$name round $round: $path -> $dir"; mk "$name.$round" -C "debbuild/$dir"; done; done; }
+        one() { mk "$1" -C debbuild py27__ctypes ruby_fiddle
           so=$(find debbuild/src/external/python -name _ctypes.so -type f); echo "$so"; mkdir -p "out/$1"; cp "$so" $(find debbuild/src/external/ruby -name fiddle.bundle -type f) "out/$1/"
           for a in x86_64 arm64; do echo "$1 $a"; llvm-nm-21 -arch $a "out/$1/_ctypes.so" | grep ffi_closure; done; }
         time one before
