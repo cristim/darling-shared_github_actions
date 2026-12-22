@@ -1,0 +1,13 @@
+name: proof dockerfile
+on: {push: {branches: ["ci-proof/darling"]}}
+jobs:
+  image:
+    strategy: {fail-fast: false, matrix: {file: [Darling.Dockerfile, Old.Dockerfile]}}
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+    - run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache; df -h /
+    - run: git config --global url."https://github.com/darlinghq/".insteadOf "https://github.com/${{ github.repository_owner }}/"
+    - run: git clone -q --depth 1 -b ci-proof/dockerfile https://github.com/cristim/darling d && cd d && git submodule update --init --recursive --depth 1 --jobs 8
+    - run: cd d && docker build --progress=plain -f ci/${{ matrix.file }} -t darling . > ../log.txt 2>&1 || { grep -nE 'error:|ERROR|CMake Error|FAILED' ../log.txt | head -40; tail -40 ../log.txt; exit 1; }
+    - run: docker images; docker run --rm --privileged darling darling shell sw_vers || echo "run exit $?"

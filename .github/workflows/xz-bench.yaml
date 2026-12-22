@@ -1,0 +1,27 @@
+name: xz bench
+on:
+  push:
+    branches: ["ci-proof/darling"]
+jobs:
+  bench:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        cmd: ["xz -9e", "xz -9e -T1", "xz -9e -T0", "xz -9e -T4", "xz -6 -T4", "xz -9 -T4", "zstd -19 --long=27 -T0"]
+        exclude_git: ["yes"]
+        include:
+        - {cmd: "xz -6", exclude_git: "no"}
+        - {cmd: "xz -6", exclude_git: "yes"}
+    steps:
+    - uses: actions/checkout@v4
+      with: {repository: darlinghq/darling, path: source/darling}
+    - working-directory: source/darling
+      env: {GIT_LFS_SKIP_SMUDGE: 1}
+      run: git submodule update --init --recursive --depth 1 --jobs 8
+    - run: |
+        xz --version; nproc; free -m; xz --info-memory
+        ex=; [ "${{ matrix.exclude_git }}" = yes ] && ex=--exclude=.git
+        /usr/bin/time -v tar --create --use-compress-program="${{ matrix.cmd }}" --file out.bin $ex --directory=source darling 2> t.txt
+        cat t.txt; size=$(stat -c %s out.bin)
+        echo "| ${{ matrix.cmd }} | exclude_git=${{ matrix.exclude_git }} | $(grep -oP 'Elapsed.*\): \K.*' t.txt) | $(grep -oP 'Percent.*: \K.*' t.txt) | $size |" | tee -a "$GITHUB_STEP_SUMMARY"

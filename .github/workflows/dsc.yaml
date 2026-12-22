@@ -1,0 +1,19 @@
+name: proof dsc
+on: {push: {branches: ["ci-proof/darling"]}}
+jobs:
+  dsc:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+      with: {repository: cristim/darling, ref: ci/dsc-without-git-history}
+    - run: |
+        git config --global url."https://github.com/darlinghq/".insteadOf "https://github.com/${{ github.repository_owner }}/"
+        git submodule update --init --recursive --depth 1 --jobs 8
+    - run: sudo apt-get update && sudo apt-get install -y devscripts equivs debhelper
+    - run: time ./tools/debian/make-deb --dsc
+    - run: |
+        ls -l ../*.xz ../*.dsc
+        dpkg-source -x ../*.dsc ../extracted
+        find ../extracted -name .git | wc -l
+        diff -rq --no-dereference --exclude=.git . ../extracted | head -40
+        echo "diff lines: $(diff -rq --no-dereference --exclude=.git . ../extracted | wc -l)"
