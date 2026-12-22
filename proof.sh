@@ -7,8 +7,7 @@ R=$GITHUB_REPOSITORY
 touch mine
 sed -i -e 's/^Unsigned test builds of commit/AUTOMATED TEST with dummy files, NOT Darling. Commit/' -e 's/--title "Nightly/--title "TEST, not Darling:/' nightly-publish.sh
 grep -c 'NOT Darling\|TEST, not Darling' nightly-publish.sh | grep -qx 2
-export DATE; DATE=$(date -u +%Y%m%d); first=$(git rev-parse HEAD^) second=$(git rev-parse HEAD)
-echo "workflow files differing from the default branch: $(git diff --name-only "$first" "$second" -- .github/workflows | paste -sd' ')"
+export DATE; DATE=$(date -u +%Y%m%d); first=07d05ccd33ecdeabd2cdd0d9dd46b750ee58a817 second=$(git rev-parse HEAD) gone=2856004016ae35f6fb5b798b47b55f43af6232d3
 files() { rm -rf "$1"; mkdir "$1"; for f in ubuntu-26.04-x86_64 debian-13-arm64 arch-x86_64; do echo "dummy $1 $f" > "$1/darling-$f.tar"; done; }
 state() { # <expected commit> <expected dummy set>
   gh api "repos/$R/releases/tags/nightly" --jq '"public release \(.id): draft=\(.draft) prerelease=\(.prerelease) assets=\(.assets|length) title=\(.name)"'
@@ -33,5 +32,7 @@ id=$(gh api "repos/$R/releases/tags/nightly" --jq .id); gh api -X PATCH "repos/$
 if gh api "repos/$R/releases/tags/nightly" > /dev/null 2>&1; then echo "still public"; exit 1; fi
 if GITHUB_SHA=$first GITHUB_RUN_ID=300 bash nightly-publish.sh none; then echo "should have failed"; exit 1; fi
 state "$second" two
-echo "=== back to an older commit"; files four; GITHUB_SHA=$first GITHUB_RUN_ID=400 bash nightly-publish.sh four; state "$first" four
+echo "=== a commit whose workflow file is on no branch any more: new files, old tag, a warning"
+files four; GITHUB_SHA=$gone GITHUB_RUN_ID=400 bash nightly-publish.sh four | tee last.log; grep -q '^::warning::' last.log; state "$second" four
+echo "=== the next publish moves the tag again"; files five; GITHUB_SHA=$first GITHUB_RUN_ID=500 bash nightly-publish.sh five; state "$first" five
 echo "ALL PASSED"

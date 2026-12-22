@@ -83,5 +83,7 @@ new=$(release_ids nightly-staging true)
 [[ -z $old ]] || gh api -X PATCH "repos/$repo/releases/$old" -f tag_name=nightly-old -F draft=true > /dev/null
 show "$new" || { [[ -z $old ]] || show "$old"; exit 1; }
 [[ -z $old ]] || gh api -X DELETE "repos/$repo/releases/$old"
-# showing the release created the tag if there was none, but not necessarily at this commit
-gh api -X PATCH "repos/$repo/git/refs/tags/nightly" -f sha="$sha" -F force=true > /dev/null
+# Showing the release created the tag if there was none, but not necessarily at this commit. GitHub refuses the
+# move if a workflow file has changed on the default branch since; the packages are right all the same.
+gh api -X PATCH "repos/$repo/git/refs/tags/nightly" -f sha="$sha" -F force=true > /dev/null ||
+	echo "::warning::the release is published, but its tag could not be moved to $sha"
