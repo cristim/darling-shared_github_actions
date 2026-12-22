@@ -16,10 +16,10 @@ jobs:
       run: |
         apt-get update -q
         rm -f debs/darling-cli-devenv_*.deb debs/*dbgsym*
-        DEBIAN_FRONTEND=noninteractive apt-get install -yq ./debs/*.deb > install.log 2>&1 || { tail -40 install.log; exit 1; }
+        DEBIAN_FRONTEND=noninteractive apt-get install -yq bc ./debs/*.deb > install.log 2>&1 || { tail -40 install.log; exit 1; }
         dpkg -l | grep -E ' (darling|libavcodec|libllvm|libgbm|ocl-icd|libvulkan)' | awk '{print $2,$3}'; ls -l /usr/bin/darling; file -b /usr/bin/darling 2>/dev/null || true; getconf PAGESIZE; dpkg --print-architecture
     - run: bash repack.sh boot
     - name: Run an x86_64 program
       run: |
         dpkg -L darling-core-native | grep fexcore; dpkg -s libxxhash0 | grep -E '^(Status|Version)'
-        su tester -c 'DPREFIX=/prefix/p bash fex-check.sh'
+        su tester -c 'DPREFIX=/prefix/p bash sig-check.sh'
