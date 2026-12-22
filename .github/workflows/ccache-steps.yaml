@@ -1,50 +1,13 @@
 name: proof ccache steps
 on: {push: {branches: [ci-proof/ccache-steps]}}
 jobs:
-  old-timeout:
-    runs-on: ubuntu-latest
-    steps:
-    - uses: actions/checkout@v4
-    - run: ./toy/setup.sh 3000 a; mkdir -p ~/.ccache/fill; for i in $(seq 1500); do head -c 1M /dev/urandom > ~/.ccache/fill/$i; done
-    - name: Build, stopped by timeout-minutes
-      timeout-minutes: 2
-      continue-on-error: true
-      run: ./toy/make-deb
-    - run: pgrep -a -x 'ccache|clang.*|ninja|debuild|make' | cut -c1-100 | head || echo "no process left"
-    - uses: actions/cache/save@v4
-      with: {path: ~/.ccache, key: "old-timeout-${{ github.run_id }}-${{ github.run_attempt }}"}
-    - env: {GH_TOKEN: "${{ github.token }}"}
-      run: gh cache list --ref "$GITHUB_REF" --key old-timeout-
-  new-timeout:
-    needs: old-timeout
-    if: always()
-    runs-on: ubuntu-latest
-    steps:
-    - uses: actions/checkout@v4
-    - run: ./toy/setup.sh 3000 a; mkdir -p ~/.ccache/fill; for i in $(seq 1500); do head -c 1M /dev/urandom > ~/.ccache/fill/$i; done
-    - name: Build, stopped by timeout
-      timeout-minutes: 4
-      continue-on-error: true
-      run: |
-        timeout 2m ./toy/make-deb || {
-          status=$?
-          while pgrep -x 'ccache|clang.*' > /dev/null; do sleep 1; done
-          exit $status
-        }
-    - run: pgrep -a -x 'ccache|clang.*|ninja|debuild|make' | cut -c1-100 | head || echo "no process left"; ccache --show-stats
-    - uses: actions/cache/save@v4
-      with: {path: ~/.ccache, key: "new-timeout-${{ github.run_id }}-${{ github.run_attempt }}"}
-    - env: {GH_TOKEN: "${{ github.token }}"}
-      run: gh cache list --ref "$GITHUB_REF" --key new-timeout-
   master-push:
-    needs: new-timeout
-    if: always()
     runs-on: ubuntu-latest
     permissions: {contents: read, actions: write}
     steps:
     - uses: actions/checkout@v4
     - name: An older build, with objects that the next one does not need
-      run: ./toy/setup.sh 40 a && ./toy/make-deb > /dev/null; ./toy/setup.sh 60 b && ./toy/make-deb > /dev/null; ccache --show-stats
+      run: ./toy/setup.sh 40 a && { ./toy/make-deb > log || { tail -30 log; exit 1; }; }; ./toy/setup.sh 60 b && { ./toy/make-deb > log || { tail -30 log; exit 1; }; }; ccache --show-stats
     - uses: actions/cache/save@v4
       with: {path: ~/.ccache, key: "deb-${{ github.ref_name }}-older-${{ github.run_id }}-${{ github.run_attempt }}"}
     - run: rm -rf ~/.ccache toy/src/*.o; mkdir ~/.ccache; sleep 5
@@ -53,11 +16,11 @@ jobs:
     - run: |
         ccache --zero-stats
         date +%s > "$RUNNER_TEMP/build-start"
-        ./toy/make-deb > /dev/null
+        { ./toy/make-deb > log || { tail -30 log; exit 1; }; }
     - run: ccache --show-stats --verbose; du -sm ~/.ccache
     - run: ccache --evict-older-than "$(( $(date +%s) - $(cat "$RUNNER_TEMP/build-start") ))s"
     - run: ccache --show-stats --verbose; du -sm ~/.ccache
-    - run: ccache --zero-stats; rm -f toy/src/*.o; ./toy/make-deb > /dev/null; ccache --show-stats
+    - run: ccache --zero-stats; rm -f toy/src/*.o; { ./toy/make-deb > log || { tail -30 log; exit 1; }; }; ccache --show-stats
     - uses: actions/cache/save@v4
       with: {path: ~/.ccache, key: "deb-${{ github.ref_name }}-${{ github.run_id }}-${{ github.run_attempt }}"}
     - name: Delete the superseded ccaches
@@ -73,17 +36,3 @@ jobs:
           jq -r '.[] | select(.key != env.NEW) | .id' caches.json | xargs -r -n 1 gh cache delete
         fi
         echo "left:"; gh cache list --ref "$GITHUB_REF" --key "$PREFIX"
-  image:
-    runs-on: ubuntu-latest
-    timeout-minutes: 350
-    steps:
-    - run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache; df -h /
-    - run: |
-        git clone -q --depth 1 -b ci-proof/dockerfile https://github.com/cristim/darling d
-        git config --global url."https://github.com/darlinghq/".insteadOf "https://github.com/cristim/"
-        cd d && git submodule update --init --recursive --depth 1 --jobs 8
-    - run: |
-        cd d
-        docker build --progress=plain -f ci/Darling.Dockerfile -t darling . > ../log.txt 2>&1 || { grep -nE 'error:|ERROR|CMake Error|FAILED|Unable to locate' ../log.txt | head -40; tail -60 ../log.txt; exit 1; }
-    - run: docker images; df -h /
-    - run: docker run --rm --privileged darling darling shell sw_vers
