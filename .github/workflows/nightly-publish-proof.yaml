@@ -1,0 +1,22 @@
+name: proof nightly publish
+on: { push: { branches: [ "ci-proof/nightly-publish" ] } }
+permissions: { contents: read }
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions: { contents: write }
+    steps:
+    - uses: actions/checkout@v4
+      with: { fetch-depth: 2, persist-credentials: false }
+    - env: { GH_TOKEN: "${{ github.token }}" }
+      run: bash proof.sh
+    - name: Remove the test release and its tag
+      if: always()
+      env: { GH_TOKEN: "${{ github.token }}" }
+      run: |
+        [ -f mine ] || exit 0
+        gh api --paginate "repos/$GITHUB_REPOSITORY/releases" --jq '.[]|select(.tag_name|test("^nightly(-old|-staging)?$"))|.id' |
+          while read -r id; do gh api -X DELETE "repos/$GITHUB_REPOSITORY/releases/$id"; done
+        gh api -X DELETE "repos/$GITHUB_REPOSITORY/git/refs/tags/nightly" || true
+        gh release list; git ls-remote --tags "https://github.com/$GITHUB_REPOSITORY"

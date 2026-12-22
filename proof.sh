@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+# runs the real nightly-publish.sh against this repository with dummy files
+set -euo pipefail
+R=$GITHUB_REPOSITORY
+[ -z "$(gh release list -R "$R" --json tagName --jq '.[]|select(.tagName|startswith("nightly"))')" ]
+! gh api "repos/$R/git/ref/tags/nightly" > /dev/null 2>&1
+touch mine
+sed -i -e 's/^Unsigned test builds of commit/AUTOMATED TEST with dummy files, NOT Darling. Commit/' -e 's/--title "Nightly/--title "TEST, not Darling:/' nightly-publish.sh
+grep -c 'NOT Darling\|TEST, not Darling' nightly-publish.sh | grep -qx 2
+export DATE; DATE=$(date -u +%Y%m%d); first=$(git rev-parse HEAD^) second=$(git rev-parse HEAD)
+echo "workflow files differing from the default branch: $(git diff --name-only "$first" "$second" -- .github/workflows | paste -sd' ')"
+files() { rm -rf "$1"; mkdir "$1"; for f in ubuntu-26.04-x86_64 debian-13-arm64 arch-x86_64; do echo "dummy $1 $f" > "$1/darling-$f.tar"; done; }
+state() { # <expected commit> <expected dummy set>
+  gh api "repos/$R/releases/tags/nightly" --jq '"public release \(.id): draft=\(.draft) prerelease=\(.prerelease) assets=\(.assets|length) title=\(.name)"'
+  gh api "repos/$R/releases/tags/nightly" --jq '.draft==false and .prerelease==true and (.assets|length)==4' | grep -qx true
+  [ "$(gh api "repos/$R/git/ref/tags/nightly" --jq .object.sha)" = "$1" ] || { echo "tag is not at $1"; return 1; }
+  rm -rf get; mkdir get; (cd get; for f in SHA256SUMS darling-ubuntu-26.04-x86_64.tar darling-debian-13-arm64.tar darling-arch-x86_64.tar; do curl -fsSL -O "https://github.com/$R/releases/download/nightly/$f"; done; sha256sum -c SHA256SUMS; grep -h . ./*.tar | grep -c "dummy $2 " | grep -qx 3)
+  [ "$(gh api --paginate "repos/$R/releases" --jq '.[]|select(.tag_name|startswith("nightly"))|.id' | wc -l)" = 1 ]
+}
+echo "=== first publish, no tag yet"; files one; GITHUB_SHA=$first GITHUB_RUN_ID=100 bash nightly-publish.sh one; state "$first" one
+echo "=== second publish, other commit with other workflow files"; files two; GITHUB_SHA=$second GITHUB_RUN_ID=200 bash nightly-publish.sh two; state "$second" two
+echo "=== older run must not replace it"; files three; GITHUB_SHA=$first GITHUB_RUN_ID=150 bash nightly-publish.sh three; state "$second" two
+echo "=== stopped after hiding the release, then a night with nothing"
+id=$(gh api "repos/$R/releases/tags/nightly" --jq .id); gh api -X PATCH "repos/$R/releases/$id" -f tag_name=nightly-old -F draft=true > /dev/null
+if gh api "repos/$R/releases/tags/nightly" > /dev/null 2>&1; then echo "still public"; exit 1; fi
+if GITHUB_SHA=$first GITHUB_RUN_ID=300 bash nightly-publish.sh none; then echo "should have failed"; exit 1; fi
+state "$second" two
+echo "=== back to an older commit"; files four; GITHUB_SHA=$first GITHUB_RUN_ID=400 bash nightly-publish.sh four; state "$first" four
+echo "ALL PASSED"
