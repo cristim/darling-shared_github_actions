@@ -1,0 +1,49 @@
+name: proof repack arch
+on: { push: { branches: [ "ci-proof/repack-arch" ] } }
+permissions: { contents: read, actions: read }
+env: { DEBS_RUN: "50941846061" }
+defaults: { run: { shell: bash } }
+jobs:
+  trees:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+    - uses: actions/checkout@v4
+    - name: Get the packages of an upstream CI run
+      env: { GH_TOKEN: "${{ github.token }}" }
+      run: gh run download "$DEBS_RUN" -R darlinghq/darling -n debs -D debs && ls -l debs
+    - run: sudo bash repack.sh trees debs trees; bash repack.sh deps debs original; sudo tar -C trees --zstd -cf trees.tar.zst .; ls -l trees.tar.zst
+    - uses: actions/upload-artifact@v4
+      with: { name: trees, path: "trees.tar.zst\noriginal.*", retention-days: 7, compression-level: 0 }
+  arch:
+    needs: trees
+    runs-on: ubuntu-latest
+    container: archlinux:base-devel
+    timeout-minutes: 60
+    steps:
+    - run: pacman -Syu --noconfirm --needed git zstd python cmake clang lld > /dev/null; git config --global --add safe.directory '*'; useradd -m builder
+    - uses: actions/checkout@v4
+    - uses: actions/checkout@v4
+      with: { repository: cristim/darling, ref: feat/arch-package, path: darling }
+    - uses: actions/download-artifact@v4
+      with: { name: trees }
+    - name: Package
+      run: |
+        cd darling
+        git config --file .gitmodules submodule.src/external/cctools-port.url https://github.com/darlinghq/cctools-port.git
+        git submodule sync src/external/cctools-port && git submodule update --init --depth 1 src/external/cctools-port
+        mkdir ../trees ../out && tar -C ../trees --zstd -xpf ../trees.tar.zst
+        chown -R builder . ../out
+        su builder -c 'python3 tests/arch-packaging.py'
+        T=$(realpath ../trees) O=$(realpath ../out)
+        time su builder -c "cd arch && DARLING_PREBUILT_TREES=$T DARLING_COMMIT_DATE=20261222 PKGDEST=$O makepkg" > ../makepkg.log 2>&1 || { tail -60 ../makepkg.log; exit 1; }
+        ls -l ../out
+    - name: Dependencies, files and modes
+      run: |
+        p=$(ls out/*.pkg.tar.zst); bsdtar -xOf $p .PKGINFO | grep -E '^(pkgver|arch|size|depend|optdepend|conflict)'
+        bsdtar -tvf $p | awk '$9 == "usr/bin/darling"' | tee mode; grep -q '^-rwsr' mode
+        (cd trees && for c in *; do [ $c = cli_dev ] || (cd $c && find . ! -type d -printf '%P\n'); done) | sort -u > want
+        bsdtar -tf $p | grep -v '/$' | sort -u > have; comm -23 want have > missing; head missing; [ ! -s missing ]
+        echo "in the package only:"; comm -13 want have
+        echo "these trees have Ubuntu's FFmpeg, so pacman has to refuse them:"
+        if pacman -U --noconfirm $p > install.log 2>&1; then echo "installed anyway"; exit 1; fi; tail -15 install.log; grep -q 'libavcodec.so=62-64' install.log
