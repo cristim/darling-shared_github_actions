@@ -1,9 +1,3 @@
-120 tests/launchd/boot-completes.sh
-120 src/external/xnu/darling/tests/guest-proof/vchroot.sh
-120 src/external/xnu/darling/tests/guest-proof/procfd.sh
-120 src/external/xnu/darling/tests/guest-proof/regionpath.c
-120 src/external/xnu/darling/tests/guest-proof/rusage.c
-120 src/external/xnu/darling/tests/guest-proof/leftover.c
-300 src/external/xnu/darling/tests/execve-script-interpreter.c
-300 src/external/darling-dmg/test/guest-proof/dmg4k.sh
-300 src/external/darling-dmg/test/guest-proof/dmgapfs.sh
+120 src/external/cocotron/tests/coretext-manager-unregister-font-urls.m
+60 src/external/cocotron/tests/coretext-matching-typesetter-constants.c
+60 tests/src/skylight_capture_keys.c

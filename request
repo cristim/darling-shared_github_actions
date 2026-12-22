@@ -1,7 +1,5 @@
-DARLING=cristim/darling@ci-proof/guest-tests-4567
-SUB=src/external/xnu=cristim/darling-xnu@ci-proof/guest-tests-1
-SUB=src/external/darling-dmg=cristim/darling-dmg@ci-proof/guest-tests-dmg-1
-BUILD=src/launchd/support
-BUILD=src/external/xnu/darling/src/libsystem_kernel
-BUILD=src/external/dyld
-BUILD=src/external/darling-dmg
+DARLING=cristim/darling@feat/skylight-capture-keys
+SUB=src/external/cocotron=cristim/darling-cocotron@ci-proof/appsyms-guest-tests
+BUILD=src/external/cocotron/Onyx2D
+BUILD=src/external/cocotron/CoreText
+BUILD=src/private-frameworks/SkyLight
