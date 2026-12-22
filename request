@@ -1,2 +1,3 @@
-SUB=src/external/foundation=cristim/darling-foundation@ci-proof/notes-foundation
-BUILD=src/external/foundation
+DARLING=cristim/darling@ci-proof/vimage-jxl-nightly
+BUILD=src/frameworks/Accelerate
+BUILD=src/private-frameworks/AppleJPEGXL
