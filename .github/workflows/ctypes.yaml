@@ -1,0 +1,23 @@
+name: ctypes on arm64
+on: { push: { branches: [ "ci-proof/ctypes-arm64" ] } }
+permissions: { contents: read, actions: read }
+defaults: { run: { shell: bash } }
+jobs:
+  ctypes:
+    strategy: { fail-fast: false, matrix: { os: [ ubuntu-24.04-arm, ubuntu-24.04 ] } }
+    runs-on: ${{ matrix.os }}
+    container: { image: "ubuntu:26.04", options: "--privileged", volumes: [ "/mnt/prefix:/prefix" ] }
+    timeout-minutes: 30
+    steps:
+    - uses: actions/checkout@v4
+    - run: apt-get update -q && DEBIAN_FRONTEND=noninteractive apt-get install -yq --no-install-recommends gh ca-certificates >/dev/null
+    - name: Get the packages
+      env: { GH_TOKEN: "${{ github.token }}" }
+      run: |
+        if [ "$(uname -m)" = aarch64 ]; then gh run download 51087772251 -R "$GITHUB_REPOSITORY" -n debs-repacked -D debs
+        else gh run download 50941846061 -R darlinghq/darling -n debs -D debs; fi
+        rm -f debs/darling-cli-devenv_*.deb debs/*dbgsym*
+        DEBIAN_FRONTEND=noninteractive apt-get install -yq ./debs/*.deb > install.log 2>&1 || { tail -40 install.log; exit 1; }
+    - run: |
+        useradd -m tester; mkdir -p /work; cp t.sh /work/; chown tester /prefix
+        su tester -c 'ulimit -c 0; DPREFIX=/prefix/p timeout 600 darling shell sh /Volumes/SystemRoot/work/t.sh' 2>&1 | tee log; su tester -c 'DPREFIX=/prefix/p timeout 60 darling shutdown' || true; grep -q ^DONE log
