@@ -1,5 +1,2 @@
-DARLING=cristim/darling@feat/skylight-capture-keys
-SUB=src/external/cocotron=cristim/darling-cocotron@ci-proof/appsyms-guest-tests
-BUILD=src/external/cocotron/Onyx2D
-BUILD=src/external/cocotron/CoreText
-BUILD=src/private-frameworks/SkyLight
+DARLING=cristim/darling@ci-proof/vimage-all-2
+BUILD=src/frameworks/Accelerate
