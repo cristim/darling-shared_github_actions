@@ -3,7 +3,8 @@ on: { push: { branches: [ "ci-proof/mac-child-slice" ] } }
 permissions: { contents: read }
 jobs:
   probe:
-    runs-on: macos-14
+    strategy: { fail-fast: false, matrix: { os: [ macos-15, macos-26 ] } }
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 10
     steps:
     - run: |
