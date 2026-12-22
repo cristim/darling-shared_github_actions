@@ -1,0 +1,70 @@
+name: proof nightly swap
+on: { push: { branches: [ "ci-proof/nightly-swap" ] } }
+permissions: { contents: read }
+jobs:
+  macho:
+    runs-on: ubuntu-latest
+    timeout-minutes: 358
+    steps:
+    - uses: actions/checkout@v4
+      with: { path: ci }
+    - uses: actions/checkout@v4
+      with: { repository: darlinghq/darling, ref: b614bfe89ae4696b97d1dd4889782f371acc38a1, path: w/darling }
+    - name: Checkout submodules
+      working-directory: w/darling
+      env: { GIT_LFS_SKIP_SMUDGE: 1 }
+      run: |
+        git config --global url."https://github.com/darlinghq/".insteadOf "https://github.com/${GITHUB_REPOSITORY_OWNER}/"
+        for i in 1 2 3; do git submodule update --init --recursive --force --depth 1 --jobs 8 && break; [ $i = 3 ] && exit 1; sleep 30; done
+        git config --global --remove-section url."https://github.com/darlinghq/"
+        git -C src/external/icu lfs pull
+        git -C src/external/swift lfs pull
+    - name: Install dependencies
+      working-directory: w/darling
+      run: |
+        sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache
+        sudo apt-get update && sudo apt-get install -y devscripts equivs debhelper ccache
+        sudo mk-build-deps -i -r -t "apt-get -y --no-install-recommends" debian/control
+        sudo apt-get install -y --no-install-recommends llvm-19-dev
+        sudo tee /etc/ccache.conf > /dev/null <<EOF
+        cache_dir = ${HOME}/.ccache
+        max_size = 8G
+        compiler_check = content
+        sloppiness = time_macros,include_file_mtime,include_file_ctime
+        EOF
+        . /etc/os-release; [ "$VERSION_ID" = 26.04 ]; llvm-config --version; df -h /
+    - name: Fetch the development files of each distribution
+      working-directory: w/darling
+      run: for d in ubuntu debian13 fedora45 arch; do bash ../../ci/swap.sh fetch $d; done
+    - uses: actions/cache/restore@v4
+      with: { path: ~/.ccache, key: none, restore-keys: nightly-macho- }
+    - name: Full build on Ubuntu 26.04
+      id: full
+      working-directory: w/darling
+      run: |
+        ccache --zero-stats
+        timeout 270m ./tools/debian/make-deb --indep-only || {
+          status=$?
+          while pgrep -x 'ccache|clang.*' > /dev/null; do sleep 1; done
+          exit $status
+        }
+    - name: Rebuild for each distribution
+      working-directory: w/darling
+      run: |
+        timeout 60m bash ../../ci/rebuild.sh || {
+          status=$?
+          while pgrep -x 'ccache|clang.*' > /dev/null; do sleep 1; done
+          exit $status
+        }
+    - if: always()
+      run: ccache --show-stats; df -h /
+    - if: always()
+      uses: actions/cache/save@v4
+      with: { path: ~/.ccache, key: "nightly-macho-${{ github.run_id }}-${{ github.run_attempt }}" }
+    - if: always()
+      run: df -h /; mkdir -p dist; cp w/out-*.tar.zst w/trees/*.{sums,names,changed} w/build-*.log dist/ 2>/dev/null || true; ls -l dist
+    - uses: actions/upload-artifact@v4
+      if: always()
+      with: { name: nightly-swap, path: dist/, retention-days: 14 }
+    - uses: actions/upload-artifact@v4
+      with: { name: nightly-debs-ubuntu, path: "w/*.deb", retention-days: 14 }
