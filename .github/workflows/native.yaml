@@ -38,6 +38,11 @@ jobs:
         done
         git submodule sync -- "${paths[@]}"
         git submodule update --init --depth 1 -- "${paths[@]}"
+    - run: |
+        # the merged signal fix, darlingserver#266, before darling's pin has it
+        cd darling/src/external/darlingserver
+        git fetch -q --depth 1 origin 3bc9e7fe2667b28e74426a14631d3a005a618362
+        git checkout -q FETCH_HEAD && git log -1 --format='darlingserver %h %s'
     # FEX, the x86_64 emulator of the arm64 packages: the same commit and submodules as fex-shim.yaml
     - name: Read the pinned FEX commit
       id: pin
