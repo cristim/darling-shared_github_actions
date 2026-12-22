@@ -1,21 +1,19 @@
-name: fedora libavformat
+name: install and boot Fedora
 on: { push: { branches: [ "ci-proof/fedora-avformat" ] } }
 permissions: { contents: read, actions: read }
+defaults: { run: { shell: bash } }
 jobs:
-  look:
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
-    container: "fedora:44"
+  check:
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 30
+    strategy: { fail-fast: false, matrix: { distro: [ fedora-44, fedora-45 ], runner: [ ubuntu-latest, ubuntu-24.04-arm ] } }
     steps:
-    - run: dnf install -yq gh > /dev/null
-    - env: { GH_TOKEN: "${{ github.token }}" }
+    - uses: actions/checkout@v4
+    - env: { GH_TOKEN: "${{ github.token }}", DISTRO: "${{ matrix.distro }}" }
       run: |
-        gh run download 51128717741 -R cristim/darling -n pkg-fedora-44-X64 -D pkg; ls pkg
-    - run: |
-        rm -f pkg/darling-cli-devenv-0*; o="--assumeno --setopt=install_weak_deps=True"
-        show() { grep -vE '^ +[a-zA-Z0-9_.+-]+ +(noarch|x86_64)' | grep -vE '^\s*$' | tail -40 || true; }
-        echo "== whole set and libavformat"; dnf install $o ./pkg/*.rpm libavformat-free 2>&1 | show
-        echo "== whole set, best"; dnf install $o --best ./pkg/*.rpm 2>&1 | grep -E 'libav|libsw|smb|samba|roblem|onflict|kipp' || true
-        echo "== who recommends"; for p in pkg/*.rpm; do rpm -qp --recommends $p 2>/dev/null | grep -q libavformat && { echo $p; rpm -qp --recommends $p | grep -E 'libav|libsw'; }; done; true
-        echo "== provides and conflicts"; for p in pkg/*.rpm; do rpm -qp --provides $p | grep -vE '^darling|macho' | head -5 | sed "s|^|$(basename $p): |"; rpm -qp --conflicts --obsoletes $p | sed "s|^|$(basename $p) CONFLICTS: |"; done
-        echo "== really installed, then the library alone"; dnf install -y --setopt=install_weak_deps=True ./pkg/*.rpm > i.log 2>&1; grep -nE 'libav|roblem|kipp' i.log | head -20; rpm -q libavcodec-free libavformat-free || true; dnf install -y libavformat-free 2>&1 | show
+        for c in X64 ARM64; do gh run download 51128717741 -R cristim/darling -n pkg-$DISTRO-$c -D d-$c; done; mkdir pkg; cp d-*/* pkg/; ls pkg | wc -l
+    - env: { DISTRO: "${{ matrix.distro }}" }
+      run: |
+        image=$(tools/ci/nightly-image.sh "$DISTRO")
+        docker run --rm --privileged -v "$PWD:/w" -v /mnt/prefix:/prefix -e DISTRO "$image" bash /w/tools/ci/nightly-check.sh /w/pkg /w/bundle
+        ls -l bundle
