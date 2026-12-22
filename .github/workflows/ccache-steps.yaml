@@ -16,6 +16,8 @@ jobs:
     - env: {GH_TOKEN: "${{ github.token }}"}
       run: gh cache list --ref "$GITHUB_REF" --key old-timeout-
   new-timeout:
+    needs: old-timeout
+    if: always()
     runs-on: ubuntu-latest
     steps:
     - uses: actions/checkout@v4
@@ -35,6 +37,8 @@ jobs:
     - env: {GH_TOKEN: "${{ github.token }}"}
       run: gh cache list --ref "$GITHUB_REF" --key new-timeout-
   master-push:
+    needs: new-timeout
+    if: always()
     runs-on: ubuntu-latest
     permissions: {contents: read, actions: write}
     steps:
