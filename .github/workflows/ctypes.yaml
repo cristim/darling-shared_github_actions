@@ -8,19 +8,23 @@ jobs:
     timeout-minutes: 180
     steps:
     - uses: actions/checkout@v4
-      with: { repository: darlinghq/darling, ref: e1da64e96d4ffd4cf848aa2e9c1babae35bd092a, persist-credentials: false }
+      with: { repository: darlinghq/darling, ref: 2be8165f28bc2273e026272b5d9fc5e80f7dae21, persist-credentials: false }
     - env: { GIT_LFS_SKIP_SMUDGE: 1 }
       run: |
         git submodule update --init --recursive --depth 1 --jobs 8
         git -C src/external/icu lfs pull; git -C src/external/swift lfs pull
         sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache
-        sudo apt-get update -q && sudo apt-get install -yq devscripts equivs debhelper >/dev/null
+        sudo apt-get update -q && sudo apt-get install -yq devscripts equivs debhelper ccache >/dev/null
         sudo mk-build-deps -i -r -t "apt-get --no-install-recommends -yq" debian/control >/dev/null
+        printf 'cache_dir = %s/.ccache\nmax_size = 3G\ncompiler_check = content\nsloppiness = time_macros,include_file_mtime,include_file_ctime\n' "$HOME" | sudo tee /etc/ccache.conf
+    - uses: actions/cache/restore@v4
+      with: { path: ~/.ccache, key: "ctypes-${{ github.run_id }}", restore-keys: ctypes- }
     - name: Build the module as it is and with the fix
+      id: build
       run: |
         run() { env -i HOME="$HOME" CI=true PERL_USE_UNSAFE_INC=1 PATH=/usr/sbin:/usr/bin:/sbin:/bin "$@"; }
         run make -f debian/rules override_dh_auto_configure-indep > configure.log 2>&1 || { tail -50 configure.log; exit 1; }
-        one() { run make -C debbuild -j$(nproc) py27__ctypes ruby_fiddle > "$1.log" 2>&1 || { grep -nE 'rror|\*\*\*' "$1.log" | head -20; tail -40 "$1.log"; exit 1; }
+        one() { run make -C debbuild -j$(nproc) py27__ctypes ruby_fiddle > "$1.log" 2>&1 || { grep -nE '(error|Error [0-9]+)(:|$)|\*\*\*' "$1.log" | tail -30 || true; tail -25 "$1.log"; exit 1; }
           so=$(find debbuild/src/external/python -name _ctypes.so -type f); echo "$so"; mkdir -p "out/$1"; cp "$so" $(find debbuild/src/external/ruby -name fiddle.bundle -type f) "out/$1/"
           for a in x86_64 arm64; do echo "$1 $a"; llvm-nm-21 -arch $a "out/$1/_ctypes.so" | grep ffi_closure; done; }
         time one before
@@ -29,6 +33,12 @@ jobs:
         time one after; ls -l out/*; df -h / | tail -1
     - uses: actions/upload-artifact@v4
       with: { name: modules, path: out, retention-days: 7 }
+    - uses: actions/cache/save@v4
+      if: always() && steps.build.outcome != 'skipped'
+      with: { path: ~/.ccache, key: "ctypes-${{ github.run_id }}" }
+    - uses: actions/upload-artifact@v4
+      if: failure()
+      with: { name: build-logs, path: "*.log", retention-days: 3 }
   test:
     needs: build
     strategy: { fail-fast: false, matrix: { os: [ ubuntu-24.04-arm, ubuntu-24.04 ] } }
