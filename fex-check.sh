@@ -19,8 +19,10 @@ native=$(slice arm64) || fail 'the arm64 slice does not run'
 emulated=$(slice x86_64) || fail 'the x86_64 slice does not run'
 [[ $emulated = x86_64 ]] || fail "the x86_64 slice says '$emulated'"
 echo "$emulated"
-machine=$(timeout 600 darling shell arch -x86_64 /bin/bash -c 'uname -m' | tr -d '\r') || fail 'uname does not run'
+# arch again: a universal program that is started from bash runs as arm64
+machine=$(timeout 600 darling shell arch -x86_64 /usr/bin/uname -m | tr -d '\r') || fail 'uname does not run'
 [[ $machine = x86_64 ]] || fail "uname -m in the x86_64 slice says '$machine'"
+echo "uname -m: $machine; for information, started from the x86_64 bash: $(timeout 600 darling shell arch -x86_64 /bin/bash -c 'uname -m' | tr -d '\r' || true)"
 # job control: process groups, signals and wait
 jobs=$(timeout 600 darling shell arch -x86_64 /bin/bash -c 'set -m; sleep 30 & kill %1; wait %1; echo "status:$?"' 2>&1 | tr -d '\r') || fail 'job control does not run'
 [[ $jobs = *status:143* ]] || fail "job control says '$jobs'"

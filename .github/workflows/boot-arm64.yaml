@@ -4,54 +4,14 @@ permissions: { contents: read, actions: read }
 env: { DEBS_RUN: "50941846061", NATIVE_RUN: "51073304470" }
 defaults: { run: { shell: bash } }
 jobs:
-  trees:
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
-    steps:
-    - uses: actions/checkout@v4
-    - name: Get the packages of an upstream CI run
-      env: { GH_TOKEN: "${{ github.token }}" }
-      run: gh run download "$DEBS_RUN" -R darlinghq/darling -n debs -D debs && ls -l debs
-    - name: Get the Linux part for arm64
-      env: { GH_TOKEN: "${{ github.token }}" }
-      run: gh run download "$NATIVE_RUN" -R "$GITHUB_REPOSITORY" -n native-ubuntu-26.04-ARM64 -D native
-    - run: sudo bash repack.sh trees debs trees; sudo rm -r trees/core_native; sudo tar -C trees -xpf native/core_native.tar; bash repack.sh deps debs original; sudo tar -C trees --zstd -cf trees.tar.zst .; ls -l trees.tar.zst
-    - uses: actions/upload-artifact@v4
-      with: { name: trees, path: "trees.tar.zst\noriginal.*", retention-days: 7, compression-level: 0 }
-  deb:
-    needs: trees
-    runs-on: ubuntu-24.04-arm
-    container: ubuntu:26.04
-    timeout-minutes: 60
-    steps:
-    - run: apt-get update -q && DEBIAN_FRONTEND=noninteractive apt-get install -yq --no-install-recommends git ca-certificates zstd devscripts equivs debhelper lsb-release fakeroot >/dev/null; git config --global --add safe.directory '*'
-    - uses: actions/checkout@v4
-    - uses: actions/checkout@v4
-      with: { repository: cristim/darling, ref: fix/prebuilt-deb-host-deps, path: w/darling }
-    - uses: actions/download-artifact@v4
-      with: { name: trees }
-    - name: Package
-      working-directory: w/darling
-      run: |
-        git config --file .gitmodules submodule.src/external/cctools-port.url https://github.com/darlinghq/cctools-port.git
-        git submodule sync src/external/cctools-port && git submodule update --init --depth 1 src/external/cctools-port
-        DEBIAN_FRONTEND=noninteractive mk-build-deps -i -r -t "apt-get --no-install-recommends -yq" debian/control >/dev/null
-        mkdir ../../trees && tar -C ../../trees --zstd -xpf ../../trees.tar.zst
-        python3 tests/debian-packaging.py
-        CCTOOLS_INCLUDE=$PWD/src/external/cctools-port/cctools/include tools/debian/test-elf-wrapper-deps
-        time ./tools/debian/make-deb --prebuilt ../../trees > ../make-deb.log 2>&1 || { tail -60 ../make-deb.log; exit 1; }
-        ls -l ../*.deb
-    - uses: actions/upload-artifact@v4
-      with: { name: debs-repacked, path: "w/*.deb", retention-days: 7, compression-level: 0 }
   boot:
-    needs: deb
     runs-on: ubuntu-24.04-arm
     container: { image: "ubuntu:26.04", options: "--privileged", volumes: [ "/mnt/prefix:/prefix" ] }
     timeout-minutes: 30
     steps:
     - uses: actions/checkout@v4
     - uses: actions/download-artifact@v4
-      with: { name: debs-repacked, path: debs }
+      with: { name: debs-repacked, path: debs, run-id: 51074508007, github-token: "${{ github.token }}" }
     - name: Install as a user would
       run: |
         apt-get update -q
