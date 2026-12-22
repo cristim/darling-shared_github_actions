@@ -1,6 +1,7 @@
-120 src/external/xnu/darling/tests/guest-proof/vchroot.sh
-120 src/external/xnu/darling/tests/guest-proof/procfd.sh
-120 src/external/xnu/darling/tests/guest-proof/regionpath.c
-120 src/external/xnu/darling/tests/guest-proof/rusage.c
-120 src/external/xnu/darling/tests/guest-proof/leftover.c
-300 src/external/xnu/darling/tests/execve-script-interpreter.c
+30 tests/guest-test-self/ok.sh one two
+20 tests/guest-test-self/hang.sh
+30 tests/guest-test-self/ok.sh one two
+30 tests/guest-test-self/exit3.sh
+30 tests/guest-test-self/crash.m
+30 tests/guest-test-self/broken.c
+30 tests/guest-test-self/ok.sh one two
