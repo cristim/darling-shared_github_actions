@@ -16,7 +16,7 @@ setup() {
 		libegl1 libgl1 libglu1-mesa libx11-6 libxcursor1 libxext6 libxi6 libxrandr2 libxkbfile1 libxkbcommon0 \
 		libwayland-client0 libwayland-cursor0 libcairo2 libfontconfig1 libfreetype6 libgif7 libjpeg-turbo8 \
 		libpng16-16t64 libtiff6 libpulse0 libavcodec62 libavformat62 libavutil60 libswresample6 libswscale9 \
-		libdbus-1-3 libfuse2t64 libvulkan1 libllvm21 libgbm1 ocl-icd-libopencl1 > /dev/null
+		libdbus-1-3 libfuse2t64 fuse3 libvulkan1 libllvm21 libgbm1 ocl-icd-libopencl1 > /dev/null
 	bash "$here/prepare.sh" fetch "$1" macho "host-$(cpu)"
 
 	# a library that is missing must not look like a Darling failure
