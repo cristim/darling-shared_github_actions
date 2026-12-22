@@ -1,0 +1,92 @@
+name: proof repack
+on: { push: { branches: [ "ci-proof/repack" ] } }
+permissions: { contents: read, actions: read }
+env: { DEBS_RUN: "50941846061" }
+jobs:
+  trees:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+    - uses: actions/checkout@v4
+    - name: Get the packages of an upstream CI run
+      env: { GH_TOKEN: "${{ github.token }}" }
+      run: gh run download "$DEBS_RUN" -R darlinghq/darling -n debs -D debs && ls -l debs
+    - run: sudo bash repack.sh trees debs trees; bash repack.sh deps debs original; sudo tar -C trees --zstd -cf trees.tar.zst .; ls -l trees.tar.zst
+    - uses: actions/upload-artifact@v4
+      with: { name: trees, path: "trees.tar.zst\noriginal.*", retention-days: 7, compression-level: 0 }
+  deb:
+    needs: trees
+    runs-on: ubuntu-latest
+    container: ubuntu:26.04
+    timeout-minutes: 60
+    steps:
+    - run: apt-get update -q && DEBIAN_FRONTEND=noninteractive apt-get install -yq --no-install-recommends git ca-certificates zstd devscripts equivs debhelper lsb-release fakeroot >/dev/null; git config --global --add safe.directory '*'
+    - uses: actions/checkout@v4
+    - uses: actions/checkout@v4
+      with: { repository: cristim/darling, ref: fix/prebuilt-deb-host-deps, path: w/darling }
+    - uses: actions/download-artifact@v4
+      with: { name: trees }
+    - name: Package
+      working-directory: w/darling
+      run: |
+        git config --file .gitmodules submodule.src/external/cctools-port.url https://github.com/darlinghq/cctools-port.git
+        git submodule sync src/external/cctools-port && git submodule update --init --depth 1 src/external/cctools-port
+        DEBIAN_FRONTEND=noninteractive mk-build-deps -i -r -t "apt-get --no-install-recommends -yq" debian/control >/dev/null
+        mkdir ../../trees && tar -C ../../trees --zstd -xpf ../../trees.tar.zst
+        python3 tests/debian-packaging.py
+        CCTOOLS_INCLUDE=$PWD/src/external/cctools-port/cctools/include tools/debian/test-elf-wrapper-deps
+        time ./tools/debian/make-deb --prebuilt ../../trees > ../make-deb.log 2>&1 || { tail -60 ../make-deb.log; exit 1; }
+        ls -l ../*.deb
+    - uses: actions/upload-artifact@v4
+      with: { name: debs-repacked, path: "w/*.deb", retention-days: 7, compression-level: 0 }
+    - name: Same dependencies and files as the original packages
+      run: bash repack.sh deps w repacked && bash repack.sh compare original repacked
+  boot:
+    needs: deb
+    runs-on: ubuntu-latest
+    container: { image: "ubuntu:26.04", options: "--privileged", volumes: [ "/mnt/prefix:/prefix" ] }
+    timeout-minutes: 30
+    steps:
+    - uses: actions/checkout@v4
+    - uses: actions/download-artifact@v4
+      with: { name: debs-repacked, path: debs }
+    - name: Install as a user would
+      run: |
+        apt-get update -q
+        rm -f debs/darling-cli-devenv_*.deb debs/*dbgsym*
+        DEBIAN_FRONTEND=noninteractive apt-get install -yq ./debs/*.deb > install.log 2>&1 || { tail -40 install.log; exit 1; }
+        dpkg -l | grep -E ' (darling|libavcodec|libllvm|libgbm|ocl-icd|libvulkan)' | awk '{print $2,$3}'; ls -l /usr/bin/darling
+    - run: bash repack.sh boot
+  rpm:
+    needs: trees
+    strategy: { fail-fast: false, matrix: { image: [ "fedora:44", "fedora:45" ] } }
+    runs-on: ubuntu-latest
+    container: ${{ matrix.image }}
+    timeout-minutes: 60
+    steps:
+    - run: dnf install -yq git zstd tar gzip sudo rpm-build clang glibc-devel cmake python3 findutils diffutils >/dev/null; git config --global --add safe.directory '*'
+    - uses: actions/checkout@v4
+    - uses: actions/checkout@v4
+      with: { repository: cristim/darling, ref: feat/rpm-prebuilt-trees, path: darling }
+    - uses: actions/download-artifact@v4
+      with: { name: trees }
+    - name: Package
+      run: |
+        cd darling
+        git config --file .gitmodules submodule.src/external/cctools-port.url https://github.com/darlinghq/cctools-port.git
+        git submodule sync src/external/cctools-port && git submodule update --init --depth 1 src/external/cctools-port
+        python3 tests/rpm-packaging.py
+        mkdir ../trees && tar -C ../trees --zstd -xpf ../trees.tar.zst
+        export DARLING_SRC=$PWD DARLING_COMMIT_DATE=20261222 DARLING_PREBUILT_TREES=$PWD/../trees
+        time bash rpm/build.bsh > ../rpm.log 2>&1 || { tail -60 ../rpm.log; exit 1; }
+        find ~/rpmbuild/RPMS -name '*.rpm' -printf '%s %f\n'
+    - name: Dependencies, files and modes
+      run: |
+        cd ~/rpmbuild/RPMS
+        for p in gui core-native iosurface cli-gui-common; do r=$(ls */darling-$p-0*.rpm); echo "== $p"; echo "Requires: $(rpm -qp --requires $r | sort | paste -sd' ')"; echo "Recommends: $(rpm -qp --recommends $r | sort | paste -sd' ')"; done
+        rpm -qp --qf '[%{FILEMODES:perms} %{FILENAMES}\n]' */darling-core-native-0*.rpm | grep ' /usr/bin/darling$' | tee mode; grep -q '^-rwsr' mode
+        rpm -qp --recommends */darling-gui-0*.rpm | grep -q libavcodec
+        # every file of the trees is in a package (cli_dev is the separate darling-cli-devenv)
+        (cd "$GITHUB_WORKSPACE/trees" && for c in *; do (cd $c && find . ! -type d -printf '/%P\n'); done) | sort -u > want
+        rpm -qlp */*.rpm | sort -u > have; comm -23 want have | tee missing | head; [ ! -s missing ]
+        echo "what a plain Fedora would miss, as these trees were built on Ubuntu:"; dnf install --assumeno $(ls $PWD/*/darling-*.rpm | grep -v -E 'devenv-0|macho-deps') 2>&1 | grep -iE 'nothing provides|conflict' | sort -u | head -20 || true
