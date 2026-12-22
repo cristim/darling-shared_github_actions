@@ -1,4 +1,4 @@
-# Writes the workflow: one arm64-only job, and the full build of darling#4602 in two parts that share a ccache.
+# Writes the workflow: the arm64-only and the full build, both resumed from the ccaches run 50950380645 saved when it hit the time limit.
 SETUP = '''    - uses: actions/checkout@v4
       with: {repository: darlinghq/darling, ref: 01484cb7838f6fab88ba8626919d07864b0e505c}
     - name: Checkout submodules
@@ -67,6 +67,5 @@ arm = '''    - name: Build the arm64 slice only
         grep -n '^DARLING_DEB_ARCHS ?= arm64$' debian/rules
 '''
 print("name: proof WebKit packages\non: {push: {branches: [ci-proof/webkit]}}\npermissions: {contents: read}\njobs:")
-print(job("arm64", "WebKit, arm64 only", "webkit-arm64", pre=arm, art="webkit-debs-arm64"), end="")
-print(job("full-1", "WebKit, all slices, part 1", "webkit-full", art="webkit-debs-full-1"), end="")
-print(job("full-2", "WebKit, all slices, part 2", "webkit-full", needs="    needs: full-1\n    if: ${{ !cancelled() }}\n", art="webkit-debs-full-2"), end="")
+print(job("arm64", "WebKit, arm64 only, resumed", "webkit-arm64", pre=arm, art="webkit-debs-arm64"), end="")
+print(job("full", "WebKit, all slices, resumed", "webkit-full", art="webkit-debs-full"), end="")
