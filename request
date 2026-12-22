@@ -1,2 +1,2 @@
 DARLING=cristim/darling@ci-proof/guest-test-self
-BUILD=src/libsimple
+BUILD=src/frameworks/ForceFeedback
