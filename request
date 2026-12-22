@@ -1,2 +1,2 @@
-DARLING=cristim/darling@feat/applejpegxl
-BUILD=src/private-frameworks/AppleJPEGXL
+SUB=src/external/foundation=cristim/darling-foundation@ci-proof/notes-foundation
+BUILD=src/external/foundation

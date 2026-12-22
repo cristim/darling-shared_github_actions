@@ -1,1 +1,3 @@
-60 tests/src/applejpegxl_roundtrip.c
+60 src/external/foundation/tests/predicate-custom-selector.m
+60 src/external/foundation/test/sortdescriptor-properties/SortDescriptorProperties.m
+60 src/external/foundation/test/predicate-subquery/PredicateSubquery.m
