@@ -1,0 +1,84 @@
+name: proof ccache steps
+on: {push: {branches: [ci-proof/ccache-steps]}}
+jobs:
+  old-timeout:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+    - run: ./toy/setup.sh 3000 a; mkdir -p ~/.ccache/fill; for i in $(seq 3000); do head -c 1M /dev/urandom > ~/.ccache/fill/$i; done
+    - name: Build, stopped by timeout-minutes
+      timeout-minutes: 2
+      continue-on-error: true
+      run: ./toy/make-deb
+    - run: pgrep -a -x 'ccache|clang.*|ninja|debuild|make' | cut -c1-100 | head || echo "no process left"
+    - uses: actions/cache/save@v4
+      with: {path: ~/.ccache, key: "old-timeout-${{ github.run_id }}-${{ github.run_attempt }}"}
+    - env: {GH_TOKEN: "${{ github.token }}"}
+      run: gh cache list --ref "$GITHUB_REF" --key old-timeout-
+  new-timeout:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+    - run: ./toy/setup.sh 3000 a; mkdir -p ~/.ccache/fill; for i in $(seq 3000); do head -c 1M /dev/urandom > ~/.ccache/fill/$i; done
+    - name: Build, stopped by timeout
+      timeout-minutes: 4
+      continue-on-error: true
+      run: |
+        timeout 2m ./toy/make-deb || {
+          status=$?
+          while pgrep -x 'ccache|clang.*' > /dev/null; do sleep 1; done
+          exit $status
+        }
+    - run: pgrep -a -x 'ccache|clang.*|ninja|debuild|make' | cut -c1-100 | head || echo "no process left"; ccache --show-stats
+    - uses: actions/cache/save@v4
+      with: {path: ~/.ccache, key: "new-timeout-${{ github.run_id }}-${{ github.run_attempt }}"}
+    - env: {GH_TOKEN: "${{ github.token }}"}
+      run: gh cache list --ref "$GITHUB_REF" --key new-timeout-
+  next-run:
+    needs: new-timeout
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+    - run: ./toy/setup.sh 3000 a
+    - uses: actions/cache/restore@v4
+      with: {path: ~/.ccache, key: none, restore-keys: new-timeout-}
+    - run: ccache --zero-stats; timeout 1m ./toy/make-deb > /dev/null; ccache --show-stats --verbose
+  older-build:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+    - run: ./toy/setup.sh 40 a && ./toy/make-deb > /dev/null; ./toy/setup.sh 60 b && ./toy/make-deb > /dev/null; ccache --show-stats
+    - uses: actions/cache/save@v4
+      with: {path: ~/.ccache, key: "deb-${{ github.ref_name }}-older"}
+  master-push:
+    needs: older-build
+    runs-on: ubuntu-latest
+    permissions: {contents: read, actions: write}
+    steps:
+    - uses: actions/checkout@v4
+    - run: ./toy/setup.sh 60 b
+    - uses: actions/cache/restore@v4
+      with: {path: ~/.ccache, key: none, restore-keys: "deb-${{ github.ref_name }}-"}
+    - run: |
+        ccache --zero-stats
+        date +%s > "$RUNNER_TEMP/build-start"
+        ./toy/make-deb > /dev/null
+    - run: ccache --show-stats --verbose; du -sm ~/.ccache
+    - run: ccache --evict-older-than "$(( $(date +%s) - $(cat "$RUNNER_TEMP/build-start") ))s"
+    - run: ccache --show-stats --verbose; du -sm ~/.ccache
+    - run: ccache --zero-stats; rm -f toy/src/*.o; ./toy/make-deb > /dev/null; ccache --show-stats
+    - uses: actions/cache/save@v4
+      with: {path: ~/.ccache, key: "deb-${{ github.ref_name }}-${{ github.run_id }}-${{ github.run_attempt }}"}
+    - name: Delete the superseded ccaches
+      continue-on-error: true
+      env:
+        GH_TOKEN: ${{ github.token }}
+        PREFIX: deb-${{ github.ref_name }}-
+        NEW: deb-${{ github.ref_name }}-${{ github.run_id }}-${{ github.run_attempt }}
+      run: |
+        gh cache list --ref "$GITHUB_REF" --key "$PREFIX" --limit 100 --json id,key > caches.json
+        cat caches.json
+        if jq -e 'any(.[]; .key == env.NEW)' caches.json; then
+          jq -r '.[] | select(.key != env.NEW) | .id' caches.json | xargs -r -n 1 gh cache delete
+        fi
+        echo "left:"; gh cache list --ref "$GITHUB_REF" --key "$PREFIX"

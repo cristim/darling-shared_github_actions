@@ -1,0 +1,6 @@
+Source: toy
+Maintainer: Proof <proof@example.org>
+
+Package: toy
+Architecture: all
+Description: toy

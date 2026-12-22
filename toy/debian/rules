@@ -1,0 +1,10 @@
+#!/usr/bin/make -f
+clean:
+	rm -rf debian/toy
+build build-arch build-indep:
+	ninja
+binary binary-arch binary-indep: build
+	mkdir -p debian/toy/DEBIAN
+	dpkg-gencontrol
+	dpkg-deb --build debian/toy ..
+.PHONY: clean build build-arch build-indep binary binary-arch binary-indep
