@@ -1,0 +1,56 @@
+name: proof nightly packages from the swap run
+on: { push: { branches: [ "ci-proof/nightly-pkg" ] } }
+permissions: { contents: read, actions: read }
+defaults: { run: { shell: bash } }
+jobs:
+  package:
+    name: ${{ matrix.d.name }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        d: [ { name: debian-13, swap: debian13 }, { name: arch, swap: arch } ]
+    steps:
+    - uses: actions/checkout@v4
+      with: { path: ci }
+    - uses: actions/checkout@v4
+      with: { repository: cristim/darling, ref: 93da74789c037dc94fb1676fb9712c315cd7f372, path: darling, persist-credentials: false }
+    - name: Get the submodules
+      working-directory: darling
+      run: |
+        git remote set-url origin https://github.com/darlinghq/darling.git
+        git submodule update --init --depth 1 -- src/external/{darlingserver,bootstrap_cmds,cctools-port,cctools,xnu,architecture,libpthread}
+    - uses: actions/download-artifact@v4
+      with: { name: nightly-debs-ubuntu, path: debs, run-id: 51106419356, github-token: "${{ github.token }}" }
+    - uses: actions/download-artifact@v4
+      with: { name: nightly-swap, path: swap, run-id: 51106419356, github-token: "${{ github.token }}" }
+    - name: Trees of this distribution
+      run: |
+        sudo bash ci/trees-from-debs.sh debs swap/out-${{ matrix.d.swap }}.tar.zst trees
+        cp swap/${{ matrix.d.swap }}.names names; rm -rf debs swap; df -h /
+    - name: Linux part
+      run: |
+        image=$(darling/tools/ci/nightly-image.sh ${{ matrix.d.name }})
+        docker run --rm -v "$PWD:/w" "$image" bash /w/darling/tools/ci/nightly-native.sh /w/darling /w/native > native.log 2>&1 || { tail -60 native.log; exit 1; }
+        sudo tar -C trees -xpf native/core_native.tar; sudo rm -rf native; ls -l trees/core_native/usr/bin
+    - name: Package
+      run: |
+        image=$(darling/tools/ci/nightly-image.sh ${{ matrix.d.name }})
+        docker run --rm -v "$PWD:/w" -e DATE=20261222 "$image" bash /w/darling/tools/ci/nightly-package.sh /w
+        ls -l out
+    - name: Dependencies
+      run: |
+        case ${{ matrix.d.name }} in
+        debian-13) for f in out/*.deb; do echo "$(dpkg-deb -f $f Package): $(dpkg-deb -f $f Depends) | recommends $(dpkg-deb -f $f Recommends)"; done ;;
+        arch) for f in out/*.pkg.tar.zst; do tar -xOf $f .PKGINFO | grep -v '^#'; done ;;
+        esac
+    - name: Install and start Darling twice
+      run: |
+        sudo rm -rf trees; sudo mkdir -p /mnt/prefix; mkdir bundle
+        image=$(darling/tools/ci/nightly-image.sh ${{ matrix.d.name }})
+        docker run --rm --privileged -v "$PWD:/w" -v /mnt/prefix:/prefix -e DISTRO=${{ matrix.d.name }} "$image" \
+          bash -c "bash /w/darling/tools/ci/nightly-check.sh /w/out /w/bundle && bash /w/ci/load-check.sh /w/names"
+        ls -l bundle
+    - uses: actions/upload-artifact@v4
+      with: { name: "bundle-${{ matrix.d.name }}-X64", path: bundle/, compression-level: 0, retention-days: 7 }
