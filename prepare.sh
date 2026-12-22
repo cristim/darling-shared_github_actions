@@ -83,14 +83,16 @@ fetch() {
 	done
 }
 
-# merge <repository> <base> <ours> <theirs>: prints the merged tree
+# merge <repository> <base> <ours> <theirs>: prints the merged tree; exit status 3 is a conflict
 merge() {
-	local result
-	result=$(git -C "$1" merge-tree --write-tree --name-only --no-messages --merge-base="$2" "$3" "$4") || {
+	local result rc=0
+	result=$(git -C "$1" merge-tree --write-tree --name-only --no-messages --merge-base="$2" "$3" "$4") || rc=$?
+	if ((rc == 1)); then
 		echo "guest-test: merge conflict in $1:" >&2
 		sed 1d <<< "$result" >&2
-		exit 1
-	}
+		exit 3
+	fi
+	((rc == 0)) || exit "$rc"
 	echo "$result"
 }
 
@@ -143,13 +145,95 @@ have() { # <repository> <commit> <url>...: fetches the commit unless it is there
 }
 
 resolved() { echo "$2 $3" | tee -a "$1/shas"; } # <out> <name> <commit>
+note() { echo "$2" | tee -a "$1/shas"; } # <out> <line>: kept with the commits, so that it reaches the summary
+
+# Runs the command in a subshell with errexit on (a condition would turn it off) and leaves its status
+# in rc: 0, or 3 for a merge conflict. Anything else stops the script.
+attempt() {
+	set +e
+	(set -e; "$@")
+	rc=$?
+	set -e
+	((rc == 0 || rc == 3)) || exit "$rc"
+}
+
+# apply_ref <out> <repository> <name> <commit> <nightly's commit> <command>...
+# Runs the command with a base commit appended: it puts base..commit onto the nightly. The base is
+# upstream's, so that only the ref's own changes are taken; where that cannot work, the nightly's.
+apply_ref() {
+	local out=$1 repo=$2 name=$3 ref=$4 nightly=$5 base bases fallback count why rc
+	shift 5
+	bases=$(git -C "$repo" merge-base --all "$ref" origin/HEAD)
+	mapfile -t bases <<< "$bases"
+	base=${bases[0]}
+	count=$(git -C "$repo" rev-list --count "${bases[@]}" --not "$nightly")
+	# a base that is the ref itself leaves nothing to take, right only if the nightly has the ref
+	if [[ $base == "$ref" ]] && ((count > 0)); then
+		why='already merged upstream'
+	# as when one part of a combined branch is merged: a single base would drop that part
+	elif ((${#bases[@]} > 1 && count > 0)); then
+		why='partly merged upstream'
+	else
+		attempt "$@" "$base"
+		if ((rc == 0)); then
+			((count == 0)) || note "$out" "$name: $count upstream commits below the ref were left out; a test that fails to compile or link may need them"
+			return
+		fi
+		why=conflict
+	fi
+	fallback=$(git -C "$repo" merge-base "$ref" "$nightly")
+	[[ $why != conflict || $fallback != "$base" ]] || die "$name: conflicts with the nightly"
+	attempt "$@" "$fallback"
+	((rc == 0)) || die "$name: conflicts with the nightly, also with the upstream commits since"
+	note "$out" "$name does not apply to the nightly alone ($why): taking it with the $count upstream commits since the nightly; \`after\` contains those too, but only in the BUILD directories: everything else is still the nightly's, so a failure in \`after\` can also come from that mix"
+}
+
+# darling_onto <base>: writes into $result the commit of the nightly plus base..$ref. Uses the
+# caller's nightly, ref, owner_repo, pinlist, index and result.
+darling_onto() {
+	local base_side=$1 ref_side=$ref tree path old new cur merged sub_repo
+	local -A pins=()
+	moved_pins "$1" "$ref" > "$pinlist"
+	# git calls a pin that both sides moved a conflict: merge inside the submodule, and take the
+	# pin out of the merge of darling
+	while read -r old new path <&3; do
+		cur=$(pin "$nightly" "$path")
+		[[ -n $cur ]] || continue
+		init_sub "$path"
+		sub_repo=$(repo_name "$path")
+		have "$path" "$new" "$GIT_BASE/${owner_repo%/*}/$sub_repo.git" origin
+		have "$path" "$old" origin
+		if [[ $cur == "$old" ]]; then
+			merged=$new
+		elif [[ $cur == "$new" ]]; then
+			merged=$cur
+		else
+			tree=$(merge "$path" "$old" "$cur" "$new")
+			merged=$cur
+			[[ $tree == "$(git -C "$path" rev-parse "$cur^{tree}")" ]] || merged=$(commit "$path" "$tree" "$cur" "$new")
+		fi
+		keep "$path" "$merged"
+		pins[$path]=$merged
+		tree=$(setpin "$base_side" "$path" "$cur")
+		base_side=$(commit . "$tree")
+		tree=$(setpin "$ref_side" "$path" "$cur")
+		ref_side=$(commit . "$tree")
+	done 3< "$pinlist"
+	tree=$(merge . "$base_side" "$nightly" "$ref_side")
+	for path in "${!pins[@]}"; do
+		tree=$(setpin "$tree" "$path" "${pins[$path]}")
+	done
+	commit . "$tree" "$nightly" > "$result"
+}
+
+# sub_onto <path> <ours> <theirs> <base>: writes the merged tree into $result
+sub_onto() { merge "$1" "$4" "$2" "$3" > "$result"; }
 
 # Every ref is applied as its net diff against upstream: merging the ref itself would also bring in
 # everything upstream has gained since the nightly.
 source_tree() {
-	local out nightly head owner_repo='' ref='' base base_side ref_side tree path old new cur merged sub_repo sub_ref
-	local pinlist
-	local -A pins=()
+	local out nightly head owner_repo='' ref='' tree path old new cur merged sub_ref
+	local pinlist result name
 	out=$(realpath "$1")
 	export GIT_LFS_SKIP_SMUDGE=1
 	export GIT_AUTHOR_NAME=guest-test GIT_AUTHOR_EMAIL=guest-test@invalid GIT_COMMITTER_NAME=guest-test GIT_COMMITTER_EMAIL=guest-test@invalid
@@ -158,6 +242,7 @@ source_tree() {
 	cd "$2"
 	index=$(mktemp -u)
 	pinlist=$(mktemp)
+	result=$(mktemp)
 	nightly=$(cat "$out/nightly")
 	nightly=$(git rev-parse --verify "${nightly##*-}^{commit}")
 	git checkout -q --detach "$nightly"
@@ -166,43 +251,13 @@ source_tree() {
 
 	read -r owner_repo ref < "$out/darling" || true
 	if [[ -n $owner_repo ]]; then
+		name=$ref
 		git fetch -q "$GIT_BASE/$owner_repo.git" "$ref"
 		new=$(git rev-parse --verify 'FETCH_HEAD^{commit}')
 		resolved "$out" "$owner_repo@$ref" "$new"
 		ref=$new
-		base=$(git merge-base "$ref" origin/HEAD)
-		base_side=$base ref_side=$ref
-		moved_pins "$base" "$ref" > "$pinlist"
-		# git calls a pin that both sides moved a conflict: merge inside the submodule, and take the
-		# pin out of the merge of darling
-		while read -r old new path <&3; do
-			cur=$(pin "$nightly" "$path")
-			[[ -n $cur ]] || continue
-			init_sub "$path"
-			sub_repo=$(repo_name "$path")
-			have "$path" "$new" "$GIT_BASE/${owner_repo%/*}/$sub_repo.git" origin
-			have "$path" "$old" origin
-			if [[ $cur == "$old" ]]; then
-				merged=$new
-			elif [[ $cur == "$new" ]]; then
-				merged=$cur
-			else
-				tree=$(merge "$path" "$old" "$cur" "$new")
-				merged=$cur
-				[[ $tree == "$(git -C "$path" rev-parse "$cur^{tree}")" ]] || merged=$(commit "$path" "$tree" "$cur" "$new")
-			fi
-			keep "$path" "$merged"
-			pins[$path]=$merged
-			tree=$(setpin "$base_side" "$path" "$cur")
-			base_side=$(commit . "$tree")
-			tree=$(setpin "$ref_side" "$path" "$cur")
-			ref_side=$(commit . "$tree")
-		done 3< "$pinlist"
-		tree=$(merge . "$base_side" "$nightly" "$ref_side")
-		for path in "${!pins[@]}"; do
-			tree=$(setpin "$tree" "$path" "${pins[$path]}")
-		done
-		head=$(commit . "$tree" "$nightly")
+		apply_ref "$out" . "$owner_repo@$name" "$ref" "$nightly" darling_onto
+		head=$(cat "$result")
 	fi
 
 	while read -r path owner_repo sub_ref <&3; do
@@ -213,8 +268,8 @@ source_tree() {
 		git -C "$path" fetch -q "$GIT_BASE/$owner_repo.git" "$sub_ref"
 		new=$(git -C "$path" rev-parse --verify 'FETCH_HEAD^{commit}')
 		resolved "$out" "$owner_repo@$sub_ref" "$new"
-		base=$(git -C "$path" merge-base "$new" origin/HEAD)
-		tree=$(merge "$path" "$base" "$cur" "$new")
+		apply_ref "$out" "$path" "$owner_repo@$sub_ref" "$new" "$cur" sub_onto "$path" "$cur" "$new"
+		tree=$(cat "$result")
 		if [[ $tree != "$(git -C "$path" rev-parse "$cur^{tree}")" ]]; then
 			merged=$(commit "$path" "$tree" "$cur" "$new")
 			keep "$path" "$merged"

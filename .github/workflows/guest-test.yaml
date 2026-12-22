@@ -80,6 +80,9 @@ jobs:
         name: build
         path: out/
         retention-days: 14
+    # the test jobs print the commits and notes, but do not run then
+    - if: failure()
+      run: if [[ -f out/shas ]]; then sed 's/^/- /' out/shas >> "$GITHUB_STEP_SUMMARY"; fi
 
   test:
     needs: build
