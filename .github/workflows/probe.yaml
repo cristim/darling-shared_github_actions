@@ -1,0 +1,47 @@
+name: mac probe, slice of child programs
+on: { push: { branches: [ "ci-proof/mac-child-slice" ] } }
+permissions: { contents: read }
+jobs:
+  probe:
+    runs-on: macos-latest
+    timeout-minutes: 10
+    steps:
+    - run: |
+        sw_vers; uname -m; lipo -archs /bin/bash /usr/bin/uname; pgrep -q oahd && echo "Rosetta is running"
+        echo "x86_64 bash itself: $(arch -x86_64 /bin/bash -c 'echo ${BASH_VERSINFO[5]}')"
+        cat > t.c <<'C'
+        #include <spawn.h>
+        #include <stdio.h>
+        #include <stdlib.h>
+        #include <string.h>
+        #include <sys/sysctl.h>
+        #include <sys/wait.h>
+        #include <unistd.h>
+        extern char **environ;
+        static const char *me(void) {
+        #ifdef __x86_64__
+          return "x86_64";
+        #else
+          return "arm64";
+        #endif
+        }
+        int main(int c, char **v) {
+          int t = -1, a = -1; size_t n = sizeof t;
+          if (sysctlbyname("sysctl.proc_translated", &t, &n, 0, 0)) t = -1;
+          n = sizeof a;
+          if (sysctlbyname("sysctl.proc_exec_affinity", &a, &n, 0, 0)) a = -1;
+          printf("%s: %s, proc_translated %d, proc_exec_affinity %d\n", c > 1 ? v[1] : "start", me(), t, a);
+          fflush(stdout);
+          if (c > 1) return 0;
+          pid_t p; int s;
+          char *a1[] = { v[0], "by posix_spawn", 0 }, *a2[] = { v[0], "by fork and execv", 0 };
+          posix_spawn(&p, v[0], 0, 0, a1, environ); waitpid(p, &s, 0);
+          if (!(p = fork())) { execv(v[0], a2); _exit(1); }
+          waitpid(p, &s, 0);
+          system("echo \"grandchild through sh: $(./t third)\"");
+        }
+        C
+        sed -i '' 's/^        //' t.c
+        clang -arch arm64 -arch x86_64 -o t t.c && lipo -archs t
+        echo "--- from arm64"; ./t; echo "--- from x86_64"; arch -x86_64 ./t
+        echo "--- uname from x86_64 bash: $(arch -x86_64 /bin/bash -c 'uname -m')"
