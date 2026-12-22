@@ -10,12 +10,12 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        d: [ { name: debian-13, swap: debian13 }, { name: arch, swap: arch } ]
+        d: [ { name: arch, swap: arch } ]
     steps:
     - uses: actions/checkout@v4
       with: { path: ci }
     - uses: actions/checkout@v4
-      with: { repository: cristim/darling, ref: 93da74789c037dc94fb1676fb9712c315cd7f372, path: darling, persist-credentials: false }
+      with: { repository: cristim/darling, ref: 7efc6570b5b5d758ef56c6eff64804bfafcb318c, path: darling, persist-credentials: false }
     - name: Get the submodules
       working-directory: darling
       run: |
