@@ -1,5 +1,5 @@
 name: proof nightly publish
-on: { push: { branches: [ "ci-proof/nightly-publish" ] } }
+on: { push: { branches: [ "ci-proof/nightly-publish" ] } } # second try
 permissions: { contents: read }
 jobs:
   publish:
