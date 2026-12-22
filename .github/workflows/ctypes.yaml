@@ -1,4 +1,4 @@
-name: ctypes with libffi's allocator
+name: ctypes and fiddle with libffi's allocator
 on: { push: { branches: [ "ci-proof/ctypes-arm64" ] } }
 permissions: { contents: read, actions: read }
 defaults: { run: { shell: bash } }
@@ -20,11 +20,12 @@ jobs:
       run: |
         run() { env -i HOME="$HOME" CI=true PERL_USE_UNSAFE_INC=1 PATH=/usr/sbin:/usr/bin:/sbin:/bin "$@"; }
         run make -f debian/rules override_dh_auto_configure-indep > configure.log 2>&1 || { tail -50 configure.log; exit 1; }
-        one() { run make -C debbuild -j$(nproc) py27__ctypes > "$1.log" 2>&1 || { grep -nE 'rror|\*\*\*' "$1.log" | head -20; tail -40 "$1.log"; exit 1; }
-          so=$(find debbuild/src/external/python -name _ctypes.so -type f); echo "$so"; mkdir -p "out/$1"; cp "$so" "out/$1/"
+        one() { run make -C debbuild -j$(nproc) py27__ctypes ruby_fiddle > "$1.log" 2>&1 || { grep -nE 'rror|\*\*\*' "$1.log" | head -20; tail -40 "$1.log"; exit 1; }
+          so=$(find debbuild/src/external/python -name _ctypes.so -type f); echo "$so"; mkdir -p "out/$1"; cp "$so" $(find debbuild/src/external/ruby -name fiddle.bundle -type f) "out/$1/"
           for a in x86_64 arm64; do echo "$1 $a"; llvm-nm-21 -arch $a "out/$1/_ctypes.so" | grep ffi_closure; done; }
         time one before
         git -C src/external/python fetch -q --depth 1 https://github.com/cristim/darling-python.git 3293f0bc2eb0461cacdbd422b1d5e57c554367a0 && git -C src/external/python checkout -q 3293f0bc2eb0461cacdbd422b1d5e57c554367a0
+        git -C src/external/ruby fetch -q --depth 1 https://github.com/cristim/darling-ruby.git 1b90ecd25c01fdddace7ce8ac03f8fd1eed4ef05 && git -C src/external/ruby checkout -q 1b90ecd25c01fdddace7ce8ac03f8fd1eed4ef05
         time one after; ls -l out/*; df -h / | tail -1
     - uses: actions/upload-artifact@v4
       with: { name: modules, path: out, retention-days: 7 }
@@ -47,8 +48,8 @@ jobs:
         rm -f debs/darling-cli-devenv_*.deb debs/*dbgsym*
         DEBIAN_FRONTEND=noninteractive apt-get install -yq ./debs/*.deb > install.log 2>&1 || { tail -40 install.log; exit 1; }
     - run: |
-        useradd -m tester; mkdir -p /work; cp t.sh /work/; chown tester /prefix
-        f=$(find /usr/libexec/darling/System/Library/Frameworks/Python.framework/Versions/2.7 -name _ctypes.so); echo "$f"; [ -f "$f" ]
-        for v in before after; do echo "######## $v"; cp modules/$v/_ctypes.so "$f"
-          su tester -c "ulimit -c 0; DPREFIX=/prefix/$v timeout 600 darling shell sh /Volumes/SystemRoot/work/t.sh" 2>&1 | tee $v.log; su tester -c "DPREFIX=/prefix/$v timeout 60 darling shutdown" || true; done
-        grep -q ^DONE after.log; ! grep -E '^status [^0]' after.log; [ "$(grep -c '^status 0' after.log)" = 7 ]
+        useradd -m tester; mkdir -p /work; cp t*.sh /work/; chown tester /prefix
+        f=$(find /usr/libexec/darling/System/Library/Frameworks/Python.framework/Versions/2.7 -name _ctypes.so); echo "$f"; [ -f "$f" ]; g=$(find /usr/libexec/darling/System/Library/Frameworks/Ruby.framework -name fiddle.bundle); echo "$g"; [ -f "$g" ]
+        for v in before after; do echo "######## $v"; cp modules/$v/_ctypes.so "$f"; cp modules/$v/fiddle.bundle "$g"
+          su tester -c "ulimit -c 0; DPREFIX=/prefix/$v timeout 600 darling shell sh -c \"cd /Volumes/SystemRoot/work; sh t.sh; sh t2.sh; sh t3.sh\"" 2>&1 | tee $v.log; su tester -c "DPREFIX=/prefix/$v timeout 60 darling shutdown" || true; done
+        grep -q ^DONE after.log; ! grep -E '^status [^0]' after.log; [ "$(grep -c '^status 0' after.log)" = 13 ]
