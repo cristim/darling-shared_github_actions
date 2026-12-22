@@ -7,7 +7,7 @@ jobs:
     timeout-minutes: 10
     steps:
     - run: |
-        sw_vers; uname -m; lipo -archs /bin/bash /usr/bin/uname; pgrep -q oahd && echo "Rosetta is running"
+        sw_vers; uname -m; lipo -archs /bin/bash; lipo -archs /usr/bin/uname; pgrep -q oahd && echo "Rosetta is running" || true
         echo "x86_64 bash itself: $(arch -x86_64 /bin/bash -c 'echo ${BASH_VERSINFO[5]}')"
         cat > t.c <<'C'
         #include <spawn.h>
