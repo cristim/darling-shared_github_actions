@@ -24,6 +24,7 @@ runs:
         for attempt in 1 2 3; do
           git submodule update --init --recursive --force --depth 1 --jobs 8 && exit 0
           echo "::warning::Submodule checkout attempt $attempt failed"
+          sleep 30
         done
         exit 1
       shell: bash
