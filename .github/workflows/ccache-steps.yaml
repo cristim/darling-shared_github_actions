@@ -34,15 +34,6 @@ jobs:
       with: {path: ~/.ccache, key: "new-timeout-${{ github.run_id }}-${{ github.run_attempt }}"}
     - env: {GH_TOKEN: "${{ github.token }}"}
       run: gh cache list --ref "$GITHUB_REF" --key new-timeout-
-  next-run:
-    needs: new-timeout
-    runs-on: ubuntu-latest
-    steps:
-    - uses: actions/checkout@v4
-    - run: ./toy/setup.sh 3000 a
-    - uses: actions/cache/restore@v4
-      with: {path: ~/.ccache, key: none, restore-keys: new-timeout-}
-    - run: ccache --zero-stats; timeout 1m ./toy/make-deb > /dev/null; ccache --show-stats --verbose
   older-build:
     runs-on: ubuntu-latest
     steps:
