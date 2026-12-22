@@ -1,2 +1,2 @@
-DARLING=cristim/darling@ci-proof/vimage-all-2
-BUILD=src/frameworks/Accelerate
+DARLING=cristim/darling@feat/applejpegxl
+BUILD=src/private-frameworks/AppleJPEGXL
