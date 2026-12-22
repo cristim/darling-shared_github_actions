@@ -43,7 +43,7 @@ jobs:
       working-directory: w/darling
       run: |
         ccache --zero-stats
-        timeout 270m ./tools/debian/make-deb --indep-only || {
+        timeout 130m ./tools/debian/make-deb --indep-only || {
           status=$?
           while pgrep -x 'ccache|clang.*' > /dev/null; do sleep 1; done
           exit $status
@@ -51,7 +51,7 @@ jobs:
     - name: Rebuild for each distribution
       working-directory: w/darling
       run: |
-        timeout 60m bash ../../ci/rebuild.sh || {
+        timeout 200m bash ../../ci/rebuild.sh || {
           status=$?
           while pgrep -x 'ccache|clang.*' > /dev/null; do sleep 1; done
           exit $status
@@ -62,7 +62,7 @@ jobs:
       uses: actions/cache/save@v4
       with: { path: ~/.ccache, key: "nightly-macho-${{ github.run_id }}-${{ github.run_attempt }}" }
     - if: always()
-      run: df -h /; mkdir -p dist; cp w/out-*.tar.zst w/trees/*.{sums,names,changed} w/build-*.log dist/ 2>/dev/null || true; ls -l dist
+      run: df -h /; mkdir -p dist; cp w/out-*.tar.zst w/trees/*.{sums,names,changed} w/build-*.log w/probe-*.log dist/ 2>/dev/null || true; ls -l dist
     - uses: actions/upload-artifact@v4
       if: always()
       with: { name: nightly-swap, path: dist/, retention-days: 14 }
