@@ -1,3 +1,2 @@
-DARLING=cristim/darling@ci-proof/vimage-jxl-nightly
-BUILD=src/frameworks/Accelerate
-BUILD=src/private-frameworks/AppleJPEGXL
+SUB=src/external/cocotron=cristim/darling-cocotron@fix/ctfont-default-cascade-list
+BUILD=src/external/cocotron/CoreText
