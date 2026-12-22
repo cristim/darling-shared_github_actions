@@ -1,5 +1,2 @@
-# KEY=VALUE lines; without any, the tests run on the plain nightly.
-# DARLING=owner/darling@ref
-# SUB=src/external/xnu=owner/darling-xnu@ref
-# BUILD=src/frameworks/Accelerate
-# CPU=arm64
+DARLING=cristim/darling@feat/vimage-lookup-tables
+BUILD=src/frameworks/Accelerate
