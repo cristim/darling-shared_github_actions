@@ -2,6 +2,7 @@ name: proof repack
 on: { push: { branches: [ "ci-proof/repack" ] } }
 permissions: { contents: read, actions: read }
 env: { DEBS_RUN: "50941846061" }
+defaults: { run: { shell: bash } }
 jobs:
   trees:
     runs-on: ubuntu-latest
@@ -57,36 +58,15 @@ jobs:
         DEBIAN_FRONTEND=noninteractive apt-get install -yq ./debs/*.deb > install.log 2>&1 || { tail -40 install.log; exit 1; }
         dpkg -l | grep -E ' (darling|libavcodec|libllvm|libgbm|ocl-icd|libvulkan)' | awk '{print $2,$3}'; ls -l /usr/bin/darling
     - run: bash repack.sh boot
-  rpm:
-    needs: trees
-    strategy: { fail-fast: false, matrix: { image: [ "fedora:44", "fedora:45" ] } }
+  unsigned:
     runs-on: ubuntu-latest
-    container: ${{ matrix.image }}
-    timeout-minutes: 60
+    container: fedora:45
+    timeout-minutes: 15
     steps:
-    - run: dnf install -yq git zstd tar gzip sudo rpm-build clang glibc-devel cmake python3 findutils diffutils >/dev/null; git config --global --add safe.directory '*'
-    - uses: actions/checkout@v4
-    - uses: actions/checkout@v4
-      with: { repository: cristim/darling, ref: feat/rpm-prebuilt-trees, path: darling }
-    - uses: actions/download-artifact@v4
-      with: { name: trees }
-    - name: Package
+    - name: How does this release treat a local package without a signature?
       run: |
-        cd darling
-        git config --file .gitmodules submodule.src/external/cctools-port.url https://github.com/darlinghq/cctools-port.git
-        git submodule sync src/external/cctools-port && git submodule update --init --depth 1 src/external/cctools-port
-        python3 tests/rpm-packaging.py
-        mkdir ../trees && tar -C ../trees --zstd -xpf ../trees.tar.zst
-        export DARLING_SRC=$PWD DARLING_COMMIT_DATE=20261222 DARLING_PREBUILT_TREES=$PWD/../trees
-        time bash rpm/build.bsh > ../rpm.log 2>&1 || { tail -60 ../rpm.log; exit 1; }
-        find ~/rpmbuild/RPMS -name '*.rpm' -printf '%s %f\n'
-    - name: Dependencies, files and modes
-      run: |
-        cd ~/rpmbuild/RPMS
-        for p in gui core-native iosurface cli-gui-common; do r=$(ls */darling-$p-0*.rpm); echo "== $p"; echo "Requires: $(rpm -qp --requires $r | sort | paste -sd' ')"; echo "Recommends: $(rpm -qp --recommends $r | sort | paste -sd' ')"; done
-        rpm -qp --qf '[%{FILEMODES:perms} %{FILENAMES}\n]' */darling-core-native-0*.rpm | grep ' /usr/bin/darling$' | tee mode; grep -q '^-rwsr' mode
-        rpm -qp --recommends */darling-gui-0*.rpm | grep -q libavcodec
-        # every file of the trees is in a package (cli_dev is the separate darling-cli-devenv)
-        (cd "$GITHUB_WORKSPACE/trees" && for c in *; do (cd $c && find . ! -type d -printf '/%P\n'); done) | sort -u > want
-        rpm -qlp */*.rpm | sort -u > have; comm -23 want have | tee missing | head; [ ! -s missing ]
-        echo "what a plain Fedora would miss, as these trees were built on Ubuntu:"; dnf install --assumeno $(ls $PWD/*/darling-*.rpm | grep -v -E 'devenv-0|macho-deps') 2>&1 | grep -iE 'nothing provides|conflict' | sort -u | head -20 || true
+        dnf install -yq rpm-build >/dev/null; rpm --version; rpm --eval '%{_pkgverify_level} %{_pkgverify_flags}'
+        printf 'Name: probe\nVersion: 1\nRelease: 1\nSummary: x\nLicense: MIT\nBuildArch: noarch\n%%description\nx\n%%files\n' > probe.spec
+        rpmbuild -bb probe.spec > /dev/null 2>&1; r=$(ls ~/rpmbuild/RPMS/noarch/probe*.rpm)
+        t() { echo "\$ $*"; "$@" 2>&1 | tail -4; echo "status ${PIPESTATUS[0]}"; rpm -q probe && rpm -e probe || true; }
+        t rpm -U $r; t rpm -U --nosignature $r; t dnf install -y $r; t dnf install -y --no-gpgchecks $r
