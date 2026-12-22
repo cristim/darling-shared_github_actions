@@ -1,2 +1,5 @@
-DARLING=cristim/darling@ci-proof/guest-test-self
-BUILD=src/frameworks/ForceFeedback
+DARLING=cristim/darling@ci-proof/guest-tests-overlays
+BUILD=src/frameworks/AVFoundation
+BUILD=src/frameworks/SpriteKit
+BUILD=src/frameworks/SceneKit
+BUILD=src/frameworks/CloudKit

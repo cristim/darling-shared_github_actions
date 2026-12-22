@@ -1,7 +1,4 @@
-30 tests/guest-test-self/ok.sh one two
-20 tests/guest-test-self/hang.sh
-30 tests/guest-test-self/ok.sh one two
-30 tests/guest-test-self/exit3.sh
-30 tests/guest-test-self/crash.m
-30 tests/guest-test-self/broken.c
-30 tests/guest-test-self/ok.sh one two
+60 tests/src/avfoundation_swift_overlay_selectors.m
+60 tests/src/spritekit_warp_grid.m
+60 tests/src/scenekit_bounding_volume.m
+60 tests/src/cloudkit_types.m
