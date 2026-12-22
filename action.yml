@@ -16,13 +16,13 @@ runs:
       env:
         GH_TOKEN: ${{ github.token }}
       run: |
-        read -r sha date < <(gh api "repos/darlinghq/darling/actions/workflows/actions.yaml/runs?branch=master&event=push&status=success&per_page=1" --jq '.workflow_runs[0] // empty | "\(.head_sha) \(.created_at)"') || true
-        if [ -z "$sha" ]; then
+        base=$(gh api "repos/darlinghq/darling/actions/workflows/actions.yaml/runs?branch=master&event=push&status=success&per_page=1" --jq '.workflow_runs[0] // empty | "\(.head_sha) \(.created_at)"')
+        if [ -z "$base" ]; then
           echo "::error::No successful Darling CI run found on darling's master"
           exit 1
         fi
-        echo "sha=$sha" >> "$GITHUB_OUTPUT"
-        echo "::notice::Building against darling $sha, the last master commit that passed Darling CI (from $date)"
+        echo "sha=${base% *}" >> "$GITHUB_OUTPUT"
+        echo "::notice::Building against darling ${base% *}, the last master commit that passed Darling CI (from ${base#* })"
       shell: bash
 
     - name: Checkout Darling
