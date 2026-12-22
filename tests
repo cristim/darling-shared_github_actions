@@ -1,1 +1,6 @@
-180 tests/src/vimage_lookup_tables.c
+120 src/external/xnu/darling/tests/guest-proof/vchroot.sh
+120 src/external/xnu/darling/tests/guest-proof/procfd.sh
+120 src/external/xnu/darling/tests/guest-proof/regionpath.c
+120 src/external/xnu/darling/tests/guest-proof/rusage.c
+120 src/external/xnu/darling/tests/guest-proof/leftover.c
+300 src/external/xnu/darling/tests/execve-script-interpreter.c
