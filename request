@@ -1,2 +1,2 @@
-DARLING=cristim/darling@ci-proof/guest-tests-overlays
-BUILD=src/frameworks/CloudKit
+SUB=src/external/xnu=cristim/darling-xnu@ci-proof/semctl-guest
+BUILD=src/external/xnu/darling/src/libsystem_kernel
