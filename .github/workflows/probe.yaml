@@ -3,7 +3,7 @@ on: { push: { branches: [ "ci-proof/mac-child-slice" ] } }
 permissions: { contents: read }
 jobs:
   probe:
-    runs-on: macos-latest
+    runs-on: macos-14
     timeout-minutes: 10
     steps:
     - run: |
