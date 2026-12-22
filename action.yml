@@ -9,10 +9,27 @@ inputs:
 runs:
   using: composite
   steps:
+    # The tip of master is sometimes broken, which would fail every submodule's
+    # build. event=push leaves out pull requests from a fork's master branch.
+    - name: Find the last Darling commit that passed CI
+      id: base
+      env:
+        GH_TOKEN: ${{ github.token }}
+      run: |
+        sha=$(gh api "repos/darlinghq/darling/actions/workflows/actions.yaml/runs?branch=master&event=push&status=success&per_page=1" --jq '.workflow_runs[0].head_sha // empty')
+        if [ -z "$sha" ]; then
+          echo "::error::No successful Darling CI run found on darling's master"
+          exit 1
+        fi
+        echo "sha=$sha" >> "$GITHUB_OUTPUT"
+        echo "::notice::Building against darling $sha, the last master commit that passed Darling CI"
+      shell: bash
+
     - name: Checkout Darling
       uses: actions/checkout@v7
       with:
         repository: darlinghq/darling
+        ref: ${{ steps.base.outputs.sha }}
 
     # Fetch the submodules with plain git, as darling's own workflow does: it
     # runs in parallel, and Git LFS files (such as darling-swift's runtime
