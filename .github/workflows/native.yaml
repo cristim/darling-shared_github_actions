@@ -17,8 +17,7 @@ jobs:
       matrix:
         runner: [ ubuntu-24.04-arm ]
         distro:
-          - { name: fedora-44, image: "fedora:44" }
-          - { name: fedora-45, image: "fedora:45" }
+          - { name: ubuntu-26.04, image: "ubuntu:26.04" }
     steps:
     - uses: actions/checkout@v4
     - uses: actions/checkout@v4
@@ -27,6 +26,7 @@ jobs:
         ref: ${{ inputs.ref || 'b614bfe89ae4696b97d1dd4889782f371acc38a1' }}
         path: darling
         persist-credentials: false
+    - run: patch -p1 -d darling < emu.patch
     - name: Get the submodules of the Linux part
       working-directory: darling
       run: |
