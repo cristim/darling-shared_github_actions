@@ -1,0 +1,22 @@
+name: proof host libs
+on: { push: { branches: [ "ci-proof/host-libs" ] } }
+permissions: { contents: read }
+jobs:
+  deps:
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix: { image: [ "ubuntu:22.04", "ubuntu:24.04", "ubuntu:26.04", "debian:12", "debian:13", "fedora:44", "fedora:45" ] }
+    runs-on: ubuntu-latest
+    container: ${{ matrix.image }}
+    timeout-minutes: 20
+    steps:
+      - name: Install
+        run: |
+          if command -v apt-get; then apt-get update -q && DEBIAN_FRONTEND=noninteractive apt-get install -yq --no-install-recommends git ca-certificates clang dpkg-dev binutils libegl1 libgbm1 ocl-icd-libopencl1 >/dev/null
+          else dnf install -yq git clang binutils python3 rpm-build cmake >/dev/null; fi
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: { repository: cristim/darling, ref: fix/package-dlopen-libraries, path: darling, sparse-checkout: "/*\n!/src/\n/src/buildtools/\n/src/frameworks/IOSurface/\n/src/frameworks/OpenCL/\n", sparse-checkout-cone-mode: false }
+      - name: Prove
+        run: bash host-libs-proof.sh "$PWD/darling"
