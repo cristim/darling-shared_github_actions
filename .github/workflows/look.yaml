@@ -1,0 +1,20 @@
+name: look at the swap result
+on: { push: { branches: [ "ci-proof/swap-look" ] } }
+permissions: { contents: read, actions: read }
+jobs:
+  look:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+    - uses: actions/download-artifact@v4
+      with: { name: nightly-swap, path: d, run-id: 51029979291, github-token: "${{ github.token }}" }
+    - run: |
+        cd d; ls -l
+        echo "=== first steps"; grep -aE '^\[' build-fedora45.log | head -60 | cut -c1-170
+        echo "=== regenerated"; grep -aE '^\[.*(Generating|Linking|Running|Copying)' build-fedora45.log | head -60 | cut -c1-170
+        echo "=== kinds"; grep -aoE '^\[[^]]*\] [A-Z][a-z]+ [A-Za-z]+' build-fedora45.log | sed 's/^[^]]*\] //' | sort | uniq -c | sort -rn | head -25
+        echo "=== not steps"; grep -avE '^\[' build-fedora45.log | cut -c1-200 | head -40
+        echo "=== names"; diff base.names fedora45.names || true
+        echo "=== changed by kind"; sed 's/.*\.\///' fedora45.changed | awk -F/ '{print $2"/"$3"/"$4"/"$5"/"$6}' | sort | uniq -c | sort -rn | head -40
+        echo "=== changed"; head -150 fedora45.changed | cut -c1-200
+    - run: tail -c 3000 d/build-arch.log || true
