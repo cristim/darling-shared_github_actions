@@ -2,6 +2,9 @@
 # Builds the Linux-only part of Darling (install component core_native) in a distribution's container.
 # usage, as root: native.sh <darling checkout> <output directory>
 # Leaves the install tree in <output>/core_native and, with its modes, in <output>/core_native.tar.
+# On arm64 the tree also gets FEX's x86_64 backend, which needs two variables:
+#   FEXCORE_SOURCE_DIR  a FEX checkout at the commit in src/startup/mldr/emu/fex/FEX_VERSION
+#   FEXCORE_CACHE_DIR   where to keep FEX's build, one directory per compiler
 set -euo pipefail
 src=$(realpath "$1"); mkdir -p "$2"; out=$(realpath "$2"); build=$out/build tree=$out/core_native
 [[ ! -e $tree ]] || { echo "$tree already exists" >&2; exit 1; }
@@ -13,15 +16,22 @@ export CCACHE_DIR=${CCACHE_DIR:-$out/ccache} CCACHE_MAXSIZE=100M CCACHE_COMPILER
 # debian/rules
 options=(-DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_POSITION_INDEPENDENT_CODE=ON -DDEBIAN_PACKAGING=ON
 	-DCOMPONENTS=stock,jsc,cli_extra,cli_dev_gui_stubs -DCMAKE_BUILD_TYPE=RelWithDebInfo)
+arm64=
+if [[ $(uname -m) = aarch64 ]]; then
+	arm64=1
+	fex_src=$(realpath "${FEXCORE_SOURCE_DIR:?needed on arm64}")
+	mkdir -p "${FEXCORE_CACHE_DIR:?needed on arm64}"; fex_cache=$(realpath "$FEXCORE_CACHE_DIR")
+	pin=$(tr -d '[:space:]' < "$src/src/startup/mldr/emu/fex/FEX_VERSION")
+fi
 case $ID in
 ubuntu | debian)
 	export DEBIAN_FRONTEND=noninteractive
 	apt-get update -q
-	apt-get install -yq --no-install-recommends build-essential ccache file git
+	apt-get install -yq --no-install-recommends build-essential ccache file git ${arm64:+libxxhash-dev ninja-build python3}
 	apt-get build-dep -yq --no-install-recommends "$src"
 	;;
 fedora)
-	dnf install -yq dnf5-plugins ccache file git-core
+	dnf install -yq dnf5-plugins ccache file git-core ${arm64:+xxhash-devel ninja-build python3}
 	# some of the spec's packages are only for the Mach-O part (python2) and are not in every release
 	dnf builddep -yq --skip-unavailable --define '_without_macho 1' "$src/rpm/SPECS/darling.spec"
 	# rpm/SPECS/darling.spec
@@ -39,12 +49,32 @@ arch | archarm)
 	fi
 	pacman "${pacman_options[@]}" base-devel clang llvm cmake ccache git file python pkgconf libcap \
 		libbsd openssl libxml2 dbus cairo gdk-pixbuf2 glib2 librsvg libjpeg-turbo libpng libtiff giflib \
-		freetype2 fontconfig libx11 libxext libxrandr libxi libxcursor xorgproto linux-api-headers
+		freetype2 fontconfig libx11 libxext libxrandr libxi libxcursor xorgproto linux-api-headers ${arm64:+xxhash ninja}
 	;;
 *) echo "unsupported distribution: $ID" >&2; exit 1 ;;
 esac
 
 SECONDS=0
+if [[ $arm64 ]]; then
+	[[ $(git -C "$fex_src" rev-parse HEAD) = "$pin" ]] || { echo "$fex_src is not FEX $pin" >&2; exit 1; }
+	compiler=$(clang++ --version | sha256sum | cut -c1-12)
+	fex_build=$fex_cache/$compiler
+	if [[ ! -e $fex_build/complete ]]; then
+		"$src/tests/mldr/build-fex-for-shim.sh" "$fex_src" "$fex_build"
+		# fmt goes into the shim: the headers are FEX's (12.x), which a distribution's libfmt need
+		# not match, and nothing installs or finds the shared copy the script above builds
+		cmake -S "$fex_src/External/fmt" -B "$fex_build/fmt-static" -G Ninja -DCMAKE_BUILD_TYPE=Release \
+			-DCMAKE_C_COMPILER=clang -DCMAKE_CXX_COMPILER=clang++ -DBUILD_SHARED_LIBS=OFF \
+			-DCMAKE_POSITION_INDEPENDENT_CODE=ON -DFMT_TEST=OFF -DFMT_DOC=OFF
+		cmake --build "$fex_build/fmt-static" -j "$(nproc)"
+		touch "$fex_build/complete"
+	fi
+	echo "$compiler" > "$fex_cache/compiler-id"
+	# CMake takes FEX's cache on trust; this checks that it was built with preserve_all, among others
+	FEXCORE_SOURCE_DIR=$fex_src FEXCORE_BUILD_DIR=$fex_build python3 "$src/tests/mldr/build-fexcore-shim.py" --check
+	options+=(-DWITH_FEXCORE=ON "-DFEXCORE_SOURCE_DIR=$fex_src" "-DFEXCORE_BUILD_DIR=$fex_build"
+		"-DFEXCORE_FMT_LIBRARY=$fex_build/fmt-static/libfmt.a")
+fi
 env -u CFLAGS -u CXXFLAGS -u CPPFLAGS -u LDFLAGS cmake -S "$src" -B "$build" "${options[@]}" -DDARLING_BUILD_MACHO=OFF
 cmake --build "$build" -j "$(nproc)"
 DESTDIR=$tree cmake -DCOMPONENT=core_native -P "$build/cmake_install.cmake"
@@ -67,6 +97,20 @@ for program in bin/darling bin/darlingserver libexec/darling/bin/mldr libexec/da
 	LC_ALL=C readelf -h "$path" | grep -q "Machine:.*$machine\$" || fail "usr/$program is not built for $machine"
 done
 [[ -u $tree/usr/bin/darling ]] || fail 'usr/bin/darling is not setuid'
+
+if [[ $arm64 ]]; then
+	# where mldr looks for it (src/startup/mldr/emu/emu_engine.cpp)
+	shim=$tree/usr/libexec/darling/lib/libdarling-fexcore.so
+	if [[ ! -f $shim ]]; then
+		fail 'usr/libexec/darling/lib/libdarling-fexcore.so is missing'
+	else
+		file -b "$shim"
+		LC_ALL=C readelf -h "$shim" | grep -q "Machine:.*$machine\$" || fail "the FEX backend is not built for $machine"
+		! LC_ALL=C readelf -d "$shim" | grep -q 'NEEDED.*libfmt' || fail 'the FEX backend needs a shared libfmt'
+		python3 -c 'import ctypes, sys; ctypes.CDLL(sys.argv[1]).darling_emu_run_thread' "$shim" ||
+			fail 'the FEX backend does not load'
+	fi
+fi
 
 echo 'NEEDED:'
 # readelf complains about every file that is not ELF

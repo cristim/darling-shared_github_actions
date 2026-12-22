@@ -13,9 +13,9 @@ jobs:
     timeout-minutes: 60
     strategy:
       fail-fast: false
-      max-parallel: 4
+      max-parallel: 1
       matrix:
-        runner: [ ubuntu-latest, ubuntu-24.04-arm ]
+        runner: [ ubuntu-24.04-arm ]
         distro:
           - { name: ubuntu-26.04, image: "ubuntu:26.04" }
           - { name: debian-13, image: "debian:13" }
@@ -41,6 +41,35 @@ jobs:
         done
         git submodule sync -- "${paths[@]}"
         git submodule update --init --depth 1 -- "${paths[@]}"
+    # FEX, the x86_64 emulator of the arm64 packages: the same commit and submodules as fex-shim.yaml
+    - name: Read the pinned FEX commit
+      id: pin
+      if: runner.arch == 'ARM64'
+      run: |
+        sha=$(tr -d '[:space:]' < darling/src/startup/mldr/emu/fex/FEX_VERSION)
+        [[ $sha =~ ^[0-9a-f]{40}$ ]]
+        echo "sha=$sha" >> "$GITHUB_OUTPUT"
+    - uses: actions/checkout@v4
+      if: runner.arch == 'ARM64'
+      with:
+        repository: FEX-Emu/FEX
+        ref: ${{ steps.pin.outputs.sha }}
+        path: fex-src
+        persist-credentials: false
+    - name: Get the submodules of FEXCore
+      if: runner.arch == 'ARM64'
+      working-directory: fex-src
+      run: git submodule update --init --depth 1 External/fmt External/range-v3 External/unordered_dense Source/Common/cpp-optparse
+    # The compiler is known only inside the container, so the newest entry is restored and native.sh
+    # picks the directory of its compiler; an entry is saved under that compiler's name.
+    - name: Restore the FEX build
+      id: fex
+      if: runner.arch == 'ARM64'
+      uses: actions/cache/restore@v4
+      with:
+        path: fex-cache
+        key: fexcore-${{ matrix.distro.name }}-${{ steps.pin.outputs.sha }}-${{ hashFiles('darling/tests/mldr/build-fex-for-shim.sh') }}-
+        restore-keys: fexcore-${{ matrix.distro.name }}-${{ steps.pin.outputs.sha }}-${{ hashFiles('darling/tests/mldr/build-fex-for-shim.sh') }}-
     # Docker Hub has no official Arch Linux ARM image, so it is made from the project's root file system
     - name: Import the Arch Linux ARM image
       id: alarm
@@ -67,10 +96,24 @@ jobs:
     - name: Build
       env: { IMAGE: "${{ steps.alarm.outputs.image || matrix.distro.image }}" }
       run: |
-        docker run --rm -v "$PWD:/w" -e CCACHE_DIR=/w/ccache "$IMAGE" bash /w/native.sh /w/darling /w/out
+        docker run --rm -v "$PWD:/w" -e CCACHE_DIR=/w/ccache \
+          -e FEXCORE_SOURCE_DIR=/w/fex-src -e FEXCORE_CACHE_DIR=/w/fex-cache \
+          "$IMAGE" bash /w/native.sh /w/darling /w/out
     - name: Give the cache to the runner's user
       if: always()
-      run: if [ -d ccache ]; then sudo chown -R "$(id -u):$(id -g)" ccache; fi
+      run: for d in ccache fex-cache; do if [ -d $d ]; then sudo chown -R "$(id -u):$(id -g)" $d; fi; done
+    - name: Name the FEX build
+      id: fexkey
+      if: always() && runner.arch == 'ARM64' && steps.pin.outcome == 'success'
+      run: |
+        if [ -f fex-cache/compiler-id ]; then
+          echo "key=fexcore-${{ matrix.distro.name }}-${{ steps.pin.outputs.sha }}-${{ hashFiles('darling/tests/mldr/build-fex-for-shim.sh') }}-$(cat fex-cache/compiler-id)" >> "$GITHUB_OUTPUT"
+        fi
+    - uses: actions/cache/save@v4
+      if: always() && steps.fexkey.outputs.key && steps.fexkey.outputs.key != steps.fex.outputs.cache-matched-key
+      with:
+        path: fex-cache
+        key: ${{ steps.fexkey.outputs.key }}
     - uses: actions/cache/save@v4
       if: always()
       with:
