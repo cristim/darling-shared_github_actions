@@ -12,7 +12,7 @@ jobs:
     - env: { GIT_LFS_SKIP_SMUDGE: 1 }
       run: |
         git submodule update --init --recursive --depth 1 --jobs 8
-        git -C src/external/icu lfs pull
+        git -C src/external/icu lfs pull; git -C src/external/swift lfs pull
         sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache
         sudo apt-get update -q && sudo apt-get install -yq devscripts equivs debhelper >/dev/null
         sudo mk-build-deps -i -r -t "apt-get --no-install-recommends -yq" debian/control >/dev/null
