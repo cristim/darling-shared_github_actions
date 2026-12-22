@@ -76,7 +76,12 @@ NOTES
 
 gh release create nightly-staging -R "$repo" --draft --prerelease --latest=false \
 	--title "Nightly $DATE" --notes-file notes.md "${assets[@]}" SHA256SUMS
-new=$(release_ids nightly-staging true)
+# a new draft can be missing from the list for a moment
+for _ in {1..12}; do
+	new=$(release_ids nightly-staging true)
+	[[ -z $new ]] || break
+	sleep 5
+done
 [[ $new =~ ^[0-9]+$ ]] || { echo "expected one staging draft, found: $new" >&2; exit 1; }
 
 # two published releases cannot share a tag, so the old one is hidden right before the new one shows
