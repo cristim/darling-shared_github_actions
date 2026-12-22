@@ -5,7 +5,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
     - uses: actions/checkout@v4
-    - run: ./toy/setup.sh 3000 a; mkdir -p ~/.ccache/fill; for i in $(seq 3000); do head -c 1M /dev/urandom > ~/.ccache/fill/$i; done
+    - run: ./toy/setup.sh 3000 a; mkdir -p ~/.ccache/fill; for i in $(seq 1500); do head -c 1M /dev/urandom > ~/.ccache/fill/$i; done
     - name: Build, stopped by timeout-minutes
       timeout-minutes: 2
       continue-on-error: true
@@ -19,7 +19,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
     - uses: actions/checkout@v4
-    - run: ./toy/setup.sh 3000 a; mkdir -p ~/.ccache/fill; for i in $(seq 3000); do head -c 1M /dev/urandom > ~/.ccache/fill/$i; done
+    - run: ./toy/setup.sh 3000 a; mkdir -p ~/.ccache/fill; for i in $(seq 1500); do head -c 1M /dev/urandom > ~/.ccache/fill/$i; done
     - name: Build, stopped by timeout
       timeout-minutes: 4
       continue-on-error: true
