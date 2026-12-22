@@ -23,7 +23,7 @@ runs:
     
     - name: Delete '${{ inputs.submodule-path }}' submodule
       run: |
-        rm -rv ${{ inputs.submodule-path }}
+        rm -r ${{ inputs.submodule-path }}
       shell: bash
     
     - name: Checkout Repository
