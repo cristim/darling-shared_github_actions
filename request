@@ -1,2 +1,2 @@
-SUB=src/external/foundation=cristim/darling-foundation@ci-proof/keypath-non-self-type
-BUILD=src/external/foundation
+SUB=src/external/darlingserver=darlinghq/darlingserver@b728697520
+BUILD=src/external/darlingserver
