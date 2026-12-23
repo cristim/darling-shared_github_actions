@@ -1,9 +1,6 @@
-60 tests/security-certificate-dates.c
-60 tests/security-ecdsa-rfc4754.c
-60 tests/security-import-memory.c
-90 tests/trust-keychain-intermediate.c
-60 tests/os-log-spi.c
-60 tests/trust-prime.c
-90 tests/trust-diag.c
-30 tests/trust-log.sh
-90 tests/apple-bump/remote-cmds.py
+60 tests/src/vimage_affine.c
+60 tests/src/vimage_scale.c
+60 tests/src/vimage_rotate_reflect.c
+200 tests/src/vimage_probe_xm74a.c
+90 tests/src/vimage_probe_xm75.c
+90 tests/src/vimage_probe_xm76.c
