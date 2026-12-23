@@ -1,3 +1,2 @@
-DARLING=cristim/darling@ci-proof/apple-bump-objc
-BUILD=src/external/dyld
-BUILD=src/external/objc4/runtime
+SUB=src/external/foundation=cristim/darling-foundation@ci-proof/keypath-non-self-type
+BUILD=src/external/foundation
