@@ -1,3 +1,7 @@
-DARLING=cristim/darling@ci-proof/iokituser-35
-SUB=src/external/IOKitUser=cristim/darling-iokituser@feat/hid-event-setters
-BUILD=src/external/IOKitUser
+DARLING=cristim/darling@ci-proof/guest-batch-10
+SUB=src/external/foundation=cristim/darling-foundation@ci-proof/guest-batch-8
+SUB=src/external/libkqueue=cristim/darling-libkqueue@ci-proof/guest-batch-8
+SUB=src/external/libc=cristim/darling-Libc@ci-proof/guest-batch-8
+BUILD=src/external/foundation
+BUILD=src/external/libkqueue
+BUILD=src/external/libc

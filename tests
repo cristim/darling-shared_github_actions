@@ -1,3 +1,4 @@
-60 tests/src/hid_event_setters.m
-60 tests/src/hid_symbols.c
-60 tests/src/hid_event_setters2.m
+40 src/external/foundation/test/nserror-properties/NSErrorProperties.m
+240 src/external/libkqueue/test/ci-proc-events.c
+40 src/external/libc/darling/tests/ci-arc4random-basic.c
+120 tests/issues/excwatch.c jsc
