@@ -1,3 +1,2 @@
-DARLING=cristim/darling@ci-proof/apple-bump-objc
-BUILD=src/external/dyld
+DARLING=cristim/darling@ci-proof/apple-bump-objcraw
 BUILD=src/external/objc4/runtime
