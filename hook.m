@@ -16,9 +16,11 @@ static void enabled(const char *when)
 		os_log_type_enabled(lg, OS_LOG_TYPE_INFO), os_log_type_enabled(OS_LOG_DEFAULT, OS_LOG_TYPE_DEBUG),
 		os_log_type_enabled(OS_LOG_DEFAULT, OS_LOG_TYPE_INFO));
 }
+// static: a block can't refer to a local array
+static int seen[256];
 static void levels(os_log_type_t level)
 {
-	__block int seen[256] = { 0 };
+	memset(seen, 0, sizeof seen);
 	hook_t old = os_log_set_hook(level, ^(os_log_type_t t, void *m) { (void)m; seen[t]++; });
 	os_log_with_type(lg, OS_LOG_TYPE_DEBUG, "l"); os_log_with_type(lg, OS_LOG_TYPE_INFO, "l"); os_log_with_type(lg, OS_LOG_TYPE_DEFAULT, "l");
 	os_log_with_type(lg, OS_LOG_TYPE_ERROR, "l"); os_log_with_type(lg, OS_LOG_TYPE_FAULT, "l");
