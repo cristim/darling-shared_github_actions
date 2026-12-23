@@ -1,1 +1,10 @@
-60 src/external/darlingserver/tests/audit-token-ids.c
+60 tests/src/vimage_affine.c
+60 tests/src/vimage_scale.c
+60 tests/src/vimage_renderer.c
+90 tests/src/vimage_probe_xm76.c
+60 tests/src/vimage_shear.c
+90 tests/src/vimage_probe_xm77.c
+60 tests/src/vimage_perspective.c
+120 tests/src/vimage_probe_xm73.c
+90 tests/src/vimage_probe_xm78.c
+90 tests/src/vimage_probe_xm79.c

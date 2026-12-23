@@ -1,2 +1,2 @@
-SUB=src/external/darlingserver=darlinghq/darlingserver@b728697520
-BUILD=src/external/darlingserver
+DARLING=cristim/darling@ci-proof/vimage-shears
+BUILD=src/frameworks/Accelerate
