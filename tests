@@ -1,1 +1,2 @@
-90 tests/apple-bump/remote-cmds.py
+30 tests/apple-bump/memorystatus-control.c
+60 tests/apple-bump/top-quiet.sh
