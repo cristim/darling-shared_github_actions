@@ -1,2 +1,4 @@
-30 tests/stubgen-presence/GeoServices.c
-30 tests/stubgen-presence/UniversalAccessCore.c
+60 tests/trust-prime.c
+90 tests/trust-keychain-intermediate.c
+90 tests/trust-diag.c
+30 tests/trust-log.sh

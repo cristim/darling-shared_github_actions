@@ -1,6 +1,2 @@
-DARLING=cristim/darling@ci-proof/stub-frameworks-new
-BUILD=src/libdarlingstubs
-BUILD=src/private-frameworks/GeoServicesCore
-BUILD=src/libUAPreferences
-BUILD=src/private-frameworks/GeoServices
-BUILD=src/private-frameworks/UniversalAccessCore
+DARLING=cristim/darling@ci-proof/apple-bump-trust-c
+BUILD=src/external/security
