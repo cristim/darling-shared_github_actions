@@ -12,8 +12,14 @@ die() { echo "guest-test: $*" >&2; exit 1; }
 cpu() { local m; m=$(uname -m); echo "${m/aarch64/arm64}"; }
 
 stop_xvfb() {
+	local i
 	if [[ -n ${xvfb_pid:-} ]]; then
 		kill "$xvfb_pid" 2>/dev/null || :
+		for i in $(seq 1 20); do
+			kill -0 "$xvfb_pid" 2>/dev/null || break
+			sleep 0.1
+		done
+		kill -KILL "$xvfb_pid" 2>/dev/null || :
 		wait "$xvfb_pid" 2>/dev/null || :
 		xvfb_pid=''
 	fi
@@ -140,6 +146,8 @@ all() {
 		local x11_sock=${X11_SOCK:-/tmp/.X11-unix/X200} wait_i
 		[[ ! -e $x11_sock && ! -L $x11_sock ]] || die "display socket already exists: $x11_sock"
 		trap stop_xvfb EXIT
+		trap 'exit 130' INT
+		trap 'exit 143' TERM
 		Xvfb :200 -screen 0 1280x800x24 -ac -noreset -nolisten tcp > "$logs/xvfb.log" 2>&1 &
 		xvfb_pid=$!
 		for wait_i in $(seq 1 50); do
@@ -158,7 +166,7 @@ all() {
 		run_arm "$each" "$work" "$tests" "$logs"
 	done
 	stop_xvfb
-	trap - EXIT
+	trap - EXIT INT TERM
 	report "$build" "$logs"
 }
 
