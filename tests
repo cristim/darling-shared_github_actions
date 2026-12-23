@@ -1,1 +1,6 @@
-30 src/external/foundation/test/keypath-operand-type/KeyPathOperandType.m
+60 tests/src/vimage_png.c
+60 tests/src/vimage_convolve_argb16f.c
+60 tests/src/vimage_convolve_matrix.c
+60 tests/src/vimage_cvpixelbuffer.c
+60 tests/src/vimage_colorspace.c
+120 tests/src/vimage_probe_xm79.c

@@ -1,2 +1,2 @@
-SUB=src/external/foundation=cristim/darling-foundation@ci-proof/keypath-non-self-type
-BUILD=src/external/foundation
+DARLING=cristim/darling@ci-proof/vimage-png
+BUILD=src/frameworks/Accelerate
