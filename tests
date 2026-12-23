@@ -1,4 +1,2 @@
-40 src/external/foundation/test/nserror-properties/NSErrorProperties.m
-240 src/external/libkqueue/test/ci-proc-events.c
-40 src/external/libc/darling/tests/ci-arc4random-basic.c
-120 tests/issues/excwatch.c jsc
+120 tests/src/coremedia_timebase_timers.c
+60 tests/src/coremedia_timebase.c
