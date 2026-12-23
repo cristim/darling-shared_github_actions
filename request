@@ -1,2 +1,2 @@
-DARLING=cristim/darling@ci-proof/vimage-affine-nightly
-BUILD=src/frameworks/Accelerate
+DARLING=cristim/darling@ci-proof/apple-bump-security
+BUILD=src/external/security

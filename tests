@@ -1,5 +1,5 @@
-60 tests/src/vimage_affine.c
-200 tests/src/vimage_probe_xm74a.c
-60 tests/src/vimage_scale.c
-60 tests/src/vimage_ops.c
-60 tests/src/vimage_convolve_matrix.c
+60 tests/security-certificate-dates.c
+60 tests/security-ecdsa-rfc4754.c
+60 tests/security-import-memory.c
+90 tests/trust-keychain-intermediate.c
+90 tests/securetransport-handshake.c
