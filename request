@@ -1,4 +1,2 @@
-DARLING=cristim/darling@feat/automator-variables-view-controller
-SUB=src/external/cocotron=cristim/darling-cocotron@fix/nstextfieldcell-marked-text-notify
-BUILD=src/frameworks/Automator
-BUILD=src/external/cocotron
+DARLING=cristim/darling@fix/coremidi-protocol-enum
+BUILD=src/frameworks/CoreMIDI
