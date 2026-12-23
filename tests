@@ -1,2 +1,1 @@
-30 tests/apple-bump/boot.sh
-60 tests/apple-bump/secure_symlinks.c
+120 tests/src/protobuf_roundtrip.m
