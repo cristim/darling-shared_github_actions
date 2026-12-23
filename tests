@@ -1,1 +1,6 @@
-60 tests/apple-bump/commoncrypto-600035.c
+60 tests/darling-stubs-runtime.c
+30 tests/darling-stubs-abort.c
+30 tests/stubgen-presence/CorePhoneNumbers.c
+30 tests/stubgen-presence/IO80211.c
+30 tests/stubgen-presence/libAudioToolboxUtility.c
+30 tests/stubgen-presence/MultiverseSupport.c

@@ -1,3 +1,6 @@
-DARLING=cristim/darling@ci-proof/apple-bump-cc
-BUILD=src/external/corecrypto
-BUILD=src/external/commoncrypto
+DARLING=cristim/darling@ci-proof/stub-frameworks-ptr4
+BUILD=src/libdarlingstubs
+BUILD=src/private-frameworks/CorePhoneNumbers
+BUILD=src/private-frameworks/IO80211
+BUILD=src/libAudioToolboxUtility
+BUILD=src/private-frameworks/MultiverseSupport
