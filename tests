@@ -1,18 +1,2 @@
 45 tests/apple-bump/boot.sh
-60 tests/apple-bump/dyld-basics.c
-60 tests/apple-bump/objc-runtime.m
-45 tests/apple-bump/block-imp-trampolines.m
-30 tests/apple-bump/raw-isa.m
-60 tests/apple-bump/custom-dealloc-initiation.m
-60 tests/apple-bump/nsobject-load.m
-60 tests/apple-bump/protocol-fixup-threads.m
-30 tests/apple-bump/xml-parse.c
-30 tests/apple-bump/py-ctypes.py
-30 tests/apple-bump/py-hashlib.py
-30 tests/apple-bump/lookup.py
-30 tests/apple-bump/configd.py
-45 tests/apple-bump/notify-roundtrip.c
-45 tests/apple-bump/cups-keychain.py
-45 tests/apple-bump/py-https.py
-45 tests/apple-bump/threads-malloc.c
-75 tests/apple-bump/global-queue-lost-wakeup.c 30
+30 tests/apple-bump/vm-counts.c

@@ -1,5 +1,2 @@
-DARLING=cristim/darling@ci-proof/apple-bump-dyld4
-CPU=x86_64
-BUILD=src/external/libsystem
-BUILD=src/external/dyld
-BUILD=src/external/objc4/runtime
+DARLING=cristim/darling@ci-proof/apple-bump-vmcounts
+BUILD=src/external/darlingserver
