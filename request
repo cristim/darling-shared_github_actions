@@ -1,2 +1,2 @@
-DARLING=cristim/darling@ci-proof/vimage-shears
-BUILD=src/frameworks/Accelerate
+DARLING=cristim/darling@ci-proof/apple-bump-cfnull
+BUILD=src/external/corefoundation
