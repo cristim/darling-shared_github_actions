@@ -1,2 +1,4 @@
-SUB=src/external/darling-dmg=cristim/darling-dmg@ci-proof/guest-tests-dmg-2
-BUILD=src/external/darling-dmg
+SUB=src/external/xnu=cristim/darling-xnu@ci-proof/semctl-guest
+SUB=src/external/libc=cristim/darling-Libc@fix/legacy-ipc-ctl
+BUILD=src/external/xnu/darling/src/libsystem_kernel
+BUILD=src/external/libc

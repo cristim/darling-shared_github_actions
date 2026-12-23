@@ -1,3 +1,1 @@
-300 src/external/darling-dmg/test/guest-proof/attach-read.sh
-300 src/external/darling-dmg/test/guest-proof/dmg4k.sh
-300 src/external/darling-dmg/test/guest-proof/dmgapfs.sh
+60 src/external/xnu/darling/tests/semctl_guest.c
