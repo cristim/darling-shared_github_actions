@@ -13,7 +13,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        ref: [ ci-proof/ec-import-v4, ci-proof/p521-v4 ]
+        ref: [ ci-proof/ec-import-v5, ci-proof/p521-v5 ]
         cpu: [ { os: ubuntu-24.04 }, { os: ubuntu-24.04-arm }, { os: ubuntu-24.04, m32: 1 } ]
     runs-on: ${{ matrix.cpu.os }}
     timeout-minutes: 30
