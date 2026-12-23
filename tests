@@ -1,5 +1,2 @@
-60 tests/security-certificate-dates.c
-60 tests/security-ecdsa-rfc4754.c
-60 tests/security-import-memory.c
-90 tests/trust-keychain-intermediate.c
-90 tests/securetransport-handshake.c
+60 src/external/foundation/tests/nslocale-language-context.m
+60 src/external/foundation/tests/nslocale-display-names.m

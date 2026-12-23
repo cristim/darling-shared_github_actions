@@ -1,2 +1,2 @@
-DARLING=cristim/darling@ci-proof/apple-bump-security
-BUILD=src/external/security
+SUB=src/external/foundation=cristim/darling-foundation@feat/nslocale-language-display-name
+BUILD=src/external/foundation
