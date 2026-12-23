@@ -1,5 +1,5 @@
-DARLING=cristim/darling@ci-proof/apple-bump-dyld4
-CPU=x86_64
-BUILD=src/external/libsystem
-BUILD=src/external/dyld
-BUILD=src/external/objc4/runtime
+DISPLAY=1
+DARLING=cristim/darling@feat/automator-variables-view-controller
+SUB=src/external/cocotron=cristim/darling-cocotron@fix/nstextfieldcell-marked-text-notify
+BUILD=src/frameworks/Automator
+BUILD=src/external/cocotron
