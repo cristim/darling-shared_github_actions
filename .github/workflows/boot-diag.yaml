@@ -37,12 +37,13 @@ jobs:
         run-id: 51174697332
         github-token: ${{ github.token }}
     - run: bash run.sh setup build
-    - run: apt-get install -yq --no-install-recommends gdb strace > /dev/null
+    - run: apt-get install -yq --no-install-recommends gcc libc6-dev > /dev/null
+    - run: gcc -O1 -Wall -o crashtrace crashtrace.c
     - run: bash diag.sh build logs
-      timeout-minutes: 45
+      timeout-minutes: 25
     - uses: actions/upload-artifact@v4
       if: always()
       with:
-        name: diag-${{ matrix.cpu }}
+        name: diag2-${{ matrix.cpu }}
         path: logs/
         retention-days: 14

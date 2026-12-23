@@ -59,55 +59,20 @@ verdict() { # <name>
 	stop "$1"
 }
 
-verdict 00-nightly
-
-echo "full overlay with logs"
-overlay
-ulimit -c unlimited
-level=debug
-guest 100 01-full shell true > "$logs/01-full.log" 2>&1 &
-for i in 3 12 40; do
-	sleep "$i"
-	processes > "$logs/01-full.processes-$i.txt" 2>&1 || :
-done
-n=0
-for p in $(pgrep -u tester || :); do
-	((n++ < 12)) || break
-	timeout 30 gdb -p "$p" -batch -ex 'info threads' -ex 'thread apply all bt 25' -ex 'thread apply all info registers' -ex 'thread apply all x/6i $pc' \
-		> "$logs/01-full.gdb-$p.txt" 2>&1 || :
-	cat "/proc/$p/maps" > "$logs/01-full.maps-$p.txt" 2>/dev/null || :
-	timeout 4 strace -f -p "$p" -o "$logs/01-full.strace-$p.txt" || :
-done
-wait || :
-stop 01-full
-find /prefix/01-full/private/var/log /prefix/01-full/var/log -type f -size -20M -exec cp --backup=numbered {} "$logs/" \; 2>/dev/null || :
-dmesg > "$logs/dmesg.txt" 2>&1 || :
-for c in /cores/* /prefix/01-full/cores/*; do
-	[[ -f $c ]] || continue
-	timeout 60 gdb -c "$c" -batch -ex 'info threads' -ex 'thread apply all bt 25' -ex 'info registers' -ex 'x/8i $pc-16' -ex 'info proc mappings' > "$logs/core-${c##*/}.txt" 2>&1 || :
-done
-ls -la /cores /prefix/01-full/cores 2>&1 | tee "$logs/cores.txt"
-ulimit -c 0
-level=err
-
-# single libraries: alone on the nightly, and taken out of the overlay
-units=(libsystem_kernel libsystem_platform libsystem_pthread libsystem_malloc libdispatch libsystem_info libsystem_notify libcopyfile
+trace() { # <name>
+	timeout -k 5 70 ./crashtrace runuser -u tester -- env DPREFIX="/prefix/$1" PATH="$PATH:/opt/darling/bin" darling shell true < /dev/null > "$logs/$1.trace.txt" 2>&1 || :
+	stop "$1"
+	head -40 "$logs/$1.trace.txt"
+}
+all=(libsystem_kernel libsystem_platform libsystem_pthread libsystem_malloc libdispatch libsystem_info libsystem_notify libcopyfile
 	libremovefile libsystem_configuration libsystem_dnssd libsystem_asl libsystem_trace libmacho dyld libdyld)
-# all of the libraries without the programs, and the reverse
-nightly
-take new "${units[@]}"
-verdict libs-only
-overlay
-take old "${units[@]}"
-verdict programs-only
-for u in "${units[@]}"; do
-	nightly
-	take new "$u"
-	verdict "only-$u"
-done
-for u in "${units[@]}"; do
-	overlay
-	take old "$u"
-	verdict "without-$u"
-done
+rest=(); for u in "${all[@]}"; do case $u in libsystem_malloc | libdispatch | libsystem_notify) ;; *) rest+=("$u") ;; esac; done
+
+nightly; take new libsystem_malloc; trace t-malloc
+nightly; take new libsystem_notify; trace t-notify
+overlay; trace t-full
+nightly; take new "${rest[@]}"; verdict v-rest
+nightly; take new "${rest[@]}" libsystem_malloc; verdict v-rest-malloc
+nightly; take new "${rest[@]}" libsystem_malloc libdispatch; verdict v-rest-malloc-dispatch; trace t-rest-malloc-dispatch
+nightly; take new "${rest[@]}" libsystem_notify; verdict v-rest-notify; trace t-rest-notify
 cat "$logs/verdicts.txt"
