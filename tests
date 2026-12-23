@@ -1,3 +1,1 @@
-60 tests/darling-stubs-runtime.c
-30 tests/stubgen-unload.c
-30 tests/darling-stubs-abort.c
+60 tests/src/skylight_capture_keys.c

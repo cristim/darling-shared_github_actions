@@ -1,3 +1,2 @@
-DARLING=cristim/darling@ci-proof/stub-runtime-fix
-BUILD=src/libdarlingstubs
-BUILD=src/libfakelink
+DARLING=cristim/darling@ci-proof/skylight-capture-keys
+BUILD=src/private-frameworks/SkyLight
