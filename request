@@ -1,2 +1,6 @@
-DARLING=cristim/darling@ci-proof/vimage-png
-BUILD=src/frameworks/Accelerate
+CPU=arm64
+DARLING=cristim/darling@ci-proof/guest-issues-2
+SUB=src/external/WebKit=cristim/darling-webkit@fix/arm64-fast-tls
+SUB=src/external/dyld=cristim/darling-dyld@fix/dylib-arena-page-align
+BUILD=src/external/WebKit/darling
+BUILD=src/external/dyld
