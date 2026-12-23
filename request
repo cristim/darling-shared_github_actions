@@ -1,3 +1,2 @@
-SUB=src/external/libc=cristim/darling-Libc@fix/atexit-strip-arm64e-ptrauth
-BUILD=src/external/libc
-CPU=arm64
+DARLING=cristim/darling@feat/cmcapturedevice-framework
+BUILD=src/private-frameworks/CMCaptureDevice
