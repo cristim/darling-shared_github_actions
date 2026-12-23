@@ -1,7 +1,4 @@
-DARLING=cristim/darling@ci-proof/guest-batch-6
-SUB=src/external/cocotron=cristim/darling-cocotron@ci-proof/guest-batch-6
-BUILD=src/external/cocotron/Onyx2D
-BUILD=src/external/cocotron/CoreGraphics
-BUILD=src/external/cocotron/AppKit
-SUB=src/external/darling-dmg=darlinghq/darling-dmg@master
-BUILD=src/external/darling-dmg
+DARLING=cristim/darling@ci-proof/apple-bump-security3
+BUILD=src/external/corecrypto
+BUILD=src/external/libtrace
+BUILD=src/external/security

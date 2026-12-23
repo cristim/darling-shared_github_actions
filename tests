@@ -1,6 +1,5 @@
-90 src/external/cocotron/tests/appkit-ui-font.m
-40 src/external/cocotron/tests/coregraphics-image-1bit-gray.c
-60 tests/issues/attachheld.c
-60 tests/issues/attach-no-handler.c
-200 tests/issues/excwatch.c 1691
-150 tests/issues/excwatch.c 759
+60 tests/security-certificate-dates.c
+60 tests/security-ecdsa-rfc4754.c
+60 tests/security-import-memory.c
+90 tests/trust-keychain-intermediate.c
+60 tests/os-log-spi.c
