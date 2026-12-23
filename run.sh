@@ -23,6 +23,8 @@ probe unused-bits src/ccder.c 's/ || field\[0\] != 0 || field + size/ || field +
 probe inner-length src/ccder.c 's/ || field + size != field_end)/)/'
 probe curve-junk src/ccder.c 's/ccder_decode_oid(oid, field, field_end) != field_end/ccder_decode_oid(oid, field, field_end) == NULL/'
 probe end-junk src/ccder.c 's/return der == end ? der : NULL;/return der ? end : NULL;/'
-probe after-key src/ccec.c 's/data, data + length) != data + length)/data, data + length) == NULL)/'
+probe after-key src/ccec.c 's/end == NULL || end != data + length/end == NULL/'
+probe after-key-type src/ccec.c 's/end != NULL && end == data + len ?/end != NULL ?/'
+probe no-key src/ccec.c 's/end != NULL && end == data + len ?/end == data + len ?/'
 probe lookup-bytes src/ccec.c 's/ccec_cp_prime_size(cp) != (keylen + 7) \/ 8/ccec_cp_prime_bitlen(cp) != keylen/'
 exit $bad
