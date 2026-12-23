@@ -1,2 +1,4 @@
-DARLING=cristim/darling@feat/coremedia-timebase-timers
-BUILD=src/frameworks/CoreMedia
+SUB=src/external/cocotron=cristim/darling-cocotron@feat/toolbar-title-width
+BUILD=src/external/cocotron/Onyx2D
+BUILD=src/external/cocotron/CoreGraphics
+BUILD=src/external/cocotron/AppKit
