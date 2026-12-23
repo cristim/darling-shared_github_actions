@@ -1,2 +1,2 @@
-SUB=src/external/foundation=cristim/darling-foundation@ci-proof/notes-foundation-n
-BUILD=src/external/foundation
+DARLING=cristim/darling@ci-proof/proc-start
+BUILD=src/xcselect

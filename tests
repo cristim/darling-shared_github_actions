@@ -1,3 +1,2 @@
-60 src/external/foundation/tests/predicate-custom-selector.m
-60 src/external/foundation/test/sortdescriptor-properties/SortDescriptorProperties.m
-60 src/external/foundation/test/predicate-subquery/PredicateSubquery.m
+60 tests/proc-start-bench.c
+900 tests/proc-start-cost.sh 20
