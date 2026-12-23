@@ -1,8 +1,3 @@
-60 tests/src/ae_create_descriptors.c
-60 tests/src/ae_object_support.c
-60 tests/src/naturallanguage_placeholder.m
-60 tests/src/imageio_auxiliary_data.c
-60 tests/src/carboncore_unmount_volume.c
-60 tests/src/carboncore_match_alias.c
-40 src/external/foundation/tests/kvc-struct-value-size.m
-40 src/external/foundation/tests/nsvalue-struct-getters.m
+60 tests/lane-ci/baseboard.m
+60 tests/lane-ci/baseboard-diag.m
+60 tests/lane-ci/process-model.m
