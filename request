@@ -1,2 +1,2 @@
-DARLING=cristim/darling@ci-proof/apple-bump-security
-BUILD=src/external/security
+SUB=src/external/installer=cristim/darling-installer@ci-proof/guest-tests-installer
+BUILD=src/external/installer
