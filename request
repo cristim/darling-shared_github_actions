@@ -1,3 +1,11 @@
-CPU=arm64
-SUB=src/external/WebKit=cristim/darling-webkit@fix/arm64-fast-tls
-BUILD=src/external/WebKit/darling
+DISPLAY=1
+DARLING=cristim/darling@ci-proof/symbol-sweep-guest-6
+SUB=src/external/cocotron=cristim/darling-cocotron@ci-proof/symbol-sweep-guest-6
+SUB=src/external/foundation=cristim/darling-foundation@ci-proof/symbol-sweep-guest-6
+SUB=src/external/xnu=cristim/darling-xnu@ci-proof/guest-tests-1
+BUILD=src/frameworks/CoreLocation
+BUILD=src/frameworks/NetFS
+BUILD=src/frameworks/ImageIO
+BUILD=src/external/cocotron
+BUILD=src/external/foundation
+BUILD=src/external/xnu/darling/src/libsystem_kernel
