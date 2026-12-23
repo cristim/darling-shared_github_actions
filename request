@@ -1,4 +1,3 @@
-SUB=src/external/cocotron=cristim/darling-cocotron@feat/toolbar-title-width
-BUILD=src/external/cocotron/Onyx2D
-BUILD=src/external/cocotron/CoreGraphics
-BUILD=src/external/cocotron/AppKit
+DARLING=cristim/darling@ci-proof/apple-bump-cc
+BUILD=src/external/corecrypto
+BUILD=src/external/commoncrypto
