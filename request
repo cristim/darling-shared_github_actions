@@ -1,2 +1,2 @@
-SUB=src/external/foundation=cristim/darling-foundation@fix/keyed-archiver-encodeddata-lifetime
-BUILD=src/external/foundation
+DARLING=cristim/darling@ci-proof/vimage-scale8-nightly
+BUILD=src/frameworks/Accelerate

@@ -1,1 +1,10 @@
-30 src/external/foundation/test/keyed-archiver-encodeddata/KeyedArchiverEncodedData.m
+60 tests/src/vimage_scale.c
+60 tests/src/vimage_ops.c
+60 tests/src/vimage_test_old.c
+60 tests/src/vimage_affine.c
+60 tests/src/vimage_legacy_convert.c
+60 tests/src/vimage_convolve_matrix.c
+60 tests/src/vimage_rotate_reflect.c
+60 tests/src/vimage_channel_ops.c
+90 tests/src/vimage_probe_xm75.c
+200 tests/src/vimage_probe_xm74a.c
