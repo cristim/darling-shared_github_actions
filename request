@@ -1,3 +1,3 @@
-DARLING=cristim/darling@ci-proof/iokituser-35
-SUB=src/external/IOKitUser=cristim/darling-iokituser@feat/hid-event-setters
-BUILD=src/external/IOKitUser
+DARLING=cristim/darling@ci-proof/guest-batch-9
+SUB=src/external/corecrypto=cristim/darling-corecrypto@ci-proof/guest-batch-7
+BUILD=src/external/corecrypto
