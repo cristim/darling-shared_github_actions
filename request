@@ -1,3 +1,2 @@
-SUB=src/external/foundation=cristim/darling-foundation@ci-proof/guest-batch-8
-BUILD=src/external/foundation
-BUILD=src/external/corefoundation
+DARLING=cristim/darling@ci-proof/protobuf-guest
+BUILD=src/external/protobuf
