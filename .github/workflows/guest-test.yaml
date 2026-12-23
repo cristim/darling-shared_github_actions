@@ -105,6 +105,8 @@ jobs:
         name: build
         path: build
     - run: bash run.sh setup build
+    - run: bash run.sh build-native build logs
+      timeout-minutes: 30
     - run: bash run.sh all build tests logs
       timeout-minutes: 75
     - uses: actions/upload-artifact@v4

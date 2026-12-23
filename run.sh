@@ -7,9 +7,101 @@ here=$(dirname "$(realpath "$0")")
 ulimit -c 0
 xvfb_pid=''
 use_display=''
+nat_src=''
+nat_build=''
+nat_stage=''
 
 die() { echo "guest-test: $*" >&2; exit 1; }
 cpu() { local m; m=$(uname -m); echo "${m/aarch64/arm64}"; }
+
+cleanup_native() {
+	local d
+	for d in "${nat_src:-}" "${nat_build:-}" "${nat_stage:-}"; do
+		[[ -n $d ]] && rm -rf "$d"
+	done
+	nat_src='' nat_build='' nat_stage=''
+}
+
+nat_logged() { # <logpath> <command>...
+	local log=$1
+	shift
+	if ! "$@" >> "$log" 2>&1; then
+		grep -nE 'error:|\*\*\*' "$log" | tail -30 || :
+		tail -25 "$log"
+		die "native build failed, see logs/${log##*/}"
+	fi
+}
+
+build_native() { # <build> <logs>
+	local build logs dir n=0 machine outside file new old sum state unresolved
+	build=$(realpath "$1")
+	mkdir -p "$2"
+	logs=$(realpath "$2")
+	[[ -s $build/native ]] || return 0
+
+	case $(uname -m) in
+	x86_64) machine=X86-64 ;;
+	aarch64) machine=AArch64 ;;
+	*) die "unsupported CPU: $(uname -m)" ;;
+	esac
+
+	export DEBIAN_FRONTEND=noninteractive
+	export GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=safe.directory GIT_CONFIG_VALUE_0='*'
+	nat_src=$(mktemp -d)
+	nat_build=$(mktemp -d)
+	nat_stage=$(mktemp -d)
+	trap cleanup_native EXIT
+	trap 'exit 130' INT
+	trap 'exit 143' TERM
+
+	: > "$logs/native-apt.log"
+	nat_logged "$logs/native-apt.log" apt-get update -q
+	nat_logged "$logs/native-apt.log" apt-get install -yq --no-install-recommends git build-essential file ca-certificates
+	nat_logged "$logs/native-source.log" bash "$here/prepare.sh" source "$build" "$nat_src" --native
+	nat_logged "$logs/native-deps.log" apt-get build-dep -yq --no-install-recommends "$nat_src"
+	nat_logged "$logs/native-configure.log" env -u CFLAGS -u CXXFLAGS -u CPPFLAGS -u LDFLAGS \
+		cmake -S "$nat_src" -B "$nat_build" -DCMAKE_INSTALL_PREFIX=/opt/darling -DCMAKE_POSITION_INDEPENDENT_CODE=ON \
+		-DDEBIAN_PACKAGING=ON -DCMAKE_INSTALL_MESSAGE=NEVER -DCOMPONENTS=stock,jsc,cli_extra,cli_dev_gui_stubs \
+		-DCMAKE_BUILD_TYPE=RelWithDebInfo -DDARLING_BUILD_MACHO=OFF -DDARLING_NO_CCACHE=ON
+
+	mkdir -p "$nat_stage/overlay"
+	while read -r dir <&3; do
+		n=$((n + 1))
+		[[ -f $nat_build/$dir/Makefile ]] || die "$dir has no Makefile in native build tree"
+		nat_logged "$logs/native-make-$n.log" env -u CFLAGS -u CXXFLAGS -u CPPFLAGS -u LDFLAGS \
+			make -C "$nat_build/$dir" -j"$(nproc)"
+		nat_logged "$logs/native-install-$n.log" env -u CFLAGS -u CXXFLAGS -u CPPFLAGS -u LDFLAGS \
+			DESTDIR="$nat_stage/part$n" cmake --install "$nat_build/$dir"
+		[[ -d $nat_stage/part$n && -n $(find "$nat_stage/part$n" ! -type d -print -quit) ]] || die "$dir installs nothing"
+		cp -a "$nat_stage/part$n/." "$nat_stage/overlay/"
+	done 3< "$build/native"
+
+	outside=$(cd "$nat_stage/overlay" && find . -mindepth 1 ! -path ./opt ! -path ./opt/darling ! -path './opt/darling/*')
+	[[ -z $outside ]] || die "native build installed outside /opt/darling: $outside"
+	find "$nat_stage/overlay" ! -type d -printf '%P\n' | sort > "$nat_stage/files"
+	while IFS= read -r file <&3; do
+		new=$nat_stage/overlay/$file old=/$file
+		if [[ -L $new ]]; then
+			sum="-> $(readlink "$new")"
+			if [[ -L $old && $(readlink "$old") == "$(readlink "$new")" ]]; then state=same; else state=changed; fi
+		else
+			if [[ $(head -c4 "$new" | od -An -tx1 | tr -d ' ') == 7f454c46 ]]; then
+				[[ -x $new ]] || die "$file is not executable"
+				LC_ALL=C readelf -h "$new" | grep -q "Machine:.*$machine\$" || die "$file is not built for $machine"
+				unresolved=$(ldd "$new") || die "ldd failed for $file: $unresolved"
+				[[ $unresolved != *"not found"* ]] || die "$file does not resolve: $unresolved"
+			fi
+			sum=$(sha256sum < "$new"); sum=${sum%% *}
+			if cmp -s "$new" "$old"; then state=same; else state=changed; fi
+		fi
+		[[ -e $old || -L $old ]] || state=new
+		echo "$state $sum /$file"
+	done 3< "$nat_stage/files" | tee "$logs/overlay-native.txt"
+
+	tar -C "$nat_stage/overlay" --owner=0 --group=0 -cf "$build/overlay-native.tar" opt
+	cleanup_native
+	trap - EXIT INT TERM
+}
 
 stop_xvfb() {
 	local i
@@ -138,7 +230,7 @@ all() {
 	# where tester can read; artifacts lose the execute bit
 	cp -R "$build/t" "$work/"
 	chmod -R a+rx "$work"
-	[[ ! -f $build/overlay.tar ]] || arms=(before after)
+	[[ ! -f $build/overlay.tar && ! -f $build/overlay-native.tar ]] || arms=(before after)
 	use_display=''
 	xvfb_pid=''
 	if [[ -s $build/display ]]; then
@@ -158,7 +250,10 @@ all() {
 		[[ -S $x11_sock ]] || die "Xvfb did not create $x11_sock (see xvfb.log)"
 	fi
 	for each in "${arms[@]}"; do
-		[[ $each != after ]] || tar -xf "$build/overlay.tar" -C / --keep-directory-symlink --no-overwrite-dir
+		if [[ $each == after ]]; then
+			[[ ! -f $build/overlay.tar ]] || tar -xf "$build/overlay.tar" -C / --keep-directory-symlink --no-overwrite-dir
+			[[ ! -f $build/overlay-native.tar ]] || tar -xf "$build/overlay-native.tar" -C / --keep-directory-symlink --no-overwrite-dir --unlink-first
+		fi
 		# a fresh working directory, so that one arm's files cannot reach the other
 		mkdir "$work/$each"
 		chown tester "$work/$each"
@@ -172,6 +267,7 @@ all() {
 
 case ${1:-} in
 setup) setup "$2" ;;
+build-native) build_native "$2" "$3" ;;
 all) all "${@:2}" ;;
 *) die "unknown command: ${1:-}" ;;
 esac

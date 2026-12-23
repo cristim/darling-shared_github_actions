@@ -14,7 +14,7 @@ request() {
 	local out=$3 line key value tests=0
 	local chars='[A-Za-z0-9._/@=:-]' repo='[A-Za-z0-9_][A-Za-z0-9._-]*/[A-Za-z0-9_][A-Za-z0-9._-]*' ref='[A-Za-z0-9._/][A-Za-z0-9._/=:@-]*'
 	mkdir -p "$out"
-	: > "$out/darling"; : > "$out/sub"; : > "$out/build"; : > "$out/cpu"; : > "$out/display"
+	: > "$out/darling"; : > "$out/sub"; : > "$out/build"; : > "$out/native"; : > "$out/cpu"; : > "$out/display"
 	while IFS= read -r line || [[ -n $line ]]; do
 		[[ -z $line || $line == \#* ]] && continue
 		[[ $line =~ ^([A-Z]+)=($chars+)$ ]] || die "request: bad line: $line"
@@ -27,8 +27,13 @@ request() {
 			[[ $value =~ ^(src/[A-Za-z0-9._/-]+)=($repo)@($ref)$ ]] || die "request: SUB=path=owner/repo@ref: $line"
 			echo "${BASH_REMATCH[1]} ${BASH_REMATCH[2]} ${BASH_REMATCH[3]}" >> "$out/sub" ;;
 		BUILD)
-			[[ $value != [-/]* && ! /$value/ =~ /\.\.?/ ]] || die "request: BUILD takes a directory of the darling tree: $line"
-			echo "$value" >> "$out/build" ;;
+			value=${value%/}
+			[[ -n $value && $value != [-/]* && ! /$value/ =~ /\.\.?/ ]] || die "request: BUILD takes a directory of the darling tree: $line"
+			if [[ $value == src/external/darlingserver ]]; then
+				grep -qxF "$value" "$out/native" || echo "$value" >> "$out/native"
+			else
+				echo "$value" >> "$out/build"
+			fi ;;
 		CPU)
 			[[ $value =~ ^(arm64|x86_64)$ && ! -s $out/cpu ]] || die "request: one CPU=arm64 or CPU=x86_64: $line"
 			echo "$value" > "$out/cpu" ;;
@@ -38,7 +43,7 @@ request() {
 		*) die "request: unknown key: $key" ;;
 		esac
 	done < "$1"
-	[[ -s $out/build || ! -s $out/darling && ! -s $out/sub ]] || die "request: refs need at least one BUILD directory"
+	[[ -s $out/build || -s $out/native || ! -s $out/darling && ! -s $out/sub ]] || die "request: refs need at least one BUILD directory"
 
 	while IFS= read -r line || [[ -n $line ]]; do
 		[[ $line =~ ^[1-9][0-9]*\ ([A-Za-z0-9._][A-Za-z0-9._/@=:-]*\.(c|m|sh|py))(\ $chars+)*$ && ! /${BASH_REMATCH[1]}/ =~ /\.\./ ]] ||
@@ -147,8 +152,9 @@ have() { # <repository> <commit> <url>...: fetches the commit unless it is there
 	die "$repo: cannot fetch $sha"
 }
 
-resolved() { echo "$2 $3" | tee -a "$1/shas"; } # <out> <name> <commit>
-note() { echo "$2" | tee -a "$1/shas"; } # <out> <line>: kept with the commits, so that it reaches the summary
+native_mode=0
+resolved() { if ((native_mode)); then echo "$2 $3"; else echo "$2 $3" | tee -a "$1/shas"; fi; } # <out> <name> <commit>
+note() { if ((native_mode)); then echo "$2"; else echo "$2" | tee -a "$1/shas"; fi; } # <out> <line>: kept with the commits, so that it reaches the summary
 
 # Runs the command in a subshell with errexit on (a condition would turn it off) and leaves its status
 # in rc: 0, or 3 for a merge conflict. Anything else stops the script.
@@ -236,11 +242,23 @@ sub_onto() { merge "$1" "$4" "$2" "$3" > "$result"; }
 # everything upstream has gained since the nightly.
 source_tree() {
 	local out nightly head owner_repo='' ref='' tree path old new cur merged sub_ref
-	local pinlist result name
+	local pinlist result name native=0 darling_file sub_file cand
+	local -a native_subs=()
 	out=$(realpath "$1")
+	[[ ${3:-} != --native ]] || native=1
+	native_mode=$native
 	export GIT_LFS_SKIP_SMUDGE=1
 	export GIT_AUTHOR_NAME=guest-test GIT_AUTHOR_EMAIL=guest-test@invalid GIT_COMMITTER_NAME=guest-test GIT_COMMITTER_EMAIL=guest-test@invalid
-	: > "$out/shas"
+	if ((native)); then
+		darling_file=$out/darling.pinned
+		sub_file=$out/sub.pinned
+	else
+		: > "$out/shas"
+		: > "$out/darling.pinned"
+		: > "$out/sub.pinned"
+		darling_file=$out/darling
+		sub_file=$out/sub
+	fi
 	git clone -q --filter=blob:none --no-checkout "$GIT_BASE/darlinghq/darling.git" "$2"
 	cd "$2"
 	index=$(mktemp -u)
@@ -252,12 +270,15 @@ source_tree() {
 	head=$nightly
 	resolved "$out" nightly "$nightly"
 
-	read -r owner_repo ref < "$out/darling" || true
+	read -r owner_repo ref < "$darling_file" || true
 	if [[ -n $owner_repo ]]; then
 		name=$ref
 		git fetch -q "$GIT_BASE/$owner_repo.git" "$ref"
 		new=$(git rev-parse --verify 'FETCH_HEAD^{commit}')
 		resolved "$out" "$owner_repo@$ref" "$new"
+		if ((! native)); then
+			echo "$owner_repo $new" > "$out/darling.pinned"
+		fi
 		ref=$new
 		apply_ref "$out" . "$owner_repo@$name" "$ref" "$nightly" darling_onto
 		head=$(cat "$result")
@@ -271,6 +292,9 @@ source_tree() {
 		git -C "$path" fetch -q "$GIT_BASE/$owner_repo.git" "$sub_ref"
 		new=$(git -C "$path" rev-parse --verify 'FETCH_HEAD^{commit}')
 		resolved "$out" "$owner_repo@$sub_ref" "$new"
+		if ((! native)); then
+			echo "$path $owner_repo $new" >> "$out/sub.pinned"
+		fi
 		apply_ref "$out" "$path" "$owner_repo@$sub_ref" "$new" "$cur" sub_onto "$path" "$cur" "$new"
 		tree=$(cat "$result")
 		if [[ $tree != "$(git -C "$path" rev-parse "$cur^{tree}")" ]]; then
@@ -279,14 +303,30 @@ source_tree() {
 			tree=$(setpin "$head" "$path" "$merged")
 			head=$(commit . "$tree" "$nightly")
 		fi
-	done 3< "$out/sub"
+	done 3< "$sub_file"
 
-	if [[ -s $out/darling || -s $out/sub ]]; then
+	if [[ -s $darling_file || -s $sub_file ]]; then
 		[[ $(git rev-parse "$head^{tree}") != "$(git rev-parse "$nightly^{tree}")" ]] ||
 			die "the refs change nothing against the nightly (already in it, or already in upstream master)"
 	fi
 	git checkout -q --detach "$head"
-	git submodule update -q --init --recursive --depth 1 --jobs 8
+	if ((native)); then
+		for cand in src/external/darlingserver src/external/bootstrap_cmds src/external/cctools-port \
+			src/external/cctools src/external/xnu src/external/architecture src/external/libpthread; do
+			[[ -n $(pin "$head" "$cand") ]] || continue
+			native_subs+=("$cand")
+		done
+		while read -r path _ _ <&3; do
+			[[ -n $(pin "$head" "$path") ]] || continue
+			case " ${native_subs[*]-} " in
+			*" $path "*) ;;
+			*) native_subs+=("$path") ;;
+			esac
+		done 3< "$sub_file"
+		((${#native_subs[@]} == 0)) || git submodule update -q --init --recursive --depth 1 --jobs 8 -- "${native_subs[@]}"
+	else
+		git submodule update -q --init --recursive --depth 1 --jobs 8
+	fi
 
 	echo "source changes against the nightly ($nightly):"
 	git diff --stat "$nightly" "$head"
@@ -301,6 +341,6 @@ case ${1:-} in
 request) request "${@:2}" ;;
 nightly) nightly "$2" ;;
 fetch) fetch "${@:2}" ;;
-source) source_tree "$2" "$3" ;;
+source) source_tree "${@:2}" ;;
 *) die "unknown command: ${1:-}" ;;
 esac
