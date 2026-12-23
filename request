@@ -1,3 +1,3 @@
-DARLING=cristim/darling@ci-proof/protobuf-guest
-SUB=src/external/protobuf/protobuf=cristim/darling-protobuf@darling
-BUILD=src/external/protobuf
+CPU=arm64
+SUB=src/external/WebKit=cristim/darling-webkit@fix/arm64-fast-tls
+BUILD=src/external/WebKit/darling
