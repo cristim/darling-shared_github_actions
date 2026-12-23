@@ -1,3 +1,2 @@
-60 tests/lane-ci/baseboard.m
-60 tests/lane-ci/baseboard-diag.m
-60 tests/lane-ci/process-model.m
+60 src/frameworks/Automator/tests/amvariablesviewcontroller.m
+60 src/external/cocotron/tests/appkit-cell-wants-marked-text-notification.m
