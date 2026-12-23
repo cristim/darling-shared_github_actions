@@ -1,2 +1,2 @@
-DARLING=cristim/darling@ci-proof/guest-issues-1
-BUILD=src/appinfo
+DARLING=cristim/darling@cl-xcode-stubs/stubgen-runtime-test
+BUILD=src/libdarlingstubs

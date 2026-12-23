@@ -1,10 +1,1 @@
-60 tests/issues/2253-wait-stop.c
-130 tests/issues/apps.py 1491
-110 tests/issues/apps.py 1690
-185 tests/issues/apps.py 930
-240 tests/issues/apps.py 759
-260 tests/issues/apps.py 1454
-260 tests/issues/apps.py 1689
-420 tests/issues/apps.py 956
-440 tests/issues/apps.py 1691
-660 tests/issues/apps.py 1769
+60 tests/darling-stubs-runtime.c
