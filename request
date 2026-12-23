@@ -1,2 +1,2 @@
-DARLING=cristim/darling@ci-proof/vimage-affine-third
-BUILD=src/frameworks/Accelerate
+DARLING=cristim/darling@feat/quicklookui-qlpreviewreply
+BUILD=src/frameworks/Quartz/QuickLookUI
