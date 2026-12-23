@@ -1,2 +1,5 @@
-DARLING=cristim/darling@cl-xcode-stubs/stubgen-runtime-test
-BUILD=src/libdarlingstubs
+DISPLAY=1
+DARLING=cristim/darling@ci-proof/steam-p-probes-3
+SUB=src/external/cocotron=cristim/darling-cocotron@fix/launch-cocoa-errors-2
+BUILD=src/external/cocotron/AppKit
+BUILD=src/frameworks/CoreServices

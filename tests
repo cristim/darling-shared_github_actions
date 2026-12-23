@@ -1,1 +1,5 @@
-60 tests/darling-stubs-runtime.c
+240 src/external/cocotron/tests/appkit-workspace-launch-result.m
+240 src/external/cocotron/tests/appkit-workspace-launch-and-handlers.m
+40 tests/issues/bundlelookup.m
+60 tests/src/launchservices_unusable_executable.m
+120 src/external/cocotron/tests/appkit-workspace-launch-unusable-executable.m
