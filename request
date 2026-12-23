@@ -1,2 +1,14 @@
-DARLING=cristim/darling@feat/coremedia-timebase-timers
-BUILD=src/frameworks/CoreMedia
+DARLING=cristim/darling@ci-proof/stub-frameworks-fix2
+BUILD=src/libdarlingstubs
+BUILD=src/private-frameworks/BiomeLibrary
+BUILD=src/private-frameworks/CoreRE
+BUILD=src/private-frameworks/GeoServicesCore
+BUILD=src/private-frameworks/GeoServices
+BUILD=src/private-frameworks/IDSFoundation
+BUILD=src/private-frameworks/IDS
+BUILD=src/libamsupport
+BUILD=src/libbootpolicy
+BUILD=src/libCoreStorage
+BUILD=src/libcryptex_core
+BUILD=src/libParallelCompression
+BUILD=src/private-frameworks/OSPersonalization

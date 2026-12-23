@@ -1,2 +1,14 @@
-120 tests/src/coremedia_timebase_timers.c
-60 tests/src/coremedia_timebase.c
+60 tests/darling-stubs-runtime.c
+30 tests/darling-stubs-abort.c
+30 tests/stubgen-presence/BiomeLibrary.c
+30 tests/stubgen-presence/CoreRE.c
+30 tests/stubgen-presence/GeoServicesCore.c
+30 tests/stubgen-presence/GeoServices.c
+30 tests/stubgen-presence/IDSFoundation.c
+30 tests/stubgen-presence/IDS.c
+30 tests/stubgen-presence/libamsupport.c
+30 tests/stubgen-presence/libbootpolicy.c
+30 tests/stubgen-presence/libCoreStorage.c
+30 tests/stubgen-presence/libcryptex_core.c
+30 tests/stubgen-presence/libParallelCompression.c
+30 tests/stubgen-presence/OSPersonalization.c
