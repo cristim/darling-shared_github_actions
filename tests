@@ -1,1 +1,6 @@
-120 tests/src/protobuf_roundtrip.m
+60 tests/src/vimage_affine.c
+60 tests/src/vimage_scale.c
+60 tests/src/vimage_renderer.c
+120 tests/src/vimage_probe_xm73.c
+90 tests/src/vimage_probe_xm76.c
+90 tests/src/vimage_probe_xm77.c

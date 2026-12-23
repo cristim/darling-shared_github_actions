@@ -1,2 +1,2 @@
-DARLING=cristim/darling@ci-proof/protobuf-guest
-BUILD=src/external/protobuf
+DARLING=cristim/darling@ci-proof/vimage-shears
+BUILD=src/frameworks/Accelerate
