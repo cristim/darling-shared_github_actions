@@ -1,1 +1,2 @@
-120 tests/src/quicklookui_qlpreviewreply.m
+30 tests/apple-bump/boot.sh
+30 tests/apple-bump/cf-typeid-description.c

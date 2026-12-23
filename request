@@ -1,2 +1,2 @@
-DARLING=cristim/darling@ci-proof/qlreply-mutant-b
-BUILD=src/frameworks/Quartz/QuickLookUI
+DARLING=cristim/darling@ci-proof/apple-bump-cftypeid
+BUILD=src/external/corefoundation
