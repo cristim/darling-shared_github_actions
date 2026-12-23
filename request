@@ -1,2 +1,2 @@
-SUB=src/external/foundation=cristim/darling-foundation@fix/keypath-non-self-expression-type
-BUILD=src/external/foundation
+DARLING=cristim/darling@ci-proof/apple-bump-qtn
+BUILD=src/external/libarchive/libarchive

@@ -1,1 +1,2 @@
-30 src/external/foundation/test/keypath-operand-type/KeyPathOperandType.m
+30 tests/apple-bump/boot.sh
+60 tests/apple-bump/secure_symlinks.c
