@@ -1,0 +1,17 @@
+name: mac probe, os_log hook
+on:
+  push:
+    branches: ['probe/os-log-hook']
+permissions:
+  contents: read
+jobs:
+  hook:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-14, macos-15, macos-15-intel]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+    - uses: actions/checkout@v4
+    - run: sw_vers && clang -Wall -O1 -o hook hook.m && ./hook
