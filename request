@@ -1,12 +1,2 @@
-DARLING=cristim/darling@ci-proof/guest-batch-3
-SUB=src/external/foundation=cristim/darling-foundation@ci-proof/guest-batch-3
-SUB=src/external/cocotron=cristim/darling-cocotron@ci-proof/guest-batch-3
-SUB=src/external/cfnetwork=cristim/darling-cfnetwork@ci-proof/cfnetwork-2
-BUILD=src/external/foundation
-BUILD=src/external/cocotron/Onyx2D
-BUILD=src/external/cocotron/CoreGraphics
-BUILD=src/external/cocotron/AppKit
-BUILD=src/external/cfnetwork/src
-BUILD=src/frameworks/UniformTypeIdentifiers
-BUILD=src/frameworks/CoreServices
-BUILD=src/frameworks/NaturalLanguage
+DARLING=cristim/darling@ci-proof/vimage-scale-nightly
+BUILD=src/frameworks/Accelerate
