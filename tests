@@ -1,1 +1,9 @@
-60 src/external/foundation/tests/nslocale-language-context.m
+60 tests/src/uttype_newer_constants.m
+90 src/external/cocotron/tests/appkit-ui-font.m
+40 src/external/cocotron/tests/coregraphics-image-2-4-bit-gray.c
+40 src/external/cocotron/tests/coregraphics-image-1bit-gray.c
+40 src/external/cocotron/tests/coregraphics-image-short-data.c
+120 tests/issues/excwatch.c 930
+200 tests/issues/excwatch.c 1691
+150 tests/issues/excwatch.c 759
+60 tests/issues/attachheld.c
