@@ -1,2 +1,9 @@
-60 src/external/foundation/tests/nslocale-language-context.m
-60 src/external/foundation/tests/nslocale-display-names.m
+100 tests/src/uttype_newer_constants.m
+60 tests/mdfind-guest.sh
+90 src/external/cocotron/tests/appkit-ui-font.m
+40 src/external/cocotron/tests/coregraphics-pdf-context-clip-bounding-box.c
+40 src/external/cocotron/tests/coregraphics-image-short-data.c
+40 src/external/cocotron/tests/coregraphics-image-destination.c
+90 tests/issues/excwatch.c 930
+200 tests/issues/excwatch.c 1691
+170 tests/issues/excwatch.c 759
