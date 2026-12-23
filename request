@@ -1,2 +1,2 @@
-DARLING=cristim/darling@cl-xcode-stubs/stubgen-runtime-test
-BUILD=src/libdarlingstubs
+DARLING=cristim/darling@ci-proof/vimage-affine-nightly
+BUILD=src/frameworks/Accelerate
