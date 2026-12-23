@@ -1,2 +1,6 @@
-DARLING=cristim/darling@ci-proof/vimage-scale-nightly
-BUILD=src/frameworks/Accelerate
+DARLING=cristim/darling@ci-proof/guest-batch-2
+SUB=src/external/foundation=darlinghq/darling-foundation@14eef59914ed64a9d62c10ff209cd9d100fcca00
+BUILD=src/external/foundation
+BUILD=src/frameworks/NaturalLanguage
+BUILD=src/frameworks/CoreServices
+BUILD=src/frameworks/ImageIO
