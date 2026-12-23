@@ -1,5 +1,3 @@
-DISPLAY=1
-DARLING=cristim/darling@feat/automator-variables-view-controller
-SUB=src/external/cocotron=cristim/darling-cocotron@fix/nstextfieldcell-marked-text-notify
-BUILD=src/frameworks/Automator
-BUILD=src/external/cocotron
+DARLING=cristim/darling@ci-proof/stub-runtime-fix
+BUILD=src/libdarlingstubs
+BUILD=src/libfakelink
