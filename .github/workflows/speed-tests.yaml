@@ -1,0 +1,47 @@
+name: speed-tests
+
+# Measures malloc and libdispatch of an earlier guest-test run, with and without its change in turns.
+on:
+  push:
+    branches: [ apple-bump/speed-tests ]
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  diag:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+        - { cpu: arm64, os: ubuntu-24.04-arm }
+        - { cpu: x86_64, os: ubuntu-24.04 }
+    runs-on: ${{ matrix.os }}
+    container:
+      image: ubuntu:26.04
+      options: --privileged
+      volumes: [ "/mnt/prefix:/prefix" ]
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: bash
+    steps:
+    - uses: actions/checkout@v4
+      with:
+        persist-credentials: false
+    - uses: actions/download-artifact@v4
+      with:
+        name: build
+        path: build
+        run-id: "51273592343"
+        github-token: ${{ github.token }}
+    - run: bash run.sh setup build
+    - run: bash speed.sh build logs malloc-dispatch-speed 15
+      timeout-minutes: 25
+    - uses: actions/upload-artifact@v4
+      if: always()
+      with:
+        name: speed-${{ matrix.cpu }}
+        path: logs/
+        retention-days: 14
