@@ -1,23 +1,31 @@
-20 src/external/cfnetwork/tests/cfhttp-version-constants.c
-60 src/external/installer/tests/pkgutil-verbose.sh
-60 src/external/installer/tests/pkgutil-path.sh
-30 tests/issues/818-audiounit-dlopen.c
-30 tests/issues/1440-attributed-string.m
-30 tests/issues/1690-missing-framework-errno.c
-30 tests/issues/checks.sh 1773
-30 tests/issues/checks.sh 1458
-45 tests/issues/checks.sh 637
-45 tests/issues/1015-system-power.c
-45 tests/issues/1343-display-list.m
-60 tests/issues/terminal.c 1719
-60 tests/issues/2253-wait-stop.c
-75 tests/issues/1609-trust-evaluate.c
-90 tests/issues/checks.sh 1756
-120 tests/issues/terminal.c 539
-120 tests/issues/terminal.c 802
-120 tests/issues/terminal.c 993
-150 tests/issues/checks.sh 636
-150 tests/issues/checks.sh 976
-180 tests/issues/checks.sh 773
-60 tests/issues/terminal.c 1042
-240 tests/issues/checks.sh 1734
+60 tests/darling-stubs-runtime.c
+30 tests/desktopservicespriv-symbols.c
+30 tests/sharing-symbols.c
+30 tests/stubgen-presence/AccelerateGPU.c
+30 tests/stubgen-presence/AppleMobileFileIntegrity.c
+30 tests/stubgen-presence/BoardServices.c
+30 tests/stubgen-presence/CommonUtilities.c
+30 tests/stubgen-presence/ConfigProfileHelper.c
+30 tests/stubgen-presence/CoreServicesInternal.c
+30 tests/stubgen-presence/CoreTime.c
+30 tests/stubgen-presence/DeviceRecovery.c
+30 tests/stubgen-presence/Engram.c
+30 tests/stubgen-presence/GenerationalStorage.c
+30 tests/stubgen-presence/HID.c
+30 tests/stubgen-presence/IMFoundation.c
+30 tests/stubgen-presence/IO80211.c
+30 tests/stubgen-presence/IPConfiguration.c
+30 tests/stubgen-presence/kperfdata.c
+30 tests/stubgen-presence/Lexicon.c
+30 tests/stubgen-presence/libbootpolicy.c
+30 tests/stubgen-presence/libdscsym.c
+30 tests/stubgen-presence/libfakelink.c
+30 tests/stubgen-presence/libgermantok.c
+30 tests/stubgen-presence/libmrc.c
+30 tests/stubgen-presence/loginsupport.c
+30 tests/stubgen-presence/NetAuth.c
+30 tests/stubgen-presence/Netrb.c
+30 tests/stubgen-presence/OSEligibility.c
+30 tests/stubgen-presence/SampleAnalysis.c
+30 tests/stubgen-presence/SignpostCollection.c
+30 tests/stubgen-presence/UserManagement.c
