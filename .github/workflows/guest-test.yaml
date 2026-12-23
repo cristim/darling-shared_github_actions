@@ -95,7 +95,7 @@ jobs:
       image: ubuntu:26.04
       options: --privileged
       volumes: [ "/mnt/prefix:/prefix" ]
-    timeout-minutes: 90
+    timeout-minutes: 120
     steps:
     - uses: actions/checkout@v4
       with:

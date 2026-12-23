@@ -33,7 +33,7 @@ nat_logged() { # <logpath> <command>...
 }
 
 build_native() { # <build> <logs>
-	local build logs dir n=0 machine outside file new old sum state unresolved
+	local build logs dir n=0 machine outside file new old sum state unresolved hdr
 	build=$(realpath "$1")
 	mkdir -p "$2"
 	logs=$(realpath "$2")
@@ -47,12 +47,12 @@ build_native() { # <build> <logs>
 
 	export DEBIAN_FRONTEND=noninteractive
 	export GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=safe.directory GIT_CONFIG_VALUE_0='*'
-	nat_src=$(mktemp -d)
-	nat_build=$(mktemp -d)
-	nat_stage=$(mktemp -d)
 	trap cleanup_native EXIT
 	trap 'exit 130' INT
 	trap 'exit 143' TERM
+	nat_src=$(mktemp -d)
+	nat_build=$(mktemp -d)
+	nat_stage=$(mktemp -d)
 
 	: > "$logs/native-apt.log"
 	nat_logged "$logs/native-apt.log" apt-get update -q
@@ -87,34 +87,38 @@ build_native() { # <build> <logs>
 		else
 			if [[ $(head -c4 "$new" | od -An -tx1 | tr -d ' ') == 7f454c46 ]]; then
 				[[ -x $new ]] || die "$file is not executable"
-				LC_ALL=C readelf -h "$new" | grep -q "Machine:.*$machine\$" || die "$file is not built for $machine"
-				unresolved=$(ldd "$new") || die "ldd failed for $file: $unresolved"
+				hdr=$(LC_ALL=C readelf -h "$new") || die "readelf failed for $file"
+				grep -q "Machine:.*$machine\$" <<< "$hdr" || die "$file is not built for $machine"
+				unresolved=$(ldd "$new" 2>&1) || die "ldd failed for $file: $unresolved"
 				[[ $unresolved != *"not found"* ]] || die "$file does not resolve: $unresolved"
 			fi
 			sum=$(sha256sum < "$new"); sum=${sum%% *}
-			if cmp -s "$new" "$old"; then state=same; else state=changed; fi
+			if [[ ! -L $old ]] && cmp -s "$new" "$old"; then state=same; else state=changed; fi
 		fi
 		[[ -e $old || -L $old ]] || state=new
 		echo "$state $sum /$file"
 	done 3< "$nat_stage/files" | tee "$logs/overlay-native.txt"
 
-	tar -C "$nat_stage/overlay" --owner=0 --group=0 -cf "$build/overlay-native.tar" opt
+	# Pack only non-directory entries so extraction with --unlink-first replaces files without failing on directories
+	(cd "$nat_stage/overlay" && find opt ! -type d -print0) | \
+		tar -C "$nat_stage/overlay" --owner=0 --group=0 --null -T - -cf "$build/overlay-native.tar"
 	cleanup_native
 	trap - EXIT INT TERM
 }
 
 stop_xvfb() {
-	local i
-	if [[ -n ${xvfb_pid:-} ]]; then
-		kill "$xvfb_pid" 2>/dev/null || :
-		for i in $(seq 1 20); do
-			kill -0 "$xvfb_pid" 2>/dev/null || break
-			sleep 0.1
-		done
-		kill -KILL "$xvfb_pid" 2>/dev/null || :
-		wait "$xvfb_pid" 2>/dev/null || :
-		xvfb_pid=''
+	local pid=${xvfb_pid:-} i
+	[[ -n $pid ]] || return 0
+	xvfb_pid=''
+	kill "$pid" 2>/dev/null || :
+	for i in $(seq 1 20); do
+		kill -0 "$pid" 2>/dev/null || break
+		sleep 0.1
+	done
+	if kill -0 "$pid" 2>/dev/null; then
+		kill -KILL "$pid" 2>/dev/null || :
 	fi
+	wait "$pid" 2>/dev/null || :
 }
 
 setup() {
@@ -252,7 +256,7 @@ all() {
 	for each in "${arms[@]}"; do
 		if [[ $each == after ]]; then
 			[[ ! -f $build/overlay.tar ]] || tar -xf "$build/overlay.tar" -C / --keep-directory-symlink --no-overwrite-dir
-			[[ ! -f $build/overlay-native.tar ]] || tar -xf "$build/overlay-native.tar" -C / --keep-directory-symlink --no-overwrite-dir --unlink-first
+			[[ ! -f $build/overlay-native.tar ]] || tar -xf "$build/overlay-native.tar" -C / --keep-directory-symlink --unlink-first
 		fi
 		# a fresh working directory, so that one arm's files cannot reach the other
 		mkdir "$work/$each"

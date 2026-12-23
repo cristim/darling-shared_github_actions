@@ -27,6 +27,7 @@ request() {
 			[[ $value =~ ^(src/[A-Za-z0-9._/-]+)=($repo)@($ref)$ ]] || die "request: SUB=path=owner/repo@ref: $line"
 			echo "${BASH_REMATCH[1]} ${BASH_REMATCH[2]} ${BASH_REMATCH[3]}" >> "$out/sub" ;;
 		BUILD)
+			[[ $value != *//* ]] || die "request: BUILD takes a directory of the darling tree: $line"
 			value=${value%/}
 			[[ -n $value && $value != [-/]* && ! /$value/ =~ /\.\.?/ ]] || die "request: BUILD takes a directory of the darling tree: $line"
 			if [[ $value == src/external/darlingserver ]]; then
@@ -166,13 +167,13 @@ attempt() {
 	((rc == 0 || rc == 3)) || exit "$rc"
 }
 
-# apply_ref <out> <repository> <name> <commit> <nightly's commit> <command>...
+# apply_ref <out> <repository> <name> <commit> <nightly's commit> <origin commit> <command>...
 # Runs the command with a base commit appended: it puts base..commit onto the nightly. The base is
 # upstream's, so that only the ref's own changes are taken; where that cannot work, the nightly's.
 apply_ref() {
-	local out=$1 repo=$2 name=$3 ref=$4 nightly=$5 base bases fallback count why rc
-	shift 5
-	bases=$(git -C "$repo" merge-base --all "$ref" origin/HEAD)
+	local out=$1 repo=$2 name=$3 ref=$4 nightly=$5 origin_sha=$6 base bases fallback count why rc
+	shift 6
+	bases=$(git -C "$repo" merge-base --all "$ref" "$origin_sha")
 	mapfile -t bases <<< "$bases"
 	base=${bases[0]}
 	count=$(git -C "$repo" rev-list --count "${bases[@]}" --not "$nightly")
@@ -241,7 +242,7 @@ sub_onto() { merge "$1" "$4" "$2" "$3" > "$result"; }
 # Every ref is applied as its net diff against upstream: merging the ref itself would also bring in
 # everything upstream has gained since the nightly.
 source_tree() {
-	local out nightly head owner_repo='' ref='' tree path old new cur merged sub_ref
+	local out nightly head owner_repo='' ref='' origin_sha='' tree path old new cur merged sub_ref
 	local pinlist result name native=0 darling_file sub_file cand
 	local -a native_subs=()
 	out=$(realpath "$1")
@@ -252,6 +253,7 @@ source_tree() {
 	if ((native)); then
 		darling_file=$out/darling.pinned
 		sub_file=$out/sub.pinned
+		[[ -f $darling_file && -f $sub_file ]] || die "native source missing pinned ref files"
 	else
 		: > "$out/shas"
 		: > "$out/darling.pinned"
@@ -270,21 +272,25 @@ source_tree() {
 	head=$nightly
 	resolved "$out" nightly "$nightly"
 
-	read -r owner_repo ref < "$darling_file" || true
+	read -r owner_repo ref origin_sha < "$darling_file" || true
 	if [[ -n $owner_repo ]]; then
 		name=$ref
 		git fetch -q "$GIT_BASE/$owner_repo.git" "$ref"
 		new=$(git rev-parse --verify 'FETCH_HEAD^{commit}')
 		resolved "$out" "$owner_repo@$ref" "$new"
-		if ((! native)); then
-			echo "$owner_repo $new" > "$out/darling.pinned"
+		if ((native)); then
+			[[ -n $origin_sha ]] || die "darling.pinned missing origin commit"
+			have . "$origin_sha" origin
+		else
+			origin_sha=$(git rev-parse origin/HEAD)
+			echo "$owner_repo $new $origin_sha" > "$out/darling.pinned"
 		fi
 		ref=$new
-		apply_ref "$out" . "$owner_repo@$name" "$ref" "$nightly" darling_onto
+		apply_ref "$out" . "$owner_repo@$name" "$ref" "$nightly" "$origin_sha" darling_onto
 		head=$(cat "$result")
 	fi
 
-	while read -r path owner_repo sub_ref <&3; do
+	while read -r path owner_repo sub_ref origin_sha <&3; do
 		cur=$(pin "$head" "$path")
 		[[ -n $cur ]] || die "$path is not a submodule of darling"
 		init_sub "$path"
@@ -292,10 +298,14 @@ source_tree() {
 		git -C "$path" fetch -q "$GIT_BASE/$owner_repo.git" "$sub_ref"
 		new=$(git -C "$path" rev-parse --verify 'FETCH_HEAD^{commit}')
 		resolved "$out" "$owner_repo@$sub_ref" "$new"
-		if ((! native)); then
-			echo "$path $owner_repo $new" >> "$out/sub.pinned"
+		if ((native)); then
+			[[ -n $origin_sha ]] || die "sub.pinned missing origin commit for $path"
+			have "$path" "$origin_sha" origin
+		else
+			origin_sha=$(git -C "$path" rev-parse origin/HEAD)
+			echo "$path $owner_repo $new $origin_sha" >> "$out/sub.pinned"
 		fi
-		apply_ref "$out" "$path" "$owner_repo@$sub_ref" "$new" "$cur" sub_onto "$path" "$cur" "$new"
+		apply_ref "$out" "$path" "$owner_repo@$sub_ref" "$new" "$cur" "$origin_sha" sub_onto "$path" "$cur" "$new"
 		tree=$(cat "$result")
 		if [[ $tree != "$(git -C "$path" rev-parse "$cur^{tree}")" ]]; then
 			merged=$(commit "$path" "$tree" "$cur" "$new")
