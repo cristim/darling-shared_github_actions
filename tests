@@ -1,2 +1,1 @@
-45 tests/apple-bump/boot.sh
-30 tests/apple-bump/vm-counts.c
+120 src/external/foundation/tests/nsuser-script-task.m

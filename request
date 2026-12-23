@@ -1,2 +1,6 @@
-DARLING=cristim/darling@ci-proof/apple-bump-vmcounts
+SUB=src/external/xnu=darlinghq/darling-xnu@main
+SUB=src/external/darlingserver=darlinghq/darlingserver@main
+SUB=src/external/foundation=cristim/darling-foundation@ci-proof/symbol-sweep-guest-7
+BUILD=src/external/xnu
 BUILD=src/external/darlingserver
+BUILD=src/external/foundation
