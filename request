@@ -1,6 +1,2 @@
-SUB=src/external/xnu=darlinghq/darling-xnu@main
-SUB=src/external/darlingserver=darlinghq/darlingserver@main
-SUB=src/external/foundation=cristim/darling-foundation@ci-proof/symbol-sweep-guest-7
-BUILD=src/external/xnu
-BUILD=src/external/darlingserver
+SUB=src/external/foundation=cristim/darling-foundation@ci-proof/keypath-non-self-type
 BUILD=src/external/foundation
