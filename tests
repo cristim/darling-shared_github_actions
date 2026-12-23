@@ -1,1 +1,13 @@
-120 src/external/metal/test/guest/readwrite_texture.m
+60 tests/src/vimage_shear.c
+60 tests/src/vimage_rotate.c
+60 tests/src/vimage_scale.c
+60 tests/src/vimage_affine.c
+60 tests/src/vimage_renderer.c
+60 tests/src/vimage_png.c
+60 tests/src/vimage_convolve_argb16f.c
+60 tests/src/vimage_cvpixelbuffer.c
+60 tests/src/vimage_colorspace.c
+120 tests/src/vimage_probe_xm76.c
+120 tests/src/vimage_probe_xm78.c
+60 tests/src/vimage_deconvolve.c
+120 tests/src/vimage_probe_xm79.c

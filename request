@@ -1,2 +1,2 @@
-SUB=src/external/metal=cristim/darling-metal@fix/reflection-readwrite-access
-BUILD=src/external/metal
+DARLING=cristim/darling@ci-proof/vimage-rotate
+BUILD=src/frameworks/Accelerate
