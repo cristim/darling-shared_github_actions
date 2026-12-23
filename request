@@ -1,2 +1,5 @@
-DARLING=cristim/darling@ci-proof/apple-bump-trust-c
+DARLING=cristim/darling@ci-proof/apple-bump-trust-d
+BUILD=src/external/corecrypto
+BUILD=src/external/libtrace
+BUILD=src/external/remote_cmds
 BUILD=src/external/security
