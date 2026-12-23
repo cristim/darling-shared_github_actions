@@ -1,9 +1,2 @@
-DISPLAY=1
-DARLING=cristim/darling@ci-proof/symbol-sweep-guest-6
-SUB=src/external/cocotron=cristim/darling-cocotron@ci-proof/symbol-sweep-guest-6
-SUB=src/external/foundation=cristim/darling-foundation@ci-proof/symbol-sweep-guest-6
-BUILD=src/frameworks/CoreLocation
-BUILD=src/frameworks/NetFS
-BUILD=src/frameworks/ImageIO
-BUILD=src/external/cocotron
-BUILD=src/external/foundation
+DARLING=cristim/darling@feat/coremedia-timebase-timers
+BUILD=src/frameworks/CoreMedia
