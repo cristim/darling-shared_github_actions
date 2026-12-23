@@ -1,3 +1,6 @@
-DARLING=cristim/darling@ci-proof/guest-batch-9
-SUB=src/external/corecrypto=cristim/darling-corecrypto@ci-proof/guest-batch-7
-BUILD=src/external/corecrypto
+DARLING=cristim/darling@ci-proof/stub-frameworks-new
+BUILD=src/libdarlingstubs
+BUILD=src/private-frameworks/GeoServicesCore
+BUILD=src/libUAPreferences
+BUILD=src/private-frameworks/GeoServices
+BUILD=src/private-frameworks/UniversalAccessCore

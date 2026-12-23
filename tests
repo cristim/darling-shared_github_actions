@@ -1,6 +1,2 @@
-40 src/external/corecrypto/tests/standalone/cchmac_alignment.c
-40 src/external/corecrypto/tests/standalone/ccmd4_vectors.c
-40 src/external/corecrypto/tests/standalone/cczp_init_modulus.c
-40 src/external/corecrypto/tests/standalone/ccrng_large.c
-60 tests/issues/jsc.c
-200 tests/issues/excwatch.c 1691
+30 tests/stubgen-presence/GeoServices.c
+30 tests/stubgen-presence/UniversalAccessCore.c
