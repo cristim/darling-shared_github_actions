@@ -5,12 +5,15 @@ cd corecrypto
 flags="-fsanitize=address,undefined -fno-sanitize-recover=all -w -Iinclude"; [ $(uname -m) = aarch64 ] && flags="$flags -D__arm64__"
 size=(); [ -z "${M32:-}" ] || { flags="$flags -m32"; size=(-U__SIZE_TYPE__ "-D__SIZE_TYPE__=unsigned long"); }
 mapfile -t src < <(sed -n '/set(corecrypto_sources/,/^)/p' CMakeLists.txt | grep 'src/' | grep -vE 'cckem|ccmlkem|cckyber|ccmldsa|ccxwing' | tr -d '\t ' | sort -u)
+[ ! -f src/ccsha3.c ] || src+=(src/pqc/common/fips202.c)
+v=tests/vectors
+declare -A files=([sha3_vectors]="$(echo $v/cavp/SHA3_*ShortMsg.rsp)" [rsa_verify_vectors]="$v/cavp/SigVer15_186-3_mod1024.rsp $v/cavp/SigVerPSS_186-3_mod1024.rsp $v/openssl/SigVer15_odd_moduli.rsp $v/openssl/SigVerPSS_odd_moduli.rsp")
 # size_t is unsigned long on 32-bit macOS and unsigned int on 32-bit Linux
 build() { clang $flags "${size[@]}" "${src[@]}" tests/standalone/$1.c -o $1; }
 bad=0
-for t in ec_private_key_import ecc_generate_key ccder_malformed ecdsa_sign cczp_mod_recip cczp_mod_vectors ecdsa_p521 ecdh_shared_secret; do
+for t in ec_private_key_import ecc_generate_key ccder_malformed ecdsa_sign cczp_mod_recip cczp_mod_vectors ecdsa_p521 ecdh_shared_secret sha3_vectors rsa_verify_vectors ccn_des_checks; do
 	[ -f tests/standalone/$t.c ] || { echo "== $t: not in this version"; continue; }
-	build $t && ./$t > $t.log 2>&1; rc=$?; echo "== $t: exit $rc, $(tail -1 $t.log)"; [ $rc = 0 ] || { grep -v ^PASS $t.log | head -40; bad=1; }
+	build $t && ./$t ${files[$t]:-} > $t.log 2>&1; rc=$?; echo "== $t: exit $rc, $(tail -1 $t.log)"; [ $rc = 0 ] || { grep -v ^PASS $t.log | head -40; bad=1; }
 done
 grep -c ^PASS ec_private_key_import.log
 probe() { # <name> <file> <sed expression>
