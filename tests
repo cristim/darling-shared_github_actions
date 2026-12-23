@@ -1,2 +1,1 @@
-60 tests/proc-start-bench.c
-900 tests/proc-start-cost.sh 20
+60 src/external/libc/tests/atexit_ptrauth.c
