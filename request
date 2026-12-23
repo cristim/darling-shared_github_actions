@@ -1,2 +1,5 @@
-DARLING=cristim/darling@ci-proof/vimage-shears
-BUILD=src/frameworks/Accelerate
+DARLING=cristim/darling@ci-proof/symbol-sweep-guest-7
+BUILD=src/CoreAudio/AudioToolbox
+BUILD=src/frameworks/CoreMedia
+BUILD=src/frameworks/CoreVideo
+BUILD=src/frameworks/CoreServices
