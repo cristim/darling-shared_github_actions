@@ -1,2 +1,5 @@
-30 tests/apple-bump/boot.sh
-30 tests/apple-bump/cf-null-source.c
+60 tests/issues/attach-no-handler.c
+60 tests/issues/attachheld.c
+40 tests/issues/etc-files.sh
+90 src/external/xnu/darling/tests/posix-spawn-exception-ports.c
+40 src/external/xnu/tests/madvise_rounding.c

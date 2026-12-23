@@ -1,2 +1,5 @@
-DARLING=cristim/darling@ci-proof/apple-bump-cfnull
-BUILD=src/external/corefoundation
+DARLING=cristim/darling@ci-proof/guest-batch-19
+SUB=src/external/darlingserver=cristim/darlingserver@ci-proof/guest-batch-16
+SUB=src/external/xnu=cristim/darling-xnu@ci-proof/guest-batch-17
+BUILD=src/external/darlingserver
+BUILD=src/external/xnu/darling/src/libsystem_kernel
