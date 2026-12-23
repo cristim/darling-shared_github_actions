@@ -18,5 +18,7 @@ probe zero src/ccec.c 's/ || ccn_is_zero(n, k) || ccn_cmp/ || ccn_cmp/'
 probe version src/ccder.c 's/der == NULL || \*version != 1/der == NULL/'
 probe unused-bits src/ccder.c 's/ || field\[0\] != 0 || field + size/ || field + size/'
 probe inner-length src/ccder.c 's/ || field + size != field_end)/)/'
+probe curve-junk src/ccder.c 's/ccder_decode_oid(oid, field, field_end) != field_end/ccder_decode_oid(oid, field, field_end) == NULL/'
+probe end-junk src/ccder.c 's/return der == end ? der : NULL;/return der;/'
 probe lookup-bytes src/ccec.c 's/ccec_cp_prime_size(cp) != (keylen + 7) \/ 8/ccec_cp_prime_bitlen(cp) != keylen/'
 exit $bad

@@ -23,7 +23,7 @@ jobs:
     - uses: actions/checkout@v4
       with:
         repository: cristim/darling-corecrypto
-        ref: ci-proof/ec-private-import
+        ref: ci-proof/ec-private-import-2
         path: corecrypto
         persist-credentials: false
     - run: bash run.sh
