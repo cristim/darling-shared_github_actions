@@ -1,2 +1,1 @@
-30 tests/apple-bump/memorystatus-control.c
-60 tests/apple-bump/top-quiet.sh
+60 src/external/foundation/test/nserror-properties/NSErrorProperties.m
