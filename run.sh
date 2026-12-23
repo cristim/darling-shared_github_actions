@@ -8,7 +8,8 @@ mapfile -t src < <(sed -n '/set(corecrypto_sources/,/^)/p' CMakeLists.txt | grep
 # size_t is unsigned long on 32-bit macOS and unsigned int on 32-bit Linux
 build() { clang $flags "${size[@]}" "${src[@]}" tests/standalone/$1.c -o $1; }
 bad=0
-for t in ec_private_key_import ecc_generate_key ccder_malformed ecdsa_sign; do
+for t in ec_private_key_import ecc_generate_key ccder_malformed ecdsa_sign cczp_mod_recip cczp_mod_vectors ecdsa_p521 ecdh_shared_secret; do
+	[ -f tests/standalone/$t.c ] || { echo "== $t: not in this version"; continue; }
 	build $t && ./$t > $t.log 2>&1; rc=$?; echo "== $t: exit $rc, $(tail -1 $t.log)"; [ $rc = 0 ] || { grep -v ^PASS $t.log | head -40; bad=1; }
 done
 grep -c ^PASS ec_private_key_import.log
@@ -22,5 +23,6 @@ probe unused-bits src/ccder.c 's/ || field\[0\] != 0 || field + size/ || field +
 probe inner-length src/ccder.c 's/ || field + size != field_end)/)/'
 probe curve-junk src/ccder.c 's/ccder_decode_oid(oid, field, field_end) != field_end/ccder_decode_oid(oid, field, field_end) == NULL/'
 probe end-junk src/ccder.c 's/return der == end ? der : NULL;/return der;/'
+probe after-key src/ccec.c 's/data, data + length) != data + length)/data, data + length) == NULL)/'
 probe lookup-bytes src/ccec.c 's/ccec_cp_prime_size(cp) != (keylen + 7) \/ 8/ccec_cp_prime_bitlen(cp) != keylen/'
 exit $bad

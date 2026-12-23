@@ -13,11 +13,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include:
-        - { os: ubuntu-24.04 }
-        - { os: ubuntu-24.04-arm }
-        - { os: ubuntu-24.04, m32: 1 }
-    runs-on: ${{ matrix.os }}
+        ref: [ ci-proof/ec-import-v3, ci-proof/p521-v2 ]
+        cpu: [ { os: ubuntu-24.04 }, { os: ubuntu-24.04-arm }, { os: ubuntu-24.04, m32: 1 } ]
+    runs-on: ${{ matrix.cpu.os }}
     timeout-minutes: 30
     steps:
     - uses: actions/checkout@v4
@@ -26,11 +24,11 @@ jobs:
     - uses: actions/checkout@v4
       with:
         repository: cristim/darling-corecrypto
-        ref: ci-proof/p521-keys
+        ref: ${{ matrix.ref }}
         path: corecrypto
         persist-credentials: false
-    - if: matrix.m32
+    - if: matrix.cpu.m32
       run: sudo apt-get update && sudo apt-get install -y gcc-multilib
     - run: bash run.sh
       env:
-        M32: ${{ matrix.m32 }}
+        M32: ${{ matrix.cpu.m32 }}
