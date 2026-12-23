@@ -1,2 +1,2 @@
-DARLING=cristim/darling@ci-proof/4108-ls-bench
-BUILD=src/frameworks/CoreServices
+SUB=src/external/foundation=cristim/darling-foundation@ci-proof/notes-foundation-n
+BUILD=src/external/foundation
