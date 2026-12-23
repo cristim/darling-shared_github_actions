@@ -1,6 +1,5 @@
-DARLING=cristim/darling@ci-proof/stub-frameworks-ptr4
-BUILD=src/libdarlingstubs
-BUILD=src/private-frameworks/CorePhoneNumbers
-BUILD=src/private-frameworks/IO80211
-BUILD=src/libAudioToolboxUtility
-BUILD=src/private-frameworks/MultiverseSupport
+DARLING=cristim/darling@ci-proof/guest-batch-11
+SUB=src/external/darlingserver=cristim/darlingserver@ci-proof/guest-batch-16
+SUB=src/external/xnu=cristim/darling-xnu@ci-proof/guest-batch-17
+BUILD=src/external/darlingserver
+BUILD=src/external/xnu/darling/src/libsystem_kernel

@@ -1,6 +1,5 @@
-60 tests/darling-stubs-runtime.c
-30 tests/darling-stubs-abort.c
-30 tests/stubgen-presence/CorePhoneNumbers.c
-30 tests/stubgen-presence/IO80211.c
-30 tests/stubgen-presence/libAudioToolboxUtility.c
-30 tests/stubgen-presence/MultiverseSupport.c
+60 tests/issues/attach-no-handler.c
+60 tests/issues/attachheld.c
+40 tests/issues/etc-files.sh
+90 src/external/xnu/darling/tests/posix-spawn-exception-ports.c
+40 src/external/xnu/tests/madvise_rounding.c
