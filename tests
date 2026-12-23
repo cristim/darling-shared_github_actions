@@ -1,5 +1,0 @@
-60 tests/src/vimage_affine.c
-200 tests/src/vimage_probe_xm74a.c
-60 tests/src/vimage_scale.c
-60 tests/src/vimage_ops.c
-60 tests/src/vimage_convolve_matrix.c

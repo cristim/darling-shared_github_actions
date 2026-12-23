@@ -1,0 +1,49 @@
+name: xattr-diag
+
+# Traces crashing tests of an earlier guest-test run.
+on:
+  push:
+    branches: [ apple-bump/xattr-diag ]
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  diag:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+        - { cpu: arm64, os: ubuntu-24.04-arm }
+        - { cpu: x86_64, os: ubuntu-24.04 }
+    runs-on: ${{ matrix.os }}
+    container:
+      image: ubuntu:26.04
+      options: --privileged
+      volumes: [ "/mnt/prefix:/prefix" ]
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: bash
+    steps:
+    - uses: actions/checkout@v4
+      with:
+        persist-credentials: false
+    - uses: actions/download-artifact@v4
+      with:
+        name: build
+        path: build
+        run-id: 51227706353
+        github-token: ${{ github.token }}
+    - run: bash run.sh setup build
+    - run: apt-get install -yq --no-install-recommends gcc libc6-dev > /dev/null
+    - run: gcc -O1 -Wall -o crashtrace crashtrace.c
+    - run: bash diag.sh build logs
+      timeout-minutes: 25
+    - uses: actions/upload-artifact@v4
+      if: always()
+      with:
+        name: xattr-${{ matrix.cpu }}
+        path: logs/
+        retention-days: 14
