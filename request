@@ -1,7 +1,2 @@
-DARLING=cristim/darling@ci-proof/guest-batch-5
-SUB=src/external/cocotron=cristim/darling-cocotron@ci-proof/guest-batch-5
-BUILD=src/external/cocotron/Onyx2D
-BUILD=src/external/cocotron/CoreGraphics
-BUILD=src/external/cocotron/AppKit
-BUILD=src/frameworks/UniformTypeIdentifiers
-BUILD=src/frameworks/CoreServices
+DARLING=cristim/darling@cl-xcode-stubs/stubgen-runtime-test
+BUILD=src/libdarlingstubs
