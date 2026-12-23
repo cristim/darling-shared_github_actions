@@ -14,7 +14,7 @@ request() {
 	local out=$3 line key value tests=0
 	local chars='[A-Za-z0-9._/@=:-]' repo='[A-Za-z0-9_][A-Za-z0-9._-]*/[A-Za-z0-9_][A-Za-z0-9._-]*' ref='[A-Za-z0-9._/][A-Za-z0-9._/=:@-]*'
 	mkdir -p "$out"
-	: > "$out/darling"; : > "$out/sub"; : > "$out/build"; : > "$out/cpu"
+	: > "$out/darling"; : > "$out/sub"; : > "$out/build"; : > "$out/cpu"; : > "$out/display"
 	while IFS= read -r line || [[ -n $line ]]; do
 		[[ -z $line || $line == \#* ]] && continue
 		[[ $line =~ ^([A-Z]+)=($chars+)$ ]] || die "request: bad line: $line"
@@ -32,6 +32,9 @@ request() {
 		CPU)
 			[[ $value =~ ^(arm64|x86_64)$ && ! -s $out/cpu ]] || die "request: one CPU=arm64 or CPU=x86_64: $line"
 			echo "$value" > "$out/cpu" ;;
+		DISPLAY)
+			[[ $value == 1 && ! -s $out/display ]] || die "request: DISPLAY=1 at most once: $line"
+			echo 1 > "$out/display" ;;
 		*) die "request: unknown key: $key" ;;
 		esac
 	done < "$1"

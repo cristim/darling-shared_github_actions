@@ -5,18 +5,30 @@
 set -euo pipefail
 here=$(dirname "$(realpath "$0")")
 ulimit -c 0
+xvfb_pid=''
+use_display=''
 
 die() { echo "guest-test: $*" >&2; exit 1; }
 cpu() { local m; m=$(uname -m); echo "${m/aarch64/arm64}"; }
 
+stop_xvfb() {
+	if [[ -n ${xvfb_pid:-} ]]; then
+		kill "$xvfb_pid" 2>/dev/null || :
+		wait "$xvfb_pid" 2>/dev/null || :
+		xvfb_pid=''
+	fi
+}
+
 setup() {
 	export DEBIAN_FRONTEND=noninteractive
-	apt-get update -q
-	apt-get install -yq --no-install-recommends ca-certificates curl xz-utils procps xdg-user-dirs libstdc++6 \
+	local pkgs=(ca-certificates curl xz-utils procps xdg-user-dirs libstdc++6 \
 		libegl1 libgl1 libglu1-mesa libx11-6 libxcursor1 libxext6 libxi6 libxrandr2 libxkbfile1 libxkbcommon0 \
 		libwayland-client0 libwayland-cursor0 libcairo2 libfontconfig1 libfreetype6 libgif7 libjpeg-turbo8 \
 		libpng16-16t64 libtiff6 libpulse0 libavcodec62 libavformat62 libavutil60 libswresample6 libswscale9 \
-		libdbus-1-3 libfuse2t64 fuse3 libvulkan1 libllvm21 libgbm1 ocl-icd-libopencl1 > /dev/null
+		libdbus-1-3 libfuse2t64 fuse3 libvulkan1 libllvm21 libgbm1 ocl-icd-libopencl1)
+	if [[ -s $1/display ]]; then pkgs+=(xvfb); fi
+	apt-get update -q
+	apt-get install -yq --no-install-recommends "${pkgs[@]}" > /dev/null
 	bash "$here/prepare.sh" fetch "$1" macho "host-$(cpu)"
 
 	# a library that is missing must not look like a Darling failure
@@ -34,8 +46,12 @@ setup() {
 
 guest() { # <seconds> <darling arguments>...
 	local seconds=$1
+	local -a extra_env=()
 	shift
-	timeout -k 10 "$seconds" runuser -u tester -- env DPREFIX="/prefix/$arm" PATH="$PATH:/opt/darling/bin" darling "$@" < /dev/null
+	if [[ -n ${use_display:-} ]]; then
+		extra_env=(-u WAYLAND_DISPLAY DISPLAY=:200 DARLING_APPKIT_BACKEND=x11)
+	fi
+	timeout -k 10 "$seconds" runuser -u tester -- env ${extra_env[@]+"${extra_env[@]}"} DPREFIX="/prefix/$arm" PATH="$PATH:/opt/darling/bin" darling "$@" < /dev/null
 }
 
 boot() {
@@ -117,6 +133,22 @@ all() {
 	cp -R "$build/t" "$work/"
 	chmod -R a+rx "$work"
 	[[ ! -f $build/overlay.tar ]] || arms=(before after)
+	use_display=''
+	xvfb_pid=''
+	if [[ -s $build/display ]]; then
+		use_display=1
+		local x11_sock=${X11_SOCK:-/tmp/.X11-unix/X200} wait_i
+		[[ ! -e $x11_sock && ! -L $x11_sock ]] || die "display socket already exists: $x11_sock"
+		trap stop_xvfb EXIT
+		Xvfb :200 -screen 0 1280x800x24 -ac -noreset -nolisten tcp > "$logs/xvfb.log" 2>&1 &
+		xvfb_pid=$!
+		for wait_i in $(seq 1 50); do
+			[[ -S $x11_sock ]] && break
+			kill -0 "$xvfb_pid" 2>/dev/null || die "Xvfb exited early (see xvfb.log)"
+			sleep 0.1
+		done
+		[[ -S $x11_sock ]] || die "Xvfb did not create $x11_sock (see xvfb.log)"
+	fi
 	for each in "${arms[@]}"; do
 		[[ $each != after ]] || tar -xf "$build/overlay.tar" -C / --keep-directory-symlink --no-overwrite-dir
 		# a fresh working directory, so that one arm's files cannot reach the other
@@ -125,6 +157,8 @@ all() {
 		cd "$work/$each"
 		run_arm "$each" "$work" "$tests" "$logs"
 	done
+	stop_xvfb
+	trap - EXIT
 	report "$build" "$logs"
 }
 
