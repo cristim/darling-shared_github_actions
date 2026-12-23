@@ -1,10 +1,2 @@
-60 tests/src/audioconverter_aac_no_cookie.c
-60 tests/src/audiotoolbox_file_stream.c
-60 tests/src/audiotoolbox_file_stream_formats.c
-60 tests/src/audiotoolbox_midi_files.c
-60 tests/src/coremedia_sample_buffer_access.c
-60 tests/src/coremedia_sample_buffer_copies.c
-60 tests/src/cvimagebuffer_display_size.c
-90 tests/src/fsevents_exclusion_paths.c
-60 tests/src/coremedia_block_buffer_segments.c
-60 tests/src/audioconverter_nested_cookie.c
+30 tests/apple-bump/boot.sh
+30 tests/apple-bump/cf-null-source.c

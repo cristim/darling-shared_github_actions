@@ -1,5 +1,2 @@
-DARLING=cristim/darling@ci-proof/symbol-sweep-guest-7
-BUILD=src/CoreAudio/AudioToolbox
-BUILD=src/frameworks/CoreMedia
-BUILD=src/frameworks/CoreVideo
-BUILD=src/frameworks/CoreServices
+DARLING=cristim/darling@ci-proof/apple-bump-cfnull
+BUILD=src/external/corefoundation
