@@ -1,3 +1,1 @@
-60 src/frameworks/Automator/tests/amvariablesviewcontroller.m
-60 src/external/cocotron/tests/appkit-cell-wants-marked-text-notification.m
-60 src/external/foundation/tests/nsxpcinterface-inherited-protocols.m
+420 tests/launchservices-handler-bench.c

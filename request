@@ -1,6 +1,2 @@
-DARLING=cristim/darling@feat/automator-variables-view-controller
-SUB=src/external/cocotron=cristim/darling-cocotron@fix/nstextfieldcell-marked-text-notify
-SUB=src/external/foundation=cristim/darling-foundation@fix/nsxpcinterface-inherited-protocols
-BUILD=src/frameworks/Automator
-BUILD=src/external/cocotron
-BUILD=src/external/foundation
+DARLING=cristim/darling@ci-proof/4108-ls-bench
+BUILD=src/frameworks/CoreServices
