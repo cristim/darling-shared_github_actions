@@ -1,4 +1,1 @@
-200 tests/issues/excwatch.c 930
-120 tests/textutil.sh
-200 src/external/cocotron/tests/appkit-rtf-special-characters.m
-120 src/external/foundation/tests/nsstring-byte-order-mark.m
+120 src/external/metal/test/guest/readwrite_texture.m

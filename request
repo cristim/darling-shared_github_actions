@@ -1,9 +1,2 @@
-DARLING=cristim/darling@ci-proof/guest-batch-25
-BUILD=src/appinfo
-SUB=src/external/cocotron=cristim/darling-cocotron@ci-proof/guest-batch-24
-BUILD=src/external/cocotron/AppKit
-BUILD=src/textutil
-SUB=src/external/darlingserver=cristim/darlingserver@fix/pidfd-open-old-headers
-BUILD=src/external/darlingserver
-SUB=src/external/foundation=cristim/darling-foundation@ci-proof/guest-batch-24
-BUILD=src/external/foundation
+SUB=src/external/metal=cristim/darling-metal@fix/reflection-readwrite-access
+BUILD=src/external/metal
