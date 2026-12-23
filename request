@@ -1,4 +1,4 @@
-SUB=src/external/xnu=cristim/darling-xnu@ci-proof/semctl-guest
-SUB=src/external/libc=cristim/darling-Libc@fix/legacy-ipc-ctl
-BUILD=src/external/xnu/darling/src/libsystem_kernel
-BUILD=src/external/libc
+DARLING=cristim/darling@feat/osanalytics-osalog-class
+SUB=src/external/cocotron=cristim/darling-cocotron@feat/appkit-play-pause-photo-names
+BUILD=src/external/cocotron/AppKit
+BUILD=src/private-frameworks/OSAnalytics
