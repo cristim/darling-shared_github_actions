@@ -1,4 +1,1 @@
-30 tests/apple-bump/boot.sh
-30 tests/apple-bump/raw-isa.m
-30 tests/apple-bump/raw-isa-protocol.m
-30 tests/apple-bump/base-list-of-lists.m
+120 src/external/foundation/tests/nsuser-script-task.m
