@@ -11,7 +11,7 @@ declare -A files=([sha3_vectors]="$(echo $v/cavp/SHA3_*ShortMsg.rsp)" [rsa_verif
 # size_t is unsigned long on 32-bit macOS and unsigned int on 32-bit Linux
 build() { clang $flags "${size[@]}" "${src[@]}" tests/standalone/$1.c -o $1; }
 bad=0
-for t in ec_private_key_import ecc_generate_key ccder_malformed ecdsa_sign cczp_mod_recip cczp_mod_vectors ecdsa_p521 ecdh_shared_secret sha3_vectors rsa_verify_vectors ccn_des_checks; do
+for t in ec_private_key_import ecc_generate_key ccder_malformed ecdsa_sign cczp_mod_recip cczp_mod_vectors ecdsa_p521 ecdh_shared_secret sha3_vectors rsa_verify_vectors ccn_des_checks cchmac_alignment; do
 	[ -f tests/standalone/$t.c ] || { echo "== $t: not in this version"; continue; }
 	build $t && ./$t ${files[$t]:-} > $t.log 2>&1; rc=$?; echo "== $t: exit $rc, $(tail -1 $t.log)"; [ $rc = 0 ] || { grep -v ^PASS $t.log | head -40; bad=1; }
 done
