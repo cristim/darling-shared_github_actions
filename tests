@@ -1,2 +1,23 @@
-60 src/external/cocotron/tests/appkit-play-pause-photo-names.m
-60 tests/src/osanalytics_osalog_class.m
+20 src/external/cfnetwork/tests/cfhttp-version-constants.c
+60 src/external/installer/tests/pkgutil-verbose.sh
+60 src/external/installer/tests/pkgutil-path.sh
+30 tests/issues/818-audiounit-dlopen.c
+30 tests/issues/1440-attributed-string.m
+30 tests/issues/1690-missing-framework-errno.c
+30 tests/issues/checks.sh 1773
+30 tests/issues/checks.sh 1458
+45 tests/issues/checks.sh 637
+45 tests/issues/1015-system-power.c
+45 tests/issues/1343-display-list.m
+60 tests/issues/terminal.c 1719
+60 tests/issues/2253-wait-stop.c
+75 tests/issues/1609-trust-evaluate.c
+90 tests/issues/checks.sh 1756
+120 tests/issues/terminal.c 539
+120 tests/issues/terminal.c 802
+120 tests/issues/terminal.c 993
+150 tests/issues/checks.sh 636
+150 tests/issues/checks.sh 976
+180 tests/issues/checks.sh 773
+60 tests/issues/terminal.c 1042
+240 tests/issues/checks.sh 1734

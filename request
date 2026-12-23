@@ -1,4 +1,5 @@
-DARLING=cristim/darling@feat/osanalytics-osalog-class
-SUB=src/external/cocotron=cristim/darling-cocotron@feat/appkit-play-pause-photo-names
-BUILD=src/external/cocotron/AppKit
-BUILD=src/private-frameworks/OSAnalytics
+DARLING=cristim/darling@ci-proof/guest-issues-1
+SUB=src/external/cfnetwork=cristim/darling-cfnetwork@ci-proof/cfnetwork-1
+SUB=src/external/installer=cristim/darling-installer@ci-proof/pkgutil
+BUILD=src/external/cfnetwork/src
+BUILD=src/external/installer
