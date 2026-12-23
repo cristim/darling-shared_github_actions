@@ -1,2 +1,2 @@
-SUB=src/external/installer=cristim/darling-installer@ci-proof/guest-tests-installer
-BUILD=src/external/installer
+SUB=src/external/foundation=cristim/darling-foundation@feat/nslocale-language-display-name
+BUILD=src/external/foundation

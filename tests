@@ -1,6 +1,1 @@
-180 src/external/installer/tests/guest-proof/gzip-members.sh
-180 src/external/installer/tests/guest-proof/cpio-cut.sh
-240 src/external/installer/tests/guest-proof/xar-damaged.sh
-240 src/external/installer/tests/guest-proof/receipt-names.sh
-180 src/external/installer/tests/guest-proof/parent-dirs.sh
-180 src/external/installer/tests/guest-proof/receipt-utf8.sh
+60 src/external/foundation/tests/nslocale-language-context.m
