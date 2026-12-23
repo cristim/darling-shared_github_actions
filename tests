@@ -1,4 +1,4 @@
-30 tests/apple-bump/boot.sh
-30 tests/apple-bump/raw-isa.m
-30 tests/apple-bump/raw-isa-protocol.m
-30 tests/apple-bump/base-list-of-lists.m
+200 tests/issues/excwatch.c 930
+120 tests/textutil.sh
+200 src/external/cocotron/tests/appkit-rtf-special-characters.m
+120 src/external/foundation/tests/nsstring-byte-order-mark.m
