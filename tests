@@ -1,4 +1,1 @@
-30 tests/apple-bump/boot.sh
-30 tests/apple-bump/stat-unset-fields.c
-30 tests/apple-bump/stat-birthtime.c
-60 tests/apple-bump/cups-ppd.sh
+90 tests/src/vimage_probe_xm76.c

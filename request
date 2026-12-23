@@ -1,2 +1,2 @@
-DARLING=cristim/darling@ci-proof/stat-fields
-BUILD=src/external/xnu/darling/src/libsystem_kernel
+DARLING=cristim/darling@ci-proof/vimage-xm76
+BUILD=src/frameworks/Accelerate
