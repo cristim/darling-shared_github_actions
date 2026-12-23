@@ -1,2 +1,5 @@
-DARLING=cristim/darling@ci-proof/apple-bump-cfnull
-BUILD=src/external/corefoundation
+DARLING=cristim/darling@ci-proof/guest-batch-18
+SUB=src/external/cocotron=cristim/darling-cocotron@ci-proof/guest-batch-18
+BUILD=src/external/cocotron/CoreText
+BUILD=src/external/cocotron/CoreGraphics
+BUILD=src/frameworks/CoreServices

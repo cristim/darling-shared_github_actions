@@ -1,2 +1,4 @@
-30 tests/apple-bump/boot.sh
-30 tests/apple-bump/cf-null-source.c
+40 tests/src/ae_compare_desc.c
+40 src/external/cocotron/tests/coretext-attribute-constants.c
+40 src/external/cocotron/tests/coregraphics-layer-type-id.c
+60 src/external/cocotron/tests/coregraphics-display-fade-reservation.c
