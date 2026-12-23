@@ -1,5 +1,2 @@
-DARLING=cristim/darling@ci-proof/guest-batch-18
-SUB=src/external/cocotron=cristim/darling-cocotron@ci-proof/guest-batch-18
-BUILD=src/external/cocotron/CoreText
-BUILD=src/external/cocotron/CoreGraphics
-BUILD=src/frameworks/CoreServices
+DARLING=cristim/darling@ci-proof/qlreply-mutant-a
+BUILD=src/frameworks/Quartz/QuickLookUI
