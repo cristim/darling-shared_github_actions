@@ -1,2 +1,14 @@
-DARLING=cristim/darling@ci-proof/vimage-scale8-nightly
-BUILD=src/frameworks/Accelerate
+DARLING=cristim/darling@ci-proof/symbol-sweep-guest-5
+SUB=src/external/cocotron=cristim/darling-cocotron@ci-proof/symbol-sweep-guest-5
+BUILD=src/frameworks/CoreVideo
+BUILD=src/frameworks/CoreMedia
+BUILD=src/frameworks/VideoToolbox
+BUILD=src/libaccessibility
+BUILD=src/frameworks/Accessibility
+BUILD=src/frameworks/CoreSpotlight
+BUILD=src/frameworks/CoreLocation
+BUILD=src/frameworks/MapKit
+BUILD=src/frameworks/CoreImage
+BUILD=src/frameworks/Vision
+BUILD=src/frameworks/ImageIO
+BUILD=src/external/cocotron
