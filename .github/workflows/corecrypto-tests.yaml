@@ -13,7 +13,10 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ ubuntu-24.04, ubuntu-24.04-arm ]
+        include:
+        - { os: ubuntu-24.04 }
+        - { os: ubuntu-24.04-arm }
+        - { os: ubuntu-24.04, m32: 1 }
     runs-on: ${{ matrix.os }}
     timeout-minutes: 30
     steps:
@@ -26,4 +29,8 @@ jobs:
         ref: ci-proof/p521-keys
         path: corecrypto
         persist-credentials: false
+    - if: matrix.m32
+      run: sudo apt-get update && sudo apt-get install -y gcc-multilib
     - run: bash run.sh
+      env:
+        M32: ${{ matrix.m32 }}

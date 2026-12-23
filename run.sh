@@ -3,6 +3,7 @@
 set -uo pipefail
 cd corecrypto
 flags="-fsanitize=address,undefined -fno-sanitize-recover=all -w -Iinclude"; [ $(uname -m) = aarch64 ] && flags="$flags -D__arm64__"
+[ -z "${M32:-}" ] || flags="$flags -m32"
 mapfile -t src < <(sed -n '/set(corecrypto_sources/,/^)/p' CMakeLists.txt | grep 'src/' | grep -vE 'cckem|ccmlkem|cckyber|ccmldsa|ccxwing' | tr -d '\t ' | sort -u)
 build() { clang $flags "${src[@]}" tests/standalone/$1.c -o $1; }
 bad=0
