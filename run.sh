@@ -3,9 +3,10 @@
 set -uo pipefail
 cd corecrypto
 flags="-fsanitize=address,undefined -fno-sanitize-recover=all -w -Iinclude"; [ $(uname -m) = aarch64 ] && flags="$flags -D__arm64__"
-[ -z "${M32:-}" ] || flags="$flags -m32"
+size=(); [ -z "${M32:-}" ] || { flags="$flags -m32"; size=(-U__SIZE_TYPE__ "-D__SIZE_TYPE__=unsigned long"); }
 mapfile -t src < <(sed -n '/set(corecrypto_sources/,/^)/p' CMakeLists.txt | grep 'src/' | grep -vE 'cckem|ccmlkem|cckyber|ccmldsa|ccxwing' | tr -d '\t ' | sort -u)
-build() { clang $flags "${src[@]}" tests/standalone/$1.c -o $1; }
+# size_t is unsigned long on 32-bit macOS and unsigned int on 32-bit Linux
+build() { clang $flags "${size[@]}" "${src[@]}" tests/standalone/$1.c -o $1; }
 bad=0
 for t in ec_private_key_import ecc_generate_key ccder_malformed ecdsa_sign; do
 	build $t && ./$t > $t.log 2>&1; rc=$?; echo "== $t: exit $rc, $(tail -1 $t.log)"; [ $rc = 0 ] || { grep -v ^PASS $t.log | head -40; bad=1; }
