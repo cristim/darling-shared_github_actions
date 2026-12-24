@@ -1,1 +1,10 @@
-900 tests/src/swift_accelerate_prebuilt.sh stage-pb
+60 tests/src/launchservices_open_relative.c
+400 tests/issues/docs.m
+120 tests/issues/launchctl-socket.sh
+120 tests/launchd-agents.sh manual
+60 src/external/xnu/darling/tests/socket-semantics.c
+240 tests/issues/excwatch.c 1492
+240 tests/issues/excwatch.c 1596
+240 tests/issues/excwatch.c 930
+120 tests/issues/apps.py 930
+860 tests/issues/apps.py 783
