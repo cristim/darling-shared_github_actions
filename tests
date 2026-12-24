@@ -1,3 +1,4 @@
 30 tests/apple-bump/boot.sh
-60 tests/apple-bump/restricted-env.c
-60 tests/apple-bump/restricted-section.c
+60 tests/apple-bump/secure_symlinks.c
+60 tests/apple-bump/heimdal.c
+60 tests/apple-bump/forked-context.c
