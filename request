@@ -1,3 +1,4 @@
-DARLING=cristim/darling@ci-proof/apple-bump-objcbatch
+DARLING=cristim/darling@ci-proof/apple-bump-objcbatchold
+CPU=x86_64
 BUILD=src/external/dyld
 BUILD=src/external/objc4/runtime
