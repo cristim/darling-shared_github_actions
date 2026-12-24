@@ -1,5 +1,8 @@
-45 tests/apple-bump/boot.sh
-60 tests/apple-bump/objc-many-images.m
-60 tests/apple-bump/objc-runtime.m
-30 tests/apple-bump/raw-isa.m
-60 tests/apple-bump/custom-dealloc-initiation.m
+30 tests/apple-bump/boot.sh
+90 tests/apple-bump/main-queue-many-waiters.c
+90 tests/apple-bump/global-queue-lost-wakeup.c
+90 tests/apple-bump/threads-malloc.c
+60 tests/apple-bump/rarpd.sh
+60 tests/apple-bump/ping.sh
+60 tests/apple-bump/ping-root.c
+60 tests/apple-bump/copy-resource-fork.c
