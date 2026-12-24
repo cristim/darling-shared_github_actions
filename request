@@ -1,3 +1,2 @@
-DARLING=cristim/darling@ci-proof/apple-bump-root
-BUILD=src/external/libarchive/libarchive
-BUILD=src/external/Heimdal
+SUB=src/external/metal=cristim/darling-metal@ci-proof/reflection-cpu-1-4
+BUILD=src/external/metal
