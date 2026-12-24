@@ -1,6 +1,5 @@
 DISPLAY=1
 DARLING=cristim/darling@ci-proof/guest-issues-9
 BUILD=src/launchd
-BUILD=src/startup/mldr
 BUILD=src/frameworks/OpenGL
 BUILD=src/frameworks/CoreServices
