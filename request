@@ -1,2 +1,3 @@
-SUB=src/external/metal=cristim/darling-metal@ci-proof/reflection-cpu-1-4
-BUILD=src/external/metal
+DARLING=cristim/darling@ci-proof/stub-swift-types
+BUILD=src/libdarlingstubs
+BUILD=src/libfakelink

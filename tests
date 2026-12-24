@@ -1,2 +1,3 @@
-120 src/external/metal/test/source-reflection/guest_resources_cpu.m
-120 src/external/metal/test/msl-source/guest_reflection_cpu.m
+60 tests/darling-stubs-swift.c
+60 tests/darling-stubs-runtime.c
+30 tests/darling-stubs-abort.c
