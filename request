@@ -1,10 +1,2 @@
-DISPLAY=1
-DARLING=cristim/darling@ci-proof/guest-issues-7
-BUILD=src/vmmap
-SUB=src/external/xnu=cristim/darling-xnu@ci-proof/766-sockets-2
-BUILD=src/external/xnu/darling/src/libsystem_kernel
-SUB=src/external/libkqueue=cristim/darling-libkqueue@ci-proof/766-sockets-2
-SUB=src/external/libc=cristim/darling-Libc@ci-proof/766-sockets-2
-BUILD=src/external/libc
-SUB=src/external/darling-dmg=darlinghq/darling-dmg@master
-BUILD=src/external/darling-dmg
+DARLING=cristim/darling@ci-proof/vimage-sepconvolve
+BUILD=src/frameworks/Accelerate
