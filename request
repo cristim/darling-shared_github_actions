@@ -1,4 +1,5 @@
-DARLING=cristim/darling@ci-proof/apple-bump-filetools
+DARLING=cristim/darling@ci-proof/apple-bump-filetoolsold
+CPU=x86_64
 BUILD=src/external/file_cmds
 BUILD=src/external/xar
 BUILD=src/external/adv_cmds
