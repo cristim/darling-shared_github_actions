@@ -1,9 +1,3 @@
-DISPLAY=1
-DARLING=cristim/darling@ci-proof/guest-issues-8
-BUILD=src/launchd
-BUILD=src/frameworks/CoreServices
-SUB=src/external/xnu=cristim/darling-xnu@ci-proof/766-sockets-2
-BUILD=src/external/xnu/darling/src/libsystem_kernel
-SUB=src/external/libkqueue=cristim/darling-libkqueue@ci-proof/766-sockets-2
-SUB=src/external/libc=cristim/darling-Libc@ci-proof/766-sockets-2
-BUILD=src/external/libc
+DARLING=cristim/darling@ci-proof/swift-accelerate-hosted
+BUILD=src/frameworks/Accelerate
+CPU=arm64
