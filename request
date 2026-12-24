@@ -1,3 +1,11 @@
-DARLING=cristim/darling@ci-proof/stub-swift-types
-BUILD=src/libdarlingstubs
-BUILD=src/libfakelink
+DISPLAY=1
+DARLING=cristim/darling@ci-proof/guest-issues-6
+BUILD=src/appinfo
+BUILD=src/vmmap
+BUILD=src/textutil
+SUB=src/external/cocotron=cristim/darling-cocotron@ci-proof/guest-batch-24
+BUILD=src/external/cocotron/AppKit
+SUB=src/external/xnu=cristim/darling-xnu@ci-proof/region-paths-pin-2
+BUILD=src/external/xnu/darling/src/libsystem_kernel
+SUB=src/external/foundation=cristim/darling-foundation@ci-proof/guest-batch-24
+BUILD=src/external/foundation

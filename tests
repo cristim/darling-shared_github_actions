@@ -1,3 +1,20 @@
-60 tests/darling-stubs-swift.c
-60 tests/darling-stubs-runtime.c
-30 tests/darling-stubs-abort.c
+90 tests/issues/1428-i386-loop.c
+120 tests/issues/1675-i386-prefs.m
+180 tests/issues/974-stopwatch.m
+60 tests/issues/1573-digits.m
+310 tests/issues/apps.py 783
+310 tests/issues/apps.py 1350
+310 tests/issues/apps.py 1492
+310 tests/issues/apps.py 1596
+310 tests/issues/apps.py 1687
+90 tests/issues/838-open.c
+710 tests/issues/apps.py 357
+185 tests/issues/apps.py 930
+200 src/external/cocotron/tests/appkit-rtf-special-characters.m
+120 tests/vmmap.c
+60 src/external/xnu/darling/tests/proc-info-regionpathinfo2.c
+60 src/external/foundation/tests/nsstring-read-byte-order-mark.m
+60 src/external/foundation/tests/nsstring-byte-order-mark.m
+120 tests/textutil.sh
+60 src/external/cocotron/tests/appkit-pasteboard-string-encoding.m
+900 tests/issues/766-suites.sh
