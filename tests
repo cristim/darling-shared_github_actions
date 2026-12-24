@@ -1,6 +1,3 @@
-60 tests/src/vimage_scale.c
-60 tests/src/vimage_affine.c
-60 tests/src/vimage_sepconvolve.c
-60 tests/src/quadrature_integrate.c
-60 tests/src/vimage_cvpixelbuffer.c
-60 tests/src/vimage_cgimage_memory.c
+30 tests/apple-bump/boot.sh
+60 tests/apple-bump/restricted-env.c
+60 tests/apple-bump/restricted-section.c
