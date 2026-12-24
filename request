@@ -1,10 +1,5 @@
-DARLING=cristim/darling@ci-proof/apple-bump-mainwaitold
+DARLING=cristim/darling@ci-proof/apple-bump-dyld4next
 CPU=x86_64
-BUILD=src/external/xnu/darling/src/libsystem_kernel
-BUILD=src/external/libplatform
-BUILD=src/external/libpthread
-BUILD=src/external/libmalloc
 BUILD=src/external/libsystem
-BUILD=src/external/libdispatch
-BUILD=src/external/network_cmds
-BUILD=src/external/copyfile
+BUILD=src/external/dyld
+BUILD=src/external/objc4/runtime
