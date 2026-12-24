@@ -73,7 +73,7 @@ jobs:
         tar -tf out/overlay-native.tar > logs/overlay-native-files.txt
         grep -qx 'opt/darling/libexec/darling/usr/libexec/darling/mldr' logs/overlay-native-files.txt
         grep -qx 'opt/darling/libexec/darling/bin/mldr' logs/overlay-native-files.txt
-        grep -qx 'opt/darling/libexec/darling/lib/libdarling-sane.so' logs/overlay-native-files.txt
+        grep -qx 'opt/darling/libexec/darling/lib/libdarling-svg.so' logs/overlay-native-files.txt
         awk '$3 == "/opt/darling/libexec/darling/usr/libexec/darling/mldr" { print $2 }' logs/overlay-native.txt > logs/mldr-built.sha256
         awk '$3 == "/opt/darling/libexec/darling/bin/mldr" { print $2 }' logs/overlay-native.txt > logs/bin-mldr-built.sha256
         [[ -s logs/mldr-built.sha256 && -s logs/bin-mldr-built.sha256 ]]
