@@ -86,7 +86,7 @@ build_native() { # <build> <logs>
 			if [[ -L $old && $(readlink "$old") == "$(readlink "$new")" ]]; then state=same; else state=changed; fi
 		else
 			if [[ $(head -c4 "$new" | od -An -tx1 | tr -d ' ') == 7f454c46 ]]; then
-				[[ -x $new ]] || die "$file is not executable"
+				[[ $file == opt/darling/libexec/darling/lib/*.so || $file == opt/darling/libexec/darling/lib/*.so.[0-9]* || -x $new ]] || die "$file is not executable"
 				hdr=$(LC_ALL=C readelf -h "$new") || die "readelf failed for $file"
 				grep -q "Machine:.*$machine\$" <<< "$hdr" || die "$file is not built for $machine"
 				unresolved=$(ldd "$new" 2>&1) || die "ldd failed for $file: $unresolved"

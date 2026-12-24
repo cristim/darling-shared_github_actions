@@ -30,11 +30,12 @@ request() {
 			[[ $value != *//* ]] || die "request: BUILD takes a directory of the darling tree: $line"
 			value=${value%/}
 			[[ -n $value && $value != [-/]* && ! /$value/ =~ /\.\.?/ ]] || die "request: BUILD takes a directory of the darling tree: $line"
-			if [[ $value == src/external/darlingserver ]]; then
-				grep -qxF "$value" "$out/native" || echo "$value" >> "$out/native"
-			else
-				echo "$value" >> "$out/build"
-			fi ;;
+			case $value in
+			src/external/darlingserver | src/startup/mldr)
+				grep -qxF "$value" "$out/native" || echo "$value" >> "$out/native" ;;
+			*)
+				echo "$value" >> "$out/build" ;;
+			esac ;;
 		CPU)
 			[[ $value =~ ^(arm64|x86_64)$ && ! -s $out/cpu ]] || die "request: one CPU=arm64 or CPU=x86_64: $line"
 			echo "$value" > "$out/cpu" ;;
