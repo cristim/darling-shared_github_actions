@@ -1,0 +1,104 @@
+name: guest-test mldr proof
+
+on:
+  push:
+    branches: [ ci-proof/guest-test-mldr ]
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  mldr-proof:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - cpu: x86_64
+            os: ubuntu-24.04
+          - cpu: arm64
+            os: ubuntu-24.04-arm
+    runs-on: ${{ matrix.os }}
+    container:
+      image: ubuntu:26.04
+      options: --privileged
+      volumes: [ "/mnt/prefix:/prefix" ]
+    timeout-minutes: 60
+    steps:
+    - uses: actions/checkout@v4
+      with:
+        persist-credentials: false
+
+    - name: Install bootstrap tools
+      run: |
+        export DEBIAN_FRONTEND=noninteractive
+        apt-get update -q
+        apt-get install -yq --no-install-recommends ca-certificates curl jq
+
+    - name: Prepare request and nightly metadata
+      run: |
+        printf 'BUILD=src/startup/mldr\n' > req
+        printf '60 tests/src/mldr_smoke.sh\n' > proof-tests
+        bash prepare.sh request req proof-tests out
+        [[ $(cat out/native) == src/startup/mldr ]]
+        [[ ! -s out/build ]]
+        bash prepare.sh nightly out
+        : > out/darling.pinned
+        : > out/sub.pinned
+        : > out/sonames
+        printf 'nightly %s\n' "$(sed 's/.*-//' out/nightly)" > out/shas
+        mkdir -p "out/t/${{ matrix.cpu }}"
+        cat > "out/t/${{ matrix.cpu }}/01" <<'EOF'
+        #!/bin/sh
+        echo mldr-smoke-ok
+        uname -a
+        EOF
+        chmod +x "out/t/${{ matrix.cpu }}/01"
+
+    - name: Setup nightly container
+      run: bash run.sh setup out
+
+    - name: Record pre-overlay mldr hash
+      run: |
+        mkdir -p logs
+        sha256sum /opt/darling/libexec/darling/usr/libexec/darling/mldr | tee logs/mldr-before.sha256
+
+    - name: Build mldr natively
+      timeout-minutes: 30
+      run: |
+        bash run.sh build-native out logs
+        tar -tf out/overlay-native.tar > logs/overlay-native-files.txt
+        grep -qx 'opt/darling/libexec/darling/usr/libexec/darling/mldr' logs/overlay-native-files.txt
+        grep -qx 'opt/darling/libexec/darling/bin/mldr' logs/overlay-native-files.txt
+        grep -qx 'opt/darling/libexec/darling/lib/libdarling-sane.so' logs/overlay-native-files.txt
+        awk '$3 == "/opt/darling/libexec/darling/usr/libexec/darling/mldr" { print $2 }' logs/overlay-native.txt > logs/mldr-built.sha256
+        awk '$3 == "/opt/darling/libexec/darling/bin/mldr" { print $2 }' logs/overlay-native.txt > logs/bin-mldr-built.sha256
+        [[ -s logs/mldr-built.sha256 && -s logs/bin-mldr-built.sha256 ]]
+        cat logs/mldr-built.sha256 logs/bin-mldr-built.sha256
+
+    - name: Run before and after arms and verify replacement
+      timeout-minutes: 15
+      run: |
+        bash run.sh all out proof-tests logs
+        grep -qE '^before	01	mldr_smoke	[0-9]+	pass$' logs/results.tsv
+        grep -qE '^after	01	mldr_smoke	[0-9]+	pass$' logs/results.tsv
+        before_sha=$(awk '{ print $1 }' logs/mldr-before.sha256)
+        after_sha=$(sha256sum /opt/darling/libexec/darling/usr/libexec/darling/mldr | awk '{ print $1 }')
+        built_sha=$(cat logs/mldr-built.sha256)
+        bin_after_sha=$(sha256sum /opt/darling/libexec/darling/bin/mldr | awk '{ print $1 }')
+        bin_built_sha=$(cat logs/bin-mldr-built.sha256)
+        echo "before_sha=$before_sha after_sha=$after_sha built_sha=$built_sha bin_after_sha=$bin_after_sha bin_built_sha=$bin_built_sha"
+        [[ "$after_sha" == "$built_sha" && "$bin_after_sha" == "$bin_built_sha" ]]
+        grep -qx 'mldr-smoke-ok' logs/before/01-mldr_smoke.log
+        grep -qx 'mldr-smoke-ok' logs/after/01-mldr_smoke.log
+
+    - name: Upload logs
+      if: always()
+      uses: actions/upload-artifact@v4
+      with:
+        name: mldr-proof-logs-${{ matrix.cpu }}
+        path: logs/
+        retention-days: 7
