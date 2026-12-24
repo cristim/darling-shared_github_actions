@@ -1,11 +1,1 @@
-90 src/external/xnu/darling/tests/socket-semantics.c
-60 src/external/libkqueue/test/write-eof.c
-60 src/external/xnu/darling/tests/nosigpipe.c
-120 tests/issues/launchctl-user.sh
-900 tests/issues/766-suites.sh
-120 tests/issues/1675-i386-prefs.m
-400 tests/issues/excwatch.c 930
-240 tests/issues/excwatch.c 1492
-240 tests/issues/excwatch.c 1596
-300 tests/issues/apps.py 1687
-120 tests/vmmap.c
+60 tests/src/quadrature_integrate.c
