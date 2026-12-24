@@ -1,1 +1,6 @@
-120 src/external/metal/test/guest/readwrite_texture.m
+60 tests/src/vimage_scale.c
+60 tests/src/vimage_affine.c
+60 tests/src/vimage_sepconvolve.c
+60 tests/src/quadrature_integrate.c
+60 tests/src/vimage_cvpixelbuffer.c
+60 tests/src/vimage_cgimage_memory.c
