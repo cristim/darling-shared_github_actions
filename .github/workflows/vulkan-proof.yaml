@@ -1,0 +1,102 @@
+name: guest-test-vulkan-proof
+
+on:
+  push:
+    branches: [ ci-proof/guest-test-vulkan ]
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  probe:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+        - cpu: x86_64
+          os: ubuntu-24.04
+        - cpu: arm64
+          os: ubuntu-24.04-arm
+    runs-on: ${{ matrix.os }}
+    container:
+      image: ubuntu:26.04
+      options: --privileged
+      volumes: [ "/mnt/prefix:/prefix" ]
+    timeout-minutes: 30
+    steps:
+    - uses: actions/checkout@v4
+      with:
+        persist-credentials: false
+    - name: Prepare nightly metadata
+      run: |
+        export DEBIAN_FRONTEND=noninteractive
+        apt-get update -q
+        apt-get install -yq --no-install-recommends ca-certificates curl jq > /dev/null
+        mkdir -p build
+        bash prepare.sh nightly build
+        printf '%s\n' 'required libvulkan.so.1' 'optional libLLVM.so.21.1' > build/sonames
+    - name: Run guest-test setup
+      run: bash run.sh setup build
+    - name: Verify lavapipe ICD and packages
+      run: |
+        dpkg-query -W mesa-vulkan-drivers libvulkan1 libllvm21
+        ls -l /usr/share/vulkan/icd.d/lvp_icd.json /usr/lib/*-linux-gnu/libvulkan_lvp.so
+    - name: Probe MTLCreateSystemDefaultDevice inside Darling
+      run: |
+        cat > /tmp/metal_probe.py <<'PY'
+        # Avoid `import ctypes` in case the nightly predates the arm64 closure fix.
+        import _ctypes
+        import sys
+
+        class c_void_p(_ctypes._SimpleCData):
+            _type_ = 'P'
+
+        class c_char_p(_ctypes._SimpleCData):
+            _type_ = 'z'
+
+        def cfn(addr, restype, *argtypes):
+            class Fn(_ctypes.CFuncPtr):
+                _argtypes_ = argtypes
+                _restype_ = restype
+                _flags_ = _ctypes.FUNCFLAG_CDECL
+            return Fn(addr)
+
+        metal = _ctypes.dlopen("/System/Library/Frameworks/Metal.framework/Metal", 2)
+        objc = _ctypes.dlopen("/usr/lib/libobjc.A.dylib", 2)
+
+        sel_reg = cfn(_ctypes.dlsym(objc, "sel_registerName"), c_void_p, c_char_p)
+        create_dev = cfn(_ctypes.dlsym(metal, "MTLCreateSystemDefaultDevice"), c_void_p)
+        msg_send_p = cfn(_ctypes.dlsym(objc, "objc_msgSend"), c_void_p, c_void_p, c_void_p)
+        msg_send_s = cfn(_ctypes.dlsym(objc, "objc_msgSend"), c_char_p, c_void_p, c_void_p)
+
+        dev = create_dev()
+        if not dev:
+            sys.stderr.write("FAIL: MTLCreateSystemDefaultDevice() returned NULL\n")
+            sys.exit(1)
+
+        nsstr = msg_send_p(dev, sel_reg("name"))
+        if not nsstr:
+            sys.stderr.write("FAIL: [dev name] returned nil\n")
+            sys.exit(1)
+
+        name = msg_send_s(nsstr, sel_reg("UTF8String"))
+        if name is None:
+            sys.stderr.write("FAIL: [[dev name] UTF8String] returned NULL\n")
+            sys.exit(1)
+        if not name:
+            sys.stderr.write("FAIL: [[dev name] UTF8String] returned empty string\n")
+            sys.exit(1)
+
+        print("METAL_DEVICE: %s" % name)
+        PY
+        chmod 644 /tmp/metal_probe.py
+        timeout -k 10 300 runuser -u tester -- env DPREFIX=/prefix/vk PATH="$PATH:/opt/darling/bin" darling shell python2.7 /Volumes/SystemRoot/tmp/metal_probe.py < /dev/null
+    - name: Shutdown Darling
+      if: always()
+      run: |
+        id tester >/dev/null 2>&1 || exit 0
+        timeout -k 10 60 runuser -u tester -- env DPREFIX=/prefix/vk PATH="$PATH:/opt/darling/bin" darling shutdown < /dev/null || true
