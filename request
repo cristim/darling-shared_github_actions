@@ -1,2 +1,3 @@
-DARLING=cristim/darling@ci-proof/vimage-sepconvolve
+DARLING=cristim/darling@ci-proof/swift-accelerate-hosted
 BUILD=src/frameworks/Accelerate
+CPU=arm64

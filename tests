@@ -1,1 +1,1 @@
-60 tests/src/vimage_sepconvolve.c
+900 tests/src/swift_accelerate_prebuilt.sh stage-pb
