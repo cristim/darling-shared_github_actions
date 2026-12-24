@@ -1,6 +1,3 @@
-30 tests/apple-bump/boot.sh
-90 tests/apple-bump/threads-malloc.c
-90 tests/apple-bump/libplatform.c
-90 tests/apple-bump/psort_parallel.c
-90 tests/apple-bump/global-queue-lost-wakeup.c
-60 tests/apple-bump/chmod-acl.c
+60 src/external/cocotron/tests/coretext-font-descriptor-visible.m
+60 src/external/cocotron/tests/coretext-font-spi-fail-loud.c
+60 src/external/cocotron/tests/coretext-font-descriptor-names.m
