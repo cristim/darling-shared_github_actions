@@ -1,5 +1,1 @@
-45 tests/apple-bump/boot.sh
-45 tests/apple-bump/ifconfig.sh
-120 tests/apple-bump/net-tools.sh
-60 tests/apple-bump/ping.sh
-60 tests/apple-bump/netstat.sh
+60 src/external/cocotron/tests/viewcontroller-default-nib.m
