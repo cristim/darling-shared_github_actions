@@ -1,1 +1,8 @@
-900 tests/src/swift_accelerate_prebuilt.sh stage-pb
+90 tests/src/opengl_apple_vertex_array_attributes.c
+60 tests/issues/vao-ff.c
+60 tests/src/pthread_main_stack_bounds.c
+60 tests/issues/main-stack-i386.c
+860 tests/issues/apps.py 783
+60 tests/src/launchservices_open_relative.c
+120 tests/issues/1675-i386-prefs.m
+150 tests/issues/case-launch.c
