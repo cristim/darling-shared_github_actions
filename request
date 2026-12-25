@@ -1,2 +1,3 @@
-SUB=src/external/corefoundation=cristim/darling-corefoundation@ci-proof/cfstring-star-unfixed
-BUILD=src/external/corefoundation
+DISPLAY=1
+SUB=src/external/cocotron=cristim/darling-cocotron@fix/colorpanel-attach-color-list
+BUILD=src/external/cocotron/AppKit
