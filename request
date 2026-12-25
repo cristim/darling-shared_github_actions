@@ -1,4 +1,8 @@
-SUB=src/external/darlingserver=cristim/darlingserver@fix/append-start-stop-wait-rpc
-SUB=src/external/xnu=cristim/darling-xnu@fix/fork-checkin-sync
-BUILD=src/external/darlingserver
+DARLING=cristim/darling@ci-proof/apple-bump-nettools
 BUILD=src/external/xnu/darling/src/libsystem_kernel
+BUILD=src/external/libplatform
+BUILD=src/external/libpthread
+BUILD=src/external/libmalloc
+BUILD=src/external/libsystem
+BUILD=src/external/libdispatch
+BUILD=src/external/network_cmds

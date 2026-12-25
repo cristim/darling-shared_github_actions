@@ -1,2 +1,7 @@
-60 src/external/xnu/darling/tests/fork-checkin-evfilt-proc.c
-60 tests/src/fork_wait.c
+45 tests/apple-bump/boot.sh
+45 tests/apple-bump/ifconfig.sh
+60 tests/apple-bump/ifconfig-settings.sh
+60 tests/apple-bump/ifreq-path-properties.c
+120 tests/apple-bump/net-tools.sh
+60 tests/apple-bump/ping.sh
+60 tests/apple-bump/netstat.sh
