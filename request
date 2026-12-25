@@ -1,10 +1,4 @@
-DISPLAY=1
-DARLING=cristim/darling@ci-proof/w-green
-SUB=src/external/foundation=cristim/darling-foundation@feat/bool-from-string-url-wrapper-v2
-SUB=src/external/cocotron=cristim/darling-cocotron@ci-proof/w-green
-BUILD=src/external/foundation
-BUILD=src/external/cocotron/AppKit
-BUILD=src/frameworks/UniformTypeIdentifiers
-BUILD=src/frameworks/CoreServices
-BUILD=src/CoreAudio/AudioToolbox
-BUILD=src/libm
+DARLING=cristim/darling@ci-proof/apple-bump-objcsuite
+SUB=src/external/objc4=cristim/darling-objc4@ci-proof/apple-bump-objc35-protocol
+BUILD=src/external/dyld
+BUILD=src/external/objc4/runtime
