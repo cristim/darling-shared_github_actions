@@ -1,9 +1,10 @@
-DARLING=cristim/darling@ci-proof/apple-bump-commpage-guest
+DARLING=cristim/darling@ci-proof/apple-bump-commpage-guest2
 BUILD=src/external/xnu/darling/src/libsystem_kernel
 BUILD=src/external/libplatform
 BUILD=src/external/libpthread
 BUILD=src/external/libmalloc
 BUILD=src/external/libsystem
 BUILD=src/external/libdispatch
+BUILD=src/external/dyld
 BUILD=src/external/darlingserver
 BUILD=src/startup/mldr
