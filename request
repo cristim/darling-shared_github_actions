@@ -1,2 +1,2 @@
-DARLING=cristim/darling@ci-proof/authservices-passkey-extensions-nightly
-BUILD=src/frameworks/AuthenticationServices
+SUB=src/external/foundation=cristim/darling-foundation@ci-proof/w-json-on-nightly-2
+BUILD=src/external/foundation
