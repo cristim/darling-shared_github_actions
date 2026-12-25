@@ -1,1 +1,9 @@
-60 tests/src/imageio_metadata.c
+60 tests/src/coretypes_audio_utis.m
+60 tests/src/launchservices_main_bundle_type_identifier.m
+60 tests/src/launchservices_package_types.m
+60 tests/src/quicklookthumbnailing_placeholder.m
+60 tests/src/uti_conformance.c
+60 tests/src/uttype_conformance_and_tags.m
+60 tests/src/uttype_filename_extensions.m
+60 tests/src/uttype_newer_constants.m
+60 tests/src/vdsp_native_guest.c
