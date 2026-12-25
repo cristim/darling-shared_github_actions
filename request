@@ -1,5 +1,8 @@
-DARLING=cristim/darling@ci-proof/w-green-2
-BUILD=src/frameworks/CoreMedia
-BUILD=src/frameworks/CoreVideo
-BUILD=src/frameworks/NaturalLanguage
-BUILD=src/CoreAudio
+DISPLAY=1
+SUB=src/external/cocotron=cristim/darling-cocotron@ci-proof/font-family
+SUB=src/external/foundation=cristim/darling-foundation@ci-proof/nsthread-order2
+BUILD=src/external/cocotron/Onyx2D
+BUILD=src/external/cocotron/CoreGraphics
+BUILD=src/external/cocotron/CoreText
+BUILD=src/external/cocotron/AppKit
+BUILD=src/external/foundation
