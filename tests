@@ -33,6 +33,7 @@
 60 src/external/cocotron/tests/coredata-managed-object-validation.m
 60 src/external/cocotron/tests/coredata-merge-context-did-save.m
 60 src/external/cocotron/tests/coredata-merge-policy.m
+60 src/external/cocotron/tests/coredata-merge-resolution.m
 60 src/external/cocotron/tests/coredata-merged-deletion.m
 60 src/external/cocotron/tests/coredata-merged-model-momd.m
 60 src/external/cocotron/tests/coredata-missing-class.m
@@ -49,6 +50,7 @@
 60 src/external/cocotron/tests/coredata-property-description-accessors.m
 60 src/external/cocotron/tests/coredata-replace-store.m
 60 src/external/cocotron/tests/coredata-scalar-accessors.m
+60 src/external/cocotron/tests/coredata-shared-store.m
 60 src/external/cocotron/tests/coredata-sqlite-decimal.m
 60 src/external/cocotron/tests/coredata-sqlite-store-metadata.m
 60 src/external/cocotron/tests/coredata-sqlite-store-relationships.m
