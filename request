@@ -1,4 +1,5 @@
-DARLING=cristim/darling@ci-proof/apple-bump-objcsuite
-SUB=src/external/objc4=cristim/darling-objc4@ci-proof/apple-bump-objc35-protocol
-BUILD=src/external/dyld
-BUILD=src/external/objc4/runtime
+DARLING=cristim/darling@ci-proof/w-green-2
+BUILD=src/frameworks/CoreMedia
+BUILD=src/frameworks/CoreVideo
+BUILD=src/frameworks/NaturalLanguage
+BUILD=src/CoreAudio
