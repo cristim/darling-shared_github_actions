@@ -1,5 +1,5 @@
 DARLING=cristim/darling@ci-proof/w-coredata-links
-SUB=src/external/cocotron=cristim/darling-cocotron@ci-proof/w-coredata-green-all5
+SUB=src/external/cocotron=cristim/darling-cocotron@ci-proof/w-coredata-green-fs4
 SUB=src/external/foundation=cristim/darling-foundation@ci-proof/w-transformer-on-nightly
 BUILD=src/external/foundation
 BUILD=src/external/cocotron/CoreData

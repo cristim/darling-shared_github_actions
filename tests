@@ -3,7 +3,6 @@
 60 src/external/cocotron/tests/coredata-batch-execution.m
 60 src/external/cocotron/tests/coredata-batch-requests.m
 60 src/external/cocotron/tests/coredata-child-context.m
-60 src/external/cocotron/tests/coredata-class-entity.m
 60 src/external/cocotron/tests/coredata-container-contract.m
 60 src/external/cocotron/tests/coredata-container-startup.m
 60 src/external/cocotron/tests/coredata-context-notification-names.m
@@ -19,7 +18,6 @@
 60 src/external/cocotron/tests/coredata-destroy-store.m
 60 src/external/cocotron/tests/coredata-detailed-errors-key.m
 60 src/external/cocotron/tests/coredata-entity-description-subentities.m
-60 src/external/cocotron/tests/coredata-fetch-grouping.m
 60 src/external/cocotron/tests/coredata-fetch-hints-managed-objects.m
 60 src/external/cocotron/tests/coredata-fetch-indexes.m
 60 src/external/cocotron/tests/coredata-fetch-predicates.m
@@ -29,6 +27,7 @@
 60 src/external/cocotron/tests/coredata-fetched-results-changes.m
 60 src/external/cocotron/tests/coredata-fetched-results-controller.m
 60 src/external/cocotron/tests/coredata-fetchrequest-generics.m
+60 src/external/cocotron/tests/coredata-foreign-store.m
 60 src/external/cocotron/tests/coredata-history-requests.m
 60 src/external/cocotron/tests/coredata-incremental-store.m
 60 src/external/cocotron/tests/coredata-inherited-properties.m
@@ -36,7 +35,6 @@
 60 src/external/cocotron/tests/coredata-managed-object-validation.m
 60 src/external/cocotron/tests/coredata-merge-context-did-save.m
 60 src/external/cocotron/tests/coredata-merge-policy.m
-60 src/external/cocotron/tests/coredata-merge-resolution.m
 60 src/external/cocotron/tests/coredata-merged-deletion.m
 60 src/external/cocotron/tests/coredata-merged-model-momd.m
 60 src/external/cocotron/tests/coredata-missing-class.m
@@ -53,7 +51,6 @@
 60 src/external/cocotron/tests/coredata-property-description-accessors.m
 60 src/external/cocotron/tests/coredata-replace-store.m
 60 src/external/cocotron/tests/coredata-scalar-accessors.m
-60 src/external/cocotron/tests/coredata-shared-store.m
 60 src/external/cocotron/tests/coredata-sqlite-decimal.m
 60 src/external/cocotron/tests/coredata-sqlite-store-metadata.m
 60 src/external/cocotron/tests/coredata-sqlite-store-relationships.m
