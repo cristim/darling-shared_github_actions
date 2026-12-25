@@ -1,2 +1,2 @@
-DARLING=cristim/darling@ci-proof/apple-bump-dyld109b
+DARLING=cristim/darling@ci-proof/apple-bump-dyld109d
 BUILD=src/external/dyld
