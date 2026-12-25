@@ -1,4 +1,2 @@
-45 tests/apple-bump/boot.sh
-45 tests/apple-bump/ifconfig.sh
-60 tests/apple-bump/ifconfig-settings.sh
-60 tests/apple-bump/ifreq-path-properties.c
+60 src/external/foundation/tests/keyed-archive-decimal-bounds.m
+60 src/external/foundation/tests/keyed-archiver-decimal-number.m
