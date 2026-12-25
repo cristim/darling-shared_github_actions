@@ -1,2 +1,4 @@
-60 tests/src/mapkit_multi_shapes.m
-60 tests/src/mapkit_geojson.m
+45 tests/apple-bump/boot.sh
+45 tests/apple-bump/ifconfig.sh
+60 tests/apple-bump/ifconfig-settings.sh
+60 tests/apple-bump/ifreq-path-properties.c
