@@ -1,2 +1,3 @@
-SUB=src/external/foundation=cristim/darling-foundation@ci-proof/w-json-on-nightly
-BUILD=src/external/foundation
+DISPLAY=1
+SUB=src/external/cocotron=cristim/darling-cocotron@ci-proof/popup-collection-binder
+BUILD=src/external/cocotron/AppKit
