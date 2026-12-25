@@ -1,2 +1,1 @@
-45 tests/apple-bump/boot.sh
-90 tests/apple-bump/objc4-retain-release-outofline.m
+60 src/external/libxpc/test/send-cancel-race.c
