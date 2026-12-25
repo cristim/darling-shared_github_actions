@@ -1,5 +1,5 @@
-DARLING=cristim/darling@ci-proof/w-coredata-links
-SUB=src/external/cocotron=cristim/darling-cocotron@ci-proof/w-coredata-green-fs3
-SUB=src/external/foundation=cristim/darling-foundation@ci-proof/w-transformer-on-nightly
-BUILD=src/external/foundation
-BUILD=src/external/cocotron/CoreData
+DISPLAY=1
+SUB=src/external/corefoundation=cristim/darling-corefoundation@ci-proof/nslocale-device-language
+SUB=src/external/cocotron=cristim/darling-cocotron@ci-proof/cg-display-terminal
+BUILD=src/external/corefoundation
+BUILD=src/external/cocotron/CoreGraphics
