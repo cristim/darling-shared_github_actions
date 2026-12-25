@@ -1,3 +1,2 @@
-DISPLAY=1
-SUB=src/external/cocotron=cristim/darling-cocotron@ci-proof/opengl-plain-view-restack-nightly
+SUB=src/external/cocotron=cristim/darling-cocotron@ci-proof/system-catalog-colors-shared-nightly
 BUILD=src/external/cocotron/AppKit
