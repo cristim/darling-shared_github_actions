@@ -1,8 +1,2 @@
-DARLING=cristim/darling@ci-proof/apple-bump-net2
-BUILD=src/external/xnu/darling/src/libsystem_kernel
-BUILD=src/external/libplatform
-BUILD=src/external/libpthread
-BUILD=src/external/libmalloc
-BUILD=src/external/libsystem
-BUILD=src/external/libdispatch
-BUILD=src/external/network_cmds
+SUB=src/external/corefoundation=cristim/darling-corefoundation@ci-proof/cfstring-star-unfixed
+BUILD=src/external/corefoundation
