@@ -1,6 +1,2 @@
-DISPLAY=1
-DARLING=cristim/darling@feat/uti-device-model-tags-v3
-SUB=src/external/cocotron=cristim/darling-cocotron@fix/appkit-splitview-expand-height-v2
-BUILD=src/external/cocotron/AppKit
-BUILD=src/frameworks/UniformTypeIdentifiers
-BUILD=src/frameworks/CoreServices
+SUB=src/external/corefoundation=cristim/darling-corefoundation@ci-proof/cfstring-star-unfixed
+BUILD=src/external/corefoundation
