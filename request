@@ -1,2 +1,2 @@
-DARLING=cristim/darling@ci-proof/corevideo-pixelformat-constants-nightly
-BUILD=src/frameworks/CoreVideo
+SUB=src/external/cocotron=cristim/darling-cocotron@ci-proof/onyx2d-pdf-stream-functions-nightly
+BUILD=src/external/cocotron/Onyx2D
