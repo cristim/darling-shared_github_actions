@@ -1,1 +1,2 @@
-60 src/external/cocotron/tests/appkit-colorpanel-colorlist.m
+45 tests/apple-bump/boot.sh
+90 tests/apple-bump/objc4-retain-release-outofline.m
