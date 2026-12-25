@@ -1,5 +1,3 @@
-DARLING=cristim/darling@ci-proof/w-coredata-links
-SUB=src/external/cocotron=cristim/darling-cocotron@ci-proof/w-coredata-green-cf1
-SUB=src/external/foundation=cristim/darling-foundation@ci-proof/w-transformer-on-nightly
-BUILD=src/external/foundation
-BUILD=src/external/cocotron/CoreData
+DISPLAY=1
+SUB=src/external/cocotron=cristim/darling-cocotron@ci-proof/system-catalog-colors-shared-nightly
+BUILD=src/external/cocotron/AppKit
