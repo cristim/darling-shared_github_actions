@@ -1,2 +1,2 @@
-DARLING=cristim/darling@feat/libate-capabilities-mask-rebased
-BUILD=src/libate
+SUB=src/external/xnu=cristim/darling-xnu@fix/fork-checkin-sync
+BUILD=src/external/xnu/darling/src/libsystem_kernel
