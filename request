@@ -1,2 +1,2 @@
-DARLING=cristim/darling@ci-proof/coreml-compute-plan-nightly
-BUILD=src/frameworks/CoreML
+SUB=src/external/foundation=cristim/darling-foundation@ci-proof/w-json-comma
+BUILD=src/external/foundation
