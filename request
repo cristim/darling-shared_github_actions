@@ -1,2 +1,4 @@
-SUB=src/external/metal=cristim/darling-metal@ci-proof/w-mps
-BUILD=src/external/metal
+SUB=src/external/darlingserver=cristim/darlingserver@fix/append-start-stop-wait-rpc
+SUB=src/external/xnu=cristim/darling-xnu@fix/fork-checkin-sync
+BUILD=src/external/darlingserver
+BUILD=src/external/xnu/darling/src/libsystem_kernel

@@ -1,7 +1,2 @@
-120 src/external/metal/test/guest/mps_image_add.m
-120 src/external/metal/test/guest/mps_image_tent.m
-120 src/external/metal/test/guest/mps_image_area_max.m
-120 src/external/metal/test/guest/mps_image_gaussian_pyramid.m
-120 src/external/metal/test/guest/mps_image_guided_filter.m
-120 src/external/metal/test/guest/mps_image_gaussian_blur.m
-120 src/external/metal/test/guest/mps_image_scale.m
+60 src/external/xnu/darling/tests/fork-checkin-evfilt-proc.c
+60 tests/src/fork_wait.c
