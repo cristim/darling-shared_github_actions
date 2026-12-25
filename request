@@ -1,5 +1,6 @@
-SUB=src/external/cocotron=cristim/darling-cocotron@feat/coretext-unregister-fonts-for-url
-SUB=src/external/foundation=cristim/darling-foundation@ci-proof/fnd-constants
-BUILD=src/external/foundation
-BUILD=src/external/cocotron/Onyx2D
-BUILD=src/external/cocotron/CoreText
+DISPLAY=1
+DARLING=cristim/darling@feat/uti-device-model-tags-v3
+SUB=src/external/cocotron=cristim/darling-cocotron@fix/appkit-splitview-expand-height-v2
+BUILD=src/external/cocotron/AppKit
+BUILD=src/frameworks/UniformTypeIdentifiers
+BUILD=src/frameworks/CoreServices

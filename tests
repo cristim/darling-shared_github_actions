@@ -1,4 +1,2 @@
-120 src/external/cocotron/tests/coretext-manager-unregister-fonts-for-url.m
-120 src/external/cocotron/tests/coretext-manager-unregister-font-urls.m
-60 src/external/foundation/tests/nsopaque-string-constants.m
-60 src/external/foundation/tests/nsurl-resource-key-constants.m
+60 src/external/cocotron/tests/appkit-split-view-expand-cross-axis.m
+60 tests/uti-device-types.m
