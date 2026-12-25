@@ -1,8 +1,3 @@
-DARLING=cristim/darling@ci-proof/apple-bump-nettools
-BUILD=src/external/xnu/darling/src/libsystem_kernel
-BUILD=src/external/libplatform
-BUILD=src/external/libpthread
-BUILD=src/external/libmalloc
-BUILD=src/external/libsystem
-BUILD=src/external/libdispatch
-BUILD=src/external/network_cmds
+DISPLAY=1
+SUB=src/external/cocotron=cristim/darling-cocotron@fix/colorpanel-attach-color-list
+BUILD=src/external/cocotron/AppKit
