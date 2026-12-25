@@ -1,2 +1,2 @@
-SUB=src/external/libxpc=cristim/darling-libxpc@test/xpc-send-cancel-race-rebased
-BUILD=src/external/libxpc
+SUB=src/external/cocotron=cristim/darling-cocotron@ci-proof/w-coredata-green-acc
+BUILD=src/external/cocotron/CoreData
