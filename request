@@ -1,4 +1,8 @@
-DISPLAY=1
-SUB=src/external/cocotron=cristim/darling-cocotron@ci-proof/w-green
-BUILD=src/external/cocotron/AppKit
-BUILD=src/external/cocotron/CoreAutoLayout
+DARLING=cristim/darling@ci-proof/apple-bump-net2
+BUILD=src/external/xnu/darling/src/libsystem_kernel
+BUILD=src/external/libplatform
+BUILD=src/external/libpthread
+BUILD=src/external/libmalloc
+BUILD=src/external/libsystem
+BUILD=src/external/libdispatch
+BUILD=src/external/network_cmds
