@@ -1,3 +1,5 @@
-60 tests/src/mapkit_multi_shapes.m
-60 tests/src/mapkit_geojson.m
-60 tests/src/launchservices_open_package_document.m
+45 tests/apple-bump/boot.sh
+90 tests/apple-bump/objc4-retain-release-verbose.m
+90 tests/apple-bump/objc4-forkSync-light.m
+90 tests/apple-bump/objc4-release-race-light.m
+60 tests/apple-bump/objc4-nsprotocol.m

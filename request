@@ -1,3 +1,4 @@
-DARLING=cristim/darling@ci-proof/pr-sweep-1225
-BUILD=src/frameworks/MapKit
-BUILD=src/frameworks/CoreLocation
+DARLING=cristim/darling@ci-proof/apple-bump-objcsuite
+SUB=src/external/objc4=cristim/darling-objc4@ci-proof/apple-bump-objc35-protocol
+BUILD=src/external/dyld
+BUILD=src/external/objc4/runtime
