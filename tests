@@ -1,3 +1,1 @@
-60 tests/src/fork_wait.c
-60 tests/src/mach_semaphore.c
-60 tests/src/pthread_threads.c
+60 tests/src/ate_roundtrip.c

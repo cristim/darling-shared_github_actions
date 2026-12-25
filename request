@@ -1,2 +1,2 @@
-SUB=src/external/darlingserver=darlinghq/darlingserver@773870b87ed84a706a42916c63c451b69672f48d
-BUILD=src/external/darlingserver
+DARLING=cristim/darling@feat/libate-capabilities-mask-rebased
+BUILD=src/libate
