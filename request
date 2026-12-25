@@ -1,2 +1,2 @@
-SUB=src/external/iokitd=cristim/darling-iokitd@ci-proof/root-kernel-cpu-nightly
-BUILD=src/external/iokitd
+DARLING=cristim/darling@ci-proof/apple-bump-dyld109b
+BUILD=src/external/dyld

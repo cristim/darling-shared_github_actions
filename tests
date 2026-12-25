@@ -1,1 +1,12 @@
-30 src/external/iokitd/tests/root-kernel-cpu.c
+45 tests/apple-bump/boot.sh
+30 tests/dyld-dlopen-image-header.c
+30 tests/mldr/dyld-lazy-bind-at-launch.c
+60 tests/mldr/dyld-system-library-slots.c
+60 tests/apple-bump/objc-many-images.m
+45 tests/apple-bump/objc-runtime.m
+45 tests/apple-bump/raw-isa.m
+45 tests/apple-bump/custom-dealloc-initiation.m
+45 tests/apple-bump/objc-unload.m
+45 tests/apple-bump/nsobject-load.m
+45 tests/apple-bump/block-imp-trampolines.m
+45 tests/apple-bump/py-ctypes.py
