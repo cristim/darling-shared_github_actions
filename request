@@ -1,4 +1,2 @@
-DARLING=cristim/darling@ci-proof/w-types-vdsp
-BUILD=src/frameworks/CoreServices
-BUILD=src/frameworks/UniformTypeIdentifiers
-BUILD=src/frameworks/Accelerate/vecLib/vDSP
+SUB=src/external/cocotron=cristim/darling-cocotron@ci-proof/onyx2d-pdf-extgstate-smask-nightly
+BUILD=src/external/cocotron/Onyx2D

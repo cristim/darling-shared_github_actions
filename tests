@@ -1,4 +1,1 @@
-60 tests/src/vdsp_native_guest.c
-60 tests/src/uttype_filename_extensions.m
-120 tests/src/aa_wait_types.c
-60 tests/src/uttype_filename_extensions.m
+60 src/external/cocotron/tests/coregraphics-pdf-extgstate-smask.c
