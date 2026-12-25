@@ -1,2 +1,2 @@
-60 src/external/foundation/tests/keyed-archive-decimal-bounds.m
-60 src/external/foundation/tests/keyed-archiver-decimal-number.m
+45 tests/apple-bump/boot.sh
+90 tests/apple-bump/objc4-retain-release-outofline.m

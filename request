@@ -1,2 +1,4 @@
-SUB=src/external/foundation=cristim/darling-foundation@fix/decimal-keyed-archive-v2
-BUILD=src/external/foundation
+DARLING=cristim/darling@ci-proof/apple-bump-objcsuite
+SUB=src/external/objc4=cristim/darling-objc4@ci-proof/apple-bump-objc35-protocol
+BUILD=src/external/dyld
+BUILD=src/external/objc4/runtime
