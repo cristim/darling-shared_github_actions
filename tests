@@ -1,3 +1,5 @@
 60 src/external/corefoundation/tests/nslocale-device-language.m
 60 src/external/cocotron/tests/coregraphics-cgs-display-modes-count.c
 60 src/external/cocotron/tests/coregraphics-terminal-fail-loud.c
+60 src/external/cocotron/tests/appkit-stub-classes.m
+60 src/external/cocotron/tests/coregraphics-edr-target-headroom.c

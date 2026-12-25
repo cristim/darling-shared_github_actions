@@ -1,5 +1,7 @@
 DISPLAY=1
 SUB=src/external/corefoundation=cristim/darling-corefoundation@ci-proof/nslocale-device-language
-SUB=src/external/cocotron=cristim/darling-cocotron@ci-proof/cg-display-terminal
+SUB=src/external/cocotron=cristim/darling-cocotron@ci-proof/cocotron-all-5
 BUILD=src/external/corefoundation
+BUILD=src/external/cocotron/Onyx2D
 BUILD=src/external/cocotron/CoreGraphics
+BUILD=src/external/cocotron/AppKit
