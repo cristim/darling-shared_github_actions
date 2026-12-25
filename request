@@ -1,5 +1,4 @@
-DARLING=cristim/darling@ci-proof/w-coredata-links
-SUB=src/external/cocotron=cristim/darling-cocotron@ci-proof/w-coredata-green-fs4
-SUB=src/external/foundation=cristim/darling-foundation@ci-proof/w-transformer-on-nightly
-BUILD=src/external/foundation
-BUILD=src/external/cocotron/CoreData
+DARLING=cristim/darling@ci-proof/w-types-vdsp
+BUILD=src/frameworks/CoreServices
+BUILD=src/frameworks/UniformTypeIdentifiers
+BUILD=src/frameworks/Accelerate/vecLib/vDSP
