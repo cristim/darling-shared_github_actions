@@ -1,2 +1,1 @@
-60 src/external/foundation/tests/kvo-unswizzled-observation-info-clear.m
-60 src/external/foundation/tests/kvo-pointer-observation-info.m
+30 src/external/iokitd/tests/root-kernel-cpu.c

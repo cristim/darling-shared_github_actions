@@ -1,3 +1,2 @@
-DISPLAY=1
-SUB=src/external/foundation=cristim/darling-foundation@fix/kvo-clear-unswizzled-observation-info
-BUILD=src/external/foundation
+SUB=src/external/iokitd=cristim/darling-iokitd@ci-proof/root-kernel-cpu-nightly
+BUILD=src/external/iokitd
