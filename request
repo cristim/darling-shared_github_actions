@@ -1,3 +1,10 @@
-DARLING=cristim/darling@ci-proof/pr-sweep-1225
-BUILD=src/frameworks/MapKit
-BUILD=src/CoreAudio/CoreAudio
+DISPLAY=1
+DARLING=cristim/darling@ci-proof/w-green
+SUB=src/external/foundation=cristim/darling-foundation@feat/bool-from-string-url-wrapper-v2
+SUB=src/external/cocotron=cristim/darling-cocotron@ci-proof/w-green
+BUILD=src/external/foundation
+BUILD=src/external/cocotron/AppKit
+BUILD=src/frameworks/UniformTypeIdentifiers
+BUILD=src/frameworks/CoreServices
+BUILD=src/CoreAudio/AudioToolbox
+BUILD=src/libm
