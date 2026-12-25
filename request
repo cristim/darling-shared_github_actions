@@ -1,4 +1,6 @@
-DARLING=cristim/darling@ci-proof/apple-bump-objcsuite
-SUB=src/external/objc4=cristim/darling-objc4@ci-proof/apple-bump-objc35-protocol
-BUILD=src/external/dyld
-BUILD=src/external/objc4/runtime
+SUB=src/external/cocotron=cristim/darling-cocotron@ci-proof/font-registry
+SUB=src/external/foundation=cristim/darling-foundation@ci-proof/fnd-constants
+BUILD=src/external/foundation
+BUILD=src/external/cocotron/Onyx2D
+BUILD=src/external/cocotron/CoreGraphics
+BUILD=src/external/cocotron/CoreText
