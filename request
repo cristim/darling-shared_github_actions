@@ -1,2 +1,11 @@
-SUB=src/external/cocotron=cristim/darling-cocotron@ci-proof/w-coredata-green-acc
-BUILD=src/external/cocotron/CoreData
+DISPLAY=1
+DARLING=cristim/darling@ci-proof/w-red
+SUB=src/external/foundation=cristim/darling-foundation@ci-proof/w-red
+SUB=src/external/cocotron=cristim/darling-cocotron@ci-proof/w-red
+BUILD=src/external/foundation
+BUILD=src/external/cocotron/AppKit
+BUILD=src/external/cocotron/CoreAutoLayout
+BUILD=src/frameworks/UniformTypeIdentifiers
+BUILD=src/frameworks/CoreServices
+BUILD=src/CoreAudio/AudioToolbox
+BUILD=src/libm
