@@ -1,4 +1,4 @@
-SUB=src/external/darlingserver=darlinghq/darlingserver@main
-SUB=src/external/xnu=cristim/darling-xnu@fix/fork-checkin-sync
-BUILD=src/external/darlingserver
-BUILD=src/external/xnu/darling/src/libsystem_kernel
+DISPLAY=1
+SUB=src/external/cocotron=cristim/darling-cocotron@ci-proof/w-green
+BUILD=src/external/cocotron/AppKit
+BUILD=src/external/cocotron/CoreAutoLayout
