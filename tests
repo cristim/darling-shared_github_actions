@@ -1,1 +1,3 @@
-60 src/external/corefoundation/tests/string-format-incomplete-star.c
+60 tests/src/mapkit_multi_shapes.m
+60 tests/src/mapkit_geojson.m
+60 tests/src/launchservices_open_package_document.m
