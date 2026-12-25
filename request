@@ -1,6 +1,4 @@
-SUB=src/external/cocotron=cristim/darling-cocotron@ci-proof/font-registry
-SUB=src/external/foundation=cristim/darling-foundation@ci-proof/fnd-constants
-BUILD=src/external/foundation
-BUILD=src/external/cocotron/Onyx2D
-BUILD=src/external/cocotron/CoreGraphics
-BUILD=src/external/cocotron/CoreText
+SUB=src/external/darlingserver=darlinghq/darlingserver@main
+SUB=src/external/xnu=cristim/darling-xnu@fix/fork-checkin-sync
+BUILD=src/external/darlingserver
+BUILD=src/external/xnu/darling/src/libsystem_kernel

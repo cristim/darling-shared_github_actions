@@ -1,10 +1,2 @@
-120 src/external/cocotron/tests/coretext-manager-font-scope.m
-120 src/external/cocotron/tests/coretext-manager-enable-font-descriptors.m
-60 src/external/cocotron/tests/coretext-font-spi-fail-loud.c
-120 src/external/cocotron/tests/coretext-manager-register-font-urls.m
-120 src/external/cocotron/tests/coretext-manager-register-graphics-font.m
-120 src/external/cocotron/tests/coretext-manager-unregister-font-urls.m
-120 src/external/cocotron/tests/coretext-manager-unregister-fonts-for-url.m
-60 src/external/foundation/tests/nsopaque-string-constants.m
-60 src/external/foundation/tests/nsurl-resource-key-constants.m
-60 src/external/cocotron/tests/coretext-font-collection-matching-options.m
+60 src/external/xnu/darling/tests/fork-checkin-evfilt-proc.c
+60 tests/src/fork_wait.c
