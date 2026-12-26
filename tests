@@ -1,1 +1,2 @@
-120 src/external/foundation/tests/nsxpc-reply-leak.m
+120 tests/src/uikit_private_symbols_diag.m
+120 tests/src/uikit_private_symbols.m
