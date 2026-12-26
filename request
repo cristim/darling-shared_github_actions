@@ -1,2 +1,4 @@
-DARLING=cristim/darling@ci-proof/apple-bump-pbreader2
-BUILD=src/private-frameworks/ProtocolBuffer
+DISPLAY=1
+CPU=x86_64
+SUB=src/external/cocotron=cristim/darling-cocotron@ci-proof/tab-group-guest
+BUILD=src/external/cocotron
