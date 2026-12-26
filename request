@@ -1,2 +1,4 @@
-DARLING=cristim/darling@ci-proof/apple-bump-night-ui-color-dictionary
-BUILD=src/private-frameworks/UIKitCore
+DISPLAY=1
+CPU=x86_64
+SUB=src/external/cocotron=cristim/darling-cocotron@ci-proof/tab-group-nightly
+BUILD=src/external/cocotron

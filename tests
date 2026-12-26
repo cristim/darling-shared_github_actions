@@ -1,1 +1,4 @@
-120 tests/src/uikit_dynamic_color_dictionary.m
+120 src/external/cocotron/tests/appkit-window-tab-group-membership.m
+120 src/external/cocotron/tests/appkit-window-tabbing-api.m
+120 src/external/cocotron/tests/appkit-window-weak-delegate-dealloc.m
+120 src/external/cocotron/tests/appkit-window-weak-delegate-dealloc-passes.m
