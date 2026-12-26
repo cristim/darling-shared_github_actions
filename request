@@ -1,3 +1,2 @@
-DISPLAY=1
-DARLING=cristim/darling@ci-proof/apple-bump-night-launch-tests
-BUILD=src/private-frameworks/UIKitCore
+DARLING=cristim/darling@feat/cloudkit-container-id-options
+BUILD=src/frameworks/CloudKit
