@@ -1,2 +1,2 @@
-SUB=src/external/metal=cristim/darling-metal@fix/log-state-descriptor-equality
-BUILD=src/external/metal
+DARLING=cristim/darling@fix/quicklook-display-state-keys
+BUILD=src/frameworks/QuickLook
