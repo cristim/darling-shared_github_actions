@@ -1,3 +1,2 @@
-DARLING=cristim/darling@ci-proof/apple-bump-night-mig
-SUB=src/external/foundation=cristim/darling-foundation@ci-proof/apple-bump-transport2
-BUILD=src/external/foundation
+DARLING=cristim/darling@ci-proof/apple-bump-night-usernoted
+BUILD=src/usernoted
