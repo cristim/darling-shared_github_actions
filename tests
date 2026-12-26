@@ -1,1 +1,2 @@
-60 tests/src/configurationprofiles_constants.m
+30 src/external/cocotron/tests/coregraphics-pdf-version-and-printing.m
+30 tests/src/pdfkit_document.m

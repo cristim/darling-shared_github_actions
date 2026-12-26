@@ -1,2 +1,5 @@
-DARLING=cristim/darling@feat/configurationprofiles-preferences-changed
-BUILD=src/private-frameworks/ConfigurationProfiles
+DARLING=cristim/darling@feat/pdfkit-document-and-page
+SUB=src/external/cocotron=cristim/darling-cocotron@feat/cgpdf-version-and-printing
+BUILD=src/external/cocotron/Onyx2D
+BUILD=src/external/cocotron/CoreGraphics
+BUILD=src/frameworks/PDFKit
