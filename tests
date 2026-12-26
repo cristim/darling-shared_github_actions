@@ -1,4 +1,1 @@
-120 src/external/cocotron/tests/appkit-layer-text-orientation.m
-30 src/external/cocotron/tests/ci-proof-unpatched-box-2x.m
-30 src/external/cocotron/tests/ci-proof-unpatched-dark-segmented-tabs.m
-30 src/external/cocotron/tests/ci-proof-unpatched-level-indicator-styles.m
+120 tests/src/vision_track_legacy_facecore.m

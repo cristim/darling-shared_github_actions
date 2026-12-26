@@ -1,3 +1,2 @@
-DISPLAY=1
-SUB=src/external/cocotron=cristim/darling-cocotron@ci-proof/xui-batch5
-BUILD=src/external/cocotron/AppKit
+DARLING=cristim/darling@feat/vision-track-legacy-facecore
+BUILD=src/frameworks/Vision
