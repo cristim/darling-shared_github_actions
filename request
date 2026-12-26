@@ -1,2 +1,2 @@
-SUB=src/external/foundation=cristim/darling-foundation@fix/nsstring-resolve-symlinks-cache
-BUILD=src/external/foundation
+SUB=src/external/cocotron=cristim/darling-cocotron@fix/nsdocumentcontroller-autosave-dir
+BUILD=src/external/cocotron/AppKit
