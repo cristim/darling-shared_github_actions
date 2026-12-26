@@ -1,2 +1,2 @@
-120 tests/src/uikit_private_symbols_diag.m
-120 tests/src/uikit_private_symbols.m
+120 src/external/libxpc/test/dictionary-dropped-reply.c
+120 src/external/libxpc/test/dictionary-remove-value.c

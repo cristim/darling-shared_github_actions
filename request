@@ -1,3 +1,3 @@
-DISPLAY=1
-DARLING=cristim/darling@ci-proof/apple-bump-night-psdiag
-BUILD=src/private-frameworks/UIKitCore
+DARLING=cristim/darling@ci-proof/apple-bump-night-mig
+SUB=src/external/libxpc=cristim/darling-libxpc@ci-proof/apple-bump-night-dropped-reply
+BUILD=src/external/libxpc
