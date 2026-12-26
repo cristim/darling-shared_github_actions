@@ -1,3 +1,4 @@
-30 src/external/cocotron/tests/appkit-document-controller-async-open-skips-sync-variant.m
-30 src/external/cocotron/tests/appkit-document-controller-async-open-legacy-sdk.m
-30 src/external/cocotron/tests/coretext-uiappfonts-proof.m
+120 tests/src/cloudkit_record_kvc.m
+120 src/external/foundation/tests/kvc-set-values-null.m
+120 tests/src/intents-object.m
+120 tests/nslocale-global-languages.m

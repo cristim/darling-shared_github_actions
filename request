@@ -1,4 +1,6 @@
-DISPLAY=1
-SUB=src/external/cocotron=cristim/darling-cocotron@ci-proof/xui-appkit-batch3
-BUILD=src/external/cocotron/AppKit
-BUILD=src/external/cocotron/Onyx2D
+DARLING=cristim/darling@ci-proof/apple-bump-news
+SUB=src/external/foundation=cristim/darling-foundation@ci-proof/apple-bump-kvc-null
+BUILD=src/frameworks/CloudKit
+BUILD=src/external/foundation
+BUILD=src/frameworks/Intents
+BUILD=src/private-frameworks/InternationalSupport
