@@ -1,4 +1,2 @@
-DISPLAY=1
-CPU=x86_64
-SUB=src/external/cocotron=cristim/darling-cocotron@ci-proof/tab-group-nightly
-BUILD=src/external/cocotron
+DARLING=cristim/darling@ci-proof/apple-bump-rbs
+BUILD=src/private-frameworks/RunningBoardServices

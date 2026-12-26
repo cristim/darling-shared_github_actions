@@ -1,13 +1,1 @@
-120 src/external/cocotron/tests/appkit-window-tab-group-membership.m
-120 src/external/cocotron/tests/appkit-window-tabbing-api.m
-120 src/external/cocotron/tests/appkit-window-tab-group.m
-120 src/external/cocotron/tests/appkit-menu-always-install-window-tab-items.m
-120 src/external/cocotron/tests/appkit-window-child-windows.m
-120 src/external/cocotron/tests/appkit-window-close-once.m
-120 src/external/cocotron/tests/appkit-window-will-order-notifications.m
-120 src/external/cocotron/tests/appkit-window-sheets.m
-120 src/external/cocotron/tests/appkit-window-occlusion-state.m
-120 src/external/cocotron/tests/appkit-window-weak-delegate-dealloc.m
-120 src/external/cocotron/tests/appkit-window-reorder-same-pass.m
-120 src/external/cocotron/tests/appkit-window-subclass-platform-window.m
-120 src/external/cocotron/tests/appkit-window-kvo-first-responder-key-main.m
+120 tests/runningboard/acquisition-completion-attribute.m
