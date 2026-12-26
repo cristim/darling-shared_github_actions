@@ -1,2 +1,2 @@
-DARLING=cristim/darling@feat/quicklookui-warping-window-effect
-BUILD=src/frameworks/Quartz/QuickLookUI
+DARLING=cristim/darling@ci-proof/apple-bump-ckexpr
+BUILD=src/frameworks/CloudKit
