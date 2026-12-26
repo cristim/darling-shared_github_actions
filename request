@@ -1,2 +1,2 @@
-DARLING=cristim/darling@ci-proof/apple-bump-night-rbs-completion
-BUILD=src/private-frameworks/RunningBoardServices
+DARLING=cristim/darling@feat/autoloop-stub
+BUILD=src/private-frameworks/AutoLoop
