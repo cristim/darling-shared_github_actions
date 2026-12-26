@@ -1,2 +1,2 @@
-DARLING=cristim/darling@ci-proof/apple-bump-night-usernoted
-BUILD=src/usernoted
+DARLING=cristim/darling@ci-proof/apple-bump-night-ls-entitlements
+BUILD=src/frameworks/CoreServices
