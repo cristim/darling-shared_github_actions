@@ -1,2 +1,2 @@
-DARLING=cristim/darling@feat/autoloop-stub
-BUILD=src/private-frameworks/AutoLoop
+DARLING=cristim/darling@ci-proof/apple-bump-night-ck-internal-error2
+BUILD=src/frameworks/CloudKit
