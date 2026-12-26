@@ -1,2 +1,1 @@
-120 src/external/corefoundation/tests/nserror-lifetime.m
-120 src/external/corefoundation/tests/cfdictionary-values.m
+120 src/external/foundation/tests/nsxpc-custom-transport.m
