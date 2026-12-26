@@ -1,2 +1,2 @@
-SUB=src/external/metal=cristim/darling-metal@feat/device-certification
-BUILD=src/external/metal
+DARLING=cristim/darling@feat/coreaudio-device-duck
+BUILD=src/CoreAudio/CoreAudio
