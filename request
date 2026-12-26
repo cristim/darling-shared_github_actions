@@ -1,6 +1,3 @@
+DISPLAY=1
 DARLING=cristim/darling@ci-proof/apple-bump-news
-SUB=src/external/foundation=cristim/darling-foundation@ci-proof/apple-bump-kvc-null
-BUILD=src/frameworks/CloudKit
-BUILD=src/external/foundation
-BUILD=src/frameworks/Intents
-BUILD=src/private-frameworks/InternationalSupport
+BUILD=src/private-frameworks/UIKitCore
