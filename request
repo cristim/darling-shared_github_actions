@@ -1,5 +1,2 @@
-DARLING=cristim/darling@feat/pdfkit-document-and-page
-SUB=src/external/cocotron=cristim/darling-cocotron@feat/cgpdf-version-and-printing
-BUILD=src/external/cocotron/Onyx2D
-BUILD=src/external/cocotron/CoreGraphics
-BUILD=src/frameworks/PDFKit
+DARLING=cristim/darling@feat/cloudkit-container-id-options
+BUILD=src/frameworks/CloudKit
