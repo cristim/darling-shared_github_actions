@@ -1,2 +1,2 @@
-30 src/external/cocotron/tests/coregraphics-pdf-version-and-printing.m
-30 tests/src/pdfkit_document.m
+120 tests/src/uikit_private_symbols.m
+120 tests/src/uikit_private_classes.m
