@@ -1,2 +1,2 @@
-DARLING=cristim/darling@ci-proof/apple-bump-night-ck-internal-error3
-BUILD=src/frameworks/CloudKit
+SUB=src/external/foundation=cristim/darling-foundation@fix/nsstring-resolve-symlinks-cache
+BUILD=src/external/foundation
