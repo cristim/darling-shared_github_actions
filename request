@@ -1,2 +1,2 @@
-DARLING=cristim/darling@ci-proof/apple-bump-night-ck-internal-error2
-BUILD=src/frameworks/CloudKit
+SUB=src/external/configd=cristim/darling-configd@feat/sc-keylist-and-network-set
+BUILD=src/external/configd/SystemConfiguration.fproj
