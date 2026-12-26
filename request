@@ -1,2 +1,2 @@
-DARLING=cristim/darling@feat/coreaudio-device-duck
-BUILD=src/CoreAudio/CoreAudio
+DARLING=cristim/darling@feat/corevideo-opengl-buffer-and-format
+BUILD=src/frameworks/CoreVideo
