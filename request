@@ -1,3 +1,5 @@
-DARLING=cristim/darling@ci-proof/queue-classes-guest
-SUB=src/external/libdispatch=cristim/darling-libdispatch@fix/queue-classes
-BUILD=src/external/libdispatch
+DISPLAY=1
+DARLING=cristim/darling@ci-proof/apple-bump-night-mig
+SUB=src/external/cocotron=cristim/darling-cocotron@ci-proof/tab-bar-keydiag-1
+BUILD=src/external/cocotron
+CPU=x86_64
