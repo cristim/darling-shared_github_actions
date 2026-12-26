@@ -1,2 +1,2 @@
-DARLING=cristim/darling@feat/vision-track-legacy-facecore
-BUILD=src/frameworks/Vision
+DARLING=cristim/darling@ci-proof/apple-bump-pbreader2
+BUILD=src/private-frameworks/ProtocolBuffer
