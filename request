@@ -1,4 +1,4 @@
 DISPLAY=1
-SUB=src/external/cocotron=cristim/darling-cocotron@ci-proof/xui-appkit-batch2
+SUB=src/external/cocotron=cristim/darling-cocotron@ci-proof/xui-appkit-batch3
 BUILD=src/external/cocotron/AppKit
 BUILD=src/external/cocotron/Onyx2D
