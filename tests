@@ -1,4 +1,1 @@
-120 src/external/cocotron/tests/appkit-window-tab-group-membership.m
-120 src/external/cocotron/tests/appkit-window-tabbing-api.m
-120 src/external/cocotron/tests/appkit-window-weak-delegate-dealloc.m
-120 src/external/cocotron/tests/appkit-window-weak-delegate-dealloc-passes.m
+120 tests/runningboard/acquisition-completion-attribute.m
