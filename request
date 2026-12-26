@@ -1,2 +1,2 @@
-DARLING=cristim/darling@ci-proof/apple-bump-night-ls-entitlements
-BUILD=src/frameworks/CoreServices
+DARLING=cristim/darling@ci-proof/apple-bump-night-ui-color-dictionary
+BUILD=src/private-frameworks/UIKitCore
