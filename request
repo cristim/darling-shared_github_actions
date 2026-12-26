@@ -1,2 +1,3 @@
-SUB=src/external/cocotron=cristim/darling-cocotron@fix/nsdocumentcontroller-autosave-dir
-BUILD=src/external/cocotron/AppKit
+DISPLAY=1
+DARLING=cristim/darling@ci-proof/apple-bump-night-launch-tests
+BUILD=src/private-frameworks/UIKitCore

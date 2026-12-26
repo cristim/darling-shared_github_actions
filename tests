@@ -1,1 +1,2 @@
-30 src/external/cocotron/tests/appkit-document-controller-autosave-directory.m
+120 tests/src/uikit_launch_tests.m
+120 tests/src/uikit_mac_idiom_setting.m
