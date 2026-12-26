@@ -1,3 +1,4 @@
 DISPLAY=1
-DARLING=cristim/darling@ci-proof/apple-bump-night-ps7a
-BUILD=src/private-frameworks/UIKitCore
+BUILD=src/native
+DARLING=cristim/darling@ci-proof/apple-bump-night-glargs
+BUILD=src/frameworks/OpenGL
