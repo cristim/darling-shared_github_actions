@@ -1,2 +1,2 @@
-DARLING=cristim/darling@ci-proof/apple-bump-ckexpr
-BUILD=src/frameworks/CloudKit
+DARLING=cristim/darling@ci-proof/apple-bump-searchpath2
+BUILD=src/libsystem_coreservices
