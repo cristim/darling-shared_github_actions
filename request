@@ -1,2 +1,2 @@
-SUB=src/external/cocotron=cristim/darling-cocotron@fix/nsdocumentcontroller-autosave-dir
-BUILD=src/external/cocotron/AppKit
+DARLING=cristim/darling@ci-proof/apple-bump-night-intents-equality2
+BUILD=src/frameworks/Intents
