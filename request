@@ -1,3 +1,2 @@
-DARLING=cristim/darling@ci-proof/apple-bump-night-mig
-SUB=src/external/foundation=cristim/darling-foundation@ci-proof/apple-bump-night-transport
-BUILD=src/external/foundation
+SUB=src/external/cocotron=cristim/darling-cocotron@fix/nsdocumentcontroller-autosave-dir
+BUILD=src/external/cocotron/AppKit
