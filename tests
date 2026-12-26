@@ -1,4 +1,3 @@
-30 src/external/cocotron/tests/appkit-alert-icon.m
-30 src/external/cocotron/tests/appkit-workspace-toolbar-shapes.m
 30 src/external/cocotron/tests/appkit-document-controller-async-open-skips-sync-variant.m
 30 src/external/cocotron/tests/appkit-document-controller-async-open-legacy-sdk.m
+30 src/external/cocotron/tests/coretext-uiappfonts-proof.m
