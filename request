@@ -1,4 +1,4 @@
-DISPLAY=1
-BUILD=src/native
-DARLING=cristim/darling@ci-proof/apple-bump-night-glargs
-BUILD=src/frameworks/OpenGL
+CPU=x86_64
+SUB=src/external/foundation=cristim/darling-foundation@ci-proof/legacy-ivar-headers
+SUB=src/external/cocotron=cristim/darling-cocotron@ci-proof/coredata-setters-fix
+BUILD=src/external/cocotron/CoreData
