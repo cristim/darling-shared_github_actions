@@ -1,2 +1,1 @@
-120 src/external/libxpc/test/dictionary-dropped-reply.c
-120 src/external/libxpc/test/dictionary-remove-value.c
+60 tests/src/configurationprofiles_constants.m

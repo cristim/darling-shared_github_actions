@@ -1,3 +1,2 @@
-DARLING=cristim/darling@ci-proof/apple-bump-night-mig
-SUB=src/external/libxpc=cristim/darling-libxpc@ci-proof/apple-bump-night-dropped-reply
-BUILD=src/external/libxpc
+DARLING=cristim/darling@feat/configurationprofiles-preferences-changed
+BUILD=src/private-frameworks/ConfigurationProfiles
