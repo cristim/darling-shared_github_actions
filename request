@@ -1,3 +1,2 @@
-DISPLAY=1
-SUB=src/external/cocotron=cristim/darling-cocotron@ci-proof/xui-test-only-batch4
-BUILD=src/external/cocotron/AppKit
+DARLING=cristim/darling@feat/coresdb-stub
+BUILD=src/private-frameworks/CoreSDB
