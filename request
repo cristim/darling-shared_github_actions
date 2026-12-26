@@ -1,3 +1,2 @@
-DARLING=cristim/darling@ci-proof/apple-bump-objc1226
-BUILD=src/external/dyld
-BUILD=src/external/objc4/runtime
+SUB=src/external/metal=cristim/darling-metal@feat/device-certification
+BUILD=src/external/metal
