@@ -1,3 +1,2 @@
-DISPLAY=1
-DARLING=cristim/darling@ci-proof/apple-bump-night-private-symbols
-BUILD=src/private-frameworks/UIKitCore
+DARLING=cristim/darling@feat/corebluetooth-voiceover-constants
+BUILD=src/frameworks/CoreBluetooth
