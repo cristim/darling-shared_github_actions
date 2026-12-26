@@ -1,3 +1,2 @@
-DISPLAY=1
-DARLING=cristim/darling@ci-proof/apple-bump-news
-BUILD=src/private-frameworks/UIKitCore
+DARLING=cristim/darling@feat/mobilebluetooth-stub
+BUILD=src/private-frameworks/MobileBluetooth
