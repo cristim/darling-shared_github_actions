@@ -1,3 +1,5 @@
+DISPLAY=1
 DARLING=cristim/darling@ci-proof/apple-bump-night-mig
-SUB=src/external/foundation=cristim/darling-foundation@ci-proof/apple-bump-night-ool
-BUILD=src/external/foundation
+SUB=src/external/cocotron=cristim/darling-cocotron@ci-proof/tab-object-nightly
+BUILD=src/external/cocotron
+CPU=x86_64
