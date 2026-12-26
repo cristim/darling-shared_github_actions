@@ -1,4 +1,4 @@
-DARLING=cristim/darling@ci-proof/apple-bump-combined-guest
+DARLING=cristim/darling@ci-proof/apple-bump-combined-guest2
 BUILD=src/external/xnu/darling/src/libsystem_kernel
 BUILD=src/external/libplatform
 BUILD=src/external/libpthread
