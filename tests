@@ -1,1 +1,2 @@
-60 src/external/configd/darling/tests/sc-keylist-and-network-set.c
+120 src/external/corefoundation/tests/nserror-lifetime.m
+120 src/external/corefoundation/tests/cfdictionary-values.m

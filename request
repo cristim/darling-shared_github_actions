@@ -1,2 +1,3 @@
-SUB=src/external/configd=cristim/darling-configd@feat/sc-keylist-and-network-set
-BUILD=src/external/configd/SystemConfiguration.fproj
+DARLING=cristim/darling@ci-proof/apple-bump-night-mig
+SUB=src/external/corefoundation=cristim/darling-corefoundation@ci-proof/apple-bump-night-nserror2
+BUILD=src/external/corefoundation
