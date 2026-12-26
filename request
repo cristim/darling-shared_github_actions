@@ -1,2 +1,2 @@
-DARLING=cristim/darling@ci-proof/apple-bump-night-intents-equality2
-BUILD=src/frameworks/Intents
+DARLING=cristim/darling@ci-proof/apple-bump-night-ams-push
+BUILD=src/private-frameworks/AppleMediaServices
