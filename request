@@ -1,2 +1,2 @@
-DARLING=cristim/darling@feat/libnfshared-stub
-BUILD=src/libnfshared
+SUB=src/external/metal=cristim/darling-metal@fix/log-state-descriptor-equality
+BUILD=src/external/metal
