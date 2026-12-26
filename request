@@ -1,2 +1,2 @@
-DARLING=cristim/darling@ci-proof/apple-bump-unbundle3
-BUILD=src/frameworks/UserNotifications
+DARLING=cristim/darling@ci-proof/apple-bump-night-searchpath
+BUILD=src/libsystem_coreservices
