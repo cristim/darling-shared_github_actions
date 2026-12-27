@@ -39,7 +39,7 @@ jobs:
         name: swiftdata-guest
         path: /work/art
         repository: cristim/darling
-        run-id: 52118125435
+        run-id: 52128147766
         github-token: ${{ github.token }}
     - run: bash sd.sh ${{ matrix.arch }}
       timeout-minutes: 20
