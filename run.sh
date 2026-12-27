@@ -128,7 +128,7 @@ setup() {
 		libwayland-client0 libwayland-cursor0 libcairo2 libfontconfig1 libfreetype6 libgif7 libjpeg-turbo8 \
 		libpng16-16t64 libtiff6 libpulse0 libavcodec62 libavformat62 libavutil60 libswresample6 libswscale9 \
 		libdbus-1-3 libfuse2t64 fuse3 libvulkan1 mesa-vulkan-drivers libllvm21 libgbm1 ocl-icd-libopencl1)
-	if [[ -s $1/display ]]; then pkgs+=(xvfb openbox x11-utils); fi
+	if [[ -s $1/display ]]; then pkgs+=(xvfb xfwm4 dbus dbus-x11 x11-utils); fi
 	apt-get update -q
 	apt-get install -yq --no-install-recommends "${pkgs[@]}" > /dev/null
 	bash "$here/prepare.sh" fetch "$1" macho "host-$(cpu)"
@@ -252,7 +252,7 @@ all() {
 			sleep 0.1
 		done
 		[[ -S $x11_sock ]] || die "Xvfb did not create $x11_sock (see xvfb.log)"
-		DISPLAY=:200 openbox > "$logs/openbox.log" 2>&1 &
+		DISPLAY=:200 dbus-run-session -- xfwm4 --compositor=off > "$logs/wm.log" 2>&1 &
 		for wait_i in $(seq 1 50); do
 			DISPLAY=:200 xprop -root _NET_SUPPORTING_WM_CHECK 2>/dev/null | grep -q 'window id' && break
 			sleep 0.2
