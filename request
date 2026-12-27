@@ -1,4 +1,6 @@
 DISPLAY=1
+SUB=src/external/foundation=cristim/darling-foundation@ci-proof/window-trace
+SUB=src/external/xnu=cristim/darling-xnu@ci-proof/low-hints-nightly
+BUILD=src/external/foundation
+BUILD=src/external/xnu
 CPU=arm64
-DARLING=cristim/darling@ci-proof/uikit-crash-report
-BUILD=src/private-frameworks/AppleMediaServices
