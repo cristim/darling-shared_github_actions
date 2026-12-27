@@ -1,2 +1,9 @@
-DARLING=cristim/darling@ci-proof/cksync-guest-3
-BUILD=src/frameworks/CloudKit
+DISPLAY=1
+DARLING=darlinghq/darling@master
+SUB=src/external/corefoundation=darlinghq/darling-corefoundation@master
+SUB=src/external/foundation=darlinghq/darling-foundation@master
+SUB=src/external/cocotron=cristim/darling-cocotron@ci-proof/tab-bar-merged-1
+BUILD=src/external/corefoundation
+BUILD=src/external/foundation
+BUILD=src/external/cocotron
+CPU=x86_64
