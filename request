@@ -1,2 +1,12 @@
-DARLING=cristim/darling@ci-proof/speech-guest
-BUILD=src/frameworks/Speech
+DISPLAY=1
+DARLING=cristim/darling@ci-proof/fontbook-text-4
+SUB=src/external/cocotron=cristim/darling-cocotron@ci-proof/fontbook-text-4
+SUB=src/external/corefoundation=darlinghq/darling-corefoundation@43bac658296579111d1c9a3138392bc102cbafdf
+BUILD=src/external/corefoundation
+BUILD=src/private-frameworks/UIFoundation
+BUILD=src/external/cocotron/Onyx2D
+BUILD=src/external/cocotron/CoreGraphics
+BUILD=src/external/cocotron/CoreText
+BUILD=src/external/cocotron/CoreAutoLayout
+BUILD=src/external/cocotron/QuartzCore
+BUILD=src/external/cocotron/AppKit
