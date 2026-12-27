@@ -1,2 +1,2 @@
-SUB=src/external/corefoundation=cristim/darling-corefoundation@ci-proof/cfprefs-current-name-5
-BUILD=src/external/corefoundation
+DARLING=cristim/darling@ci-proof/speech-guest
+BUILD=src/frameworks/Speech

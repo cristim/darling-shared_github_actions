@@ -1,3 +1,1 @@
-60 src/external/corefoundation/tests/preferences-arguments.c
-60 src/external/corefoundation/tests/preferences-container.m
-60 src/external/corefoundation/tests/preferences-current-application-name.m
+120 tests/speech-guest.sh
