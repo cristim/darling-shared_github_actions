@@ -1,2 +1,9 @@
-DARLING=cristim/darling@ci-proof/guest-carbon-copy
-BUILD=src/frameworks/CoreServices
+DISPLAY=1
+DARLING=cristim/darling@ci-proof/usernoted-night
+SUB=src/external/foundation=cristim/darling-foundation@ci-proof/user-notification-night
+SUB=src/external/cocotron=cristim/darling-cocotron@ci-proof/appdb-guest-batch-1
+BUILD=src/usernoted
+BUILD=src/external/foundation
+BUILD=src/external/cocotron/Onyx2D
+BUILD=src/external/cocotron/AppKit
+BUILD=src/external/cocotron/QuartzCore

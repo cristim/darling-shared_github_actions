@@ -1,3 +1,5 @@
-90 tests/src/fs_move_copy_options.c
-90 tests/src/fs_copy_metadata.c
-90 tests/src/carboncore_classic_alias.c
+90 src/external/cocotron/tests/appkit-font-descriptor-matching.m
+90 src/external/cocotron/tests/quartzcore-carenderer-frame.m
+60 src/external/foundation/tests/nsusernotification-properties.m
+90 tests/src/nsusernotification_delivery.m
+120 tests/src/nsusernotification_scheduled.m
