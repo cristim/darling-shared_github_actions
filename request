@@ -1,9 +1,6 @@
-DISPLAY=1
-DARLING=cristim/darling@ci-proof/usernoted-night
-SUB=src/external/foundation=cristim/darling-foundation@ci-proof/user-notification-night
-SUB=src/external/cocotron=cristim/darling-cocotron@ci-proof/appdb-guest-batch-1
-BUILD=src/usernoted
+DARLING=cristim/darling@ci-proof/cloudkit-values-nightly
+SUB=src/external/foundation=cristim/darling-foundation@ci-proof/home-dir-nightly
+SUB=src/external/libdispatch=cristim/darling-libdispatch@ci-proof/queue-class-nightly
 BUILD=src/external/foundation
-BUILD=src/external/cocotron/Onyx2D
-BUILD=src/external/cocotron/AppKit
-BUILD=src/external/cocotron/QuartzCore
+BUILD=src/external/libdispatch
+BUILD=src/frameworks/CloudKit

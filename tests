@@ -1,5 +1,2 @@
-90 src/external/cocotron/tests/appkit-font-descriptor-matching.m
-90 src/external/cocotron/tests/quartzcore-carenderer-frame.m
-60 src/external/foundation/tests/nsusernotification-properties.m
-90 tests/src/nsusernotification_delivery.m
-120 tests/src/nsusernotification_scheduled.m
+60 tests/src/cloudkit_value_names.m
+60 tests/src/cloudkit_value_conversions.m
