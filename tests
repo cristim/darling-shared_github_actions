@@ -1,2 +1,4 @@
-120 src/external/foundation/test/predicate-subquery/PredicateSubquery.m
-120 src/external/foundation/tests/userdefaults-object-for-key-in-domain.m
+120 src/external/cocotron/tests/coredata-fetch-sort.m
+120 src/external/cocotron/tests/coredata-sqlite-store.m
+120 src/external/cocotron/tests/coredata-fetch-predicates.m
+120 src/external/cocotron/tests/coredata-merged-deletion.m

@@ -1,2 +1,5 @@
-SUB=src/external/foundation=cristim/darling-foundation@ci-proof/in6-gt557
+DARLING=cristim/darling@ci-proof/in6-gt-headers
+SUB=src/external/cocotron=cristim/darling-cocotron@fix/coredata-own-error-text
+SUB=src/external/foundation=cristim/darling-foundation@ci-proof/in6-gt2501
+BUILD=src/external/cocotron/CoreData
 BUILD=src/external/foundation
