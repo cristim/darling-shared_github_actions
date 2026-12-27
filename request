@@ -1,2 +1,5 @@
-DARLING=cristim/darling@fix/notification-handler-thread
-BUILD=src/frameworks/UserNotifications
+DARLING=cristim/darling@ci-proof/five-guest-2
+SUB=src/external/swift=cristim/darling-swift@ci-proof/five-nightly-2
+BUILD=src/frameworks/CoreLocation
+BUILD=src/frameworks/CloudKit
+BUILD=src/external/swift

@@ -1,6 +1,3 @@
-60 tests/src/usernotifications_handler_thread.m
-60 tests/src/usernotifications-set-badge-count.m
-60 tests/src/usernotifications_center.m
-60 tests/src/usernotifications_settings_macos12.m
-60 tests/src/usernotifications_remove_pending.m
-60 tests/src/usernotifications_will_present.m
+120 tests/loc-guest.sh
+180 tests/ck4.sh
+60 tests/cloudkit_participant_id.m
