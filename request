@@ -1,5 +1,2 @@
-SUB=src/external/cocotron=cristim/darling-cocotron@ci-proof/paths-nightly-29
-BUILD=src/external/cocotron/Onyx2D
-BUILD=src/external/cocotron/CoreGraphics
-BUILD=src/external/cocotron/AppKit
-BUILD=src/external/cocotron/QuartzCore
+SUB=src/external/cocotron=cristim/darling-cocotron@ci-proof/coredata-own-text-n27
+BUILD=src/external/cocotron/CoreData
