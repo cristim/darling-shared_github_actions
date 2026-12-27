@@ -128,7 +128,7 @@ setup() {
 		libwayland-client0 libwayland-cursor0 libcairo2 libfontconfig1 libfreetype6 libgif7 libjpeg-turbo8 \
 		libpng16-16t64 libtiff6 libpulse0 libavcodec62 libavformat62 libavutil60 libswresample6 libswscale9 \
 		libdbus-1-3 libfuse2t64 fuse3 libvulkan1 mesa-vulkan-drivers libllvm21 libgbm1 ocl-icd-libopencl1)
-	if [[ -s $1/display ]]; then pkgs+=(xvfb weston wayland-utils); fi
+	if [[ -s $1/display ]]; then pkgs+=(xvfb sway wayland-utils); fi
 	apt-get update -q
 	apt-get install -yq --no-install-recommends "${pkgs[@]}" > /dev/null
 	bash "$here/prepare.sh" fetch "$1" macho "host-$(cpu)"
@@ -254,7 +254,9 @@ all() {
 		[[ -S $x11_sock ]] || die "Xvfb did not create $x11_sock (see xvfb.log)"
 		useradd -m compositor # stop() kills the processes of tester
 		install -d -o compositor -m 755 /tmp/xrt
-		runuser -u compositor -- env XDG_RUNTIME_DIR=/tmp/xrt weston --backend=headless --socket=wayland-9 --width=1280 --height=800 --idle-time=0 > "$logs/wm.log" 2>&1 &
+		printf 'xwayland disable\noutput HEADLESS-1 resolution 1280x800\nfor_window [app_id=".*"] floating enable\n' > /tmp/sway.conf
+		runuser -u compositor -- env XDG_RUNTIME_DIR=/tmp/xrt WLR_BACKENDS=headless WLR_LIBINPUT_NO_DEVICES=1 WLR_RENDERER=pixman sway -c /tmp/sway.conf > "$logs/wm.log" 2>&1 &
+		( cd /tmp/xrt; for wait_i in $(seq 1 50); do [[ -S wayland-1 ]] && break; sleep 0.2; done; ln -sf wayland-1 wayland-9 )
 		for wait_i in $(seq 1 50); do
 			[[ -S /tmp/xrt/wayland-9 ]] && break
 			sleep 0.2
