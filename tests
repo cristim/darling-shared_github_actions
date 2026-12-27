@@ -1,1 +1,6 @@
-60 src/external/foundation/tests/zz-window-trace.m
+120 src/external/cocotron/tests/appkit-window-tab-bar.m
+120 src/external/cocotron/tests/appkit-window-tabbing-api.m
+120 src/external/cocotron/tests/appkit-window-tab-group-membership.m
+120 src/external/cocotron/tests/appkit-window-child-windows.m
+120 src/external/cocotron/tests/appkit-window-will-order-notifications.m
+120 src/external/cocotron/tests/appkit-window-sheets.m
