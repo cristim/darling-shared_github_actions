@@ -1,4 +1,5 @@
 DISPLAY=1
-SUB=src/external/cocotron=cristim/darling-cocotron@ci-proof/fontbook-text-undo2
-BUILD=src/external/cocotron/AppKit
+SUB=src/external/cocotron=cristim/darling-cocotron@ci-proof/fontbook-sample-texts
+BUILD=src/external/cocotron/CoreText
+BUILD=src/external/cocotron/Onyx2D
 BUILD=src/external/cocotron/CoreGraphics
