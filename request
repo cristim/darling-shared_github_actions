@@ -1,5 +1,4 @@
-DARLING=cristim/darling@ci-proof/imageio-property-names
-SUB=src/external/cocotron=darlinghq/darling-cocotron@master
-BUILD=src/external/cocotron/Onyx2D
-BUILD=src/frameworks/ImageIO
-BUILD=src/frameworks/CoreImage
+DISPLAY=1
+SUB=src/external/cocotron=cristim/darling-cocotron@ci-proof/nsimage-flipped
+BUILD=src/external/cocotron/AppKit
+CPU=x86_64

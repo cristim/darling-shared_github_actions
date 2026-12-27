@@ -1,3 +1,2 @@
-60 tests/src/imageio_copy_image_source.c
-60 tests/src/imageio_property_names.c
-60 tests/src/coreimage_exported_constants.m
+90 src/external/cocotron/tests/appkit-image-flipped-draw.m
+180 src/external/cocotron/tests/flipped_draw_probe.m
