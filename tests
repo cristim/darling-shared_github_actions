@@ -1,3 +1,10 @@
-120 src/external/cocotron/tests/coredata-fetch-sort.m
-120 src/external/cocotron/tests/coredata-sqlite-store.m
-120 src/external/cocotron/tests/coredata-fetch-predicates.m
+60 src/external/cocotron/tests/appkit-rtfd-attachments.m
+60 src/external/cocotron/tests/appkit-rtfd-data.m
+60 src/external/cocotron/tests/appkit-rtf-font-names.m
+60 src/external/cocotron/tests/appkit-rtf-plain.m
+60 src/external/cocotron/tests/appkit-rtf-reader-groups.m
+60 src/external/cocotron/tests/appkit-rtf-special-characters.m
+60 src/external/cocotron/tests/appkit-rtf-strikethrough.m
+60 src/external/cocotron/tests/appkit-rtf-superscript.m
+60 src/external/cocotron/tests/appkit-text-rtfd-write.m
+60 src/external/cocotron/tests/appkit-textview-drop-complete.m
