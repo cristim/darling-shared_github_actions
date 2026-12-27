@@ -1,11 +1,2 @@
-DISPLAY=1
-DARLING=cristim/darling@ci-proof/avaudiofile
-SUB=src/external/cocotron=cristim/darling-cocotron@ci-proof/layers-1227-flat
-SUB=src/external/foundation=cristim/darling-foundation@ci-proof/kvc-struct-1227-flat
-BUILD=src/external/cocotron/Onyx2D
-BUILD=src/external/cocotron/CoreGraphics
-BUILD=src/external/cocotron/QuartzCore
-BUILD=src/external/cocotron/AppKit
-BUILD=src/external/foundation
-BUILD=src/CoreAudio/AudioToolbox
-BUILD=src/frameworks/AVFAudio
+DARLING=cristim/darling@ci-proof/cksync-guest-3
+BUILD=src/frameworks/CloudKit
