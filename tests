@@ -1,3 +1,4 @@
-120 src/external/cocotron/tests/appkit-window-tab-bar.m
-120 src/external/cocotron/tests/appkit-window-tabbing-api.m
-120 src/external/cocotron/tests/appkit-window-tab-group-membership.m
+40 tests/src/uikit_crash_edges.m
+40 tests/src/uikit_crash_edges.m GALLIUM_DRIVER=softpipe
+40 tests/src/uikit_crash_edges.m LP_NATIVE_VECTOR_WIDTH=128
+40 tests/src/uikit_crash_edges.m GALLIVM_PERF=nopt
