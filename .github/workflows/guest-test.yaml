@@ -1,8 +1,8 @@
-name: tab-bar-wayland
-# Built tests of earlier guest-test runs again, with a window manager.
+name: internal-swift
+# The tests of three private Swift frameworks, built by a run of cristim/darling, in a Darling guest.
 on:
   push:
-    branches: [ ci-proof/tab-bar-wayland ]
+    branches: [ ci-proof/internal-swift ]
 permissions:
   contents: read
   actions: read
@@ -15,8 +15,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-        - { name: b15, run: 52049995704 }
-    runs-on: ubuntu-latest
+        - { arch: x86_64, os: ubuntu-latest }
+        - { arch: arm64, os: ubuntu-24.04-arm }
+    runs-on: ${{ matrix.os }}
     container:
       image: ubuntu:26.04
       options: --privileged
@@ -30,14 +31,15 @@ jobs:
       with:
         name: build
         path: build
-        run-id: ${{ matrix.run }}
+        run-id: 52049995704
         github-token: ${{ github.token }}
-    - run: bash run.sh setup build
-    - run: bash run.sh all build tests-${{ matrix.name }} logs
-      timeout-minutes: 30
-    - uses: actions/upload-artifact@v4
-      if: always()
+    - run: rm -f build/display build/overlay*.tar; ls build; bash run.sh setup build
+    - uses: actions/download-artifact@v4
       with:
-        name: logs-${{ matrix.name }}
-        path: logs/
-        retention-days: 14
+        name: internal-swift-packages
+        path: /work/art
+        repository: cristim/darling
+        run-id: 52054863022
+        github-token: ${{ github.token }}
+    - run: apt-get install -yq --no-install-recommends lld > /dev/null; bash ipk.sh ${{ matrix.arch }}
+      timeout-minutes: 20
