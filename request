@@ -1,10 +1,9 @@
 DISPLAY=1
-DARLING=cristim/darling@ci-proof/fontbook-text
-SUB=src/external/cocotron=cristim/darling-cocotron@ci-proof/fontbook-text
-SUB=src/external/corefoundation=darlinghq/darling-corefoundation@43bac658296579111d1c9a3138392bc102cbafdf
+DARLING=darlinghq/darling@master
+SUB=src/external/corefoundation=darlinghq/darling-corefoundation@master
+SUB=src/external/foundation=darlinghq/darling-foundation@master
+SUB=src/external/cocotron=cristim/darling-cocotron@feat/appkit-window-tab-group
 BUILD=src/external/corefoundation
-BUILD=src/private-frameworks/UIFoundation
-BUILD=src/external/cocotron/Onyx2D
-BUILD=src/external/cocotron/CoreGraphics
-BUILD=src/external/cocotron/CoreText
-BUILD=src/external/cocotron/AppKit
+BUILD=src/external/foundation
+BUILD=src/external/cocotron
+CPU=x86_64
