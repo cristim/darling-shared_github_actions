@@ -1,7 +1,2 @@
-60 src/external/foundation/tests/nstask-inherited-stdio.m
-60 src/external/foundation/tests/nstask-stdio-handles.m
-60 src/external/foundation/tests/nstask-empty-argument.m
-60 src/external/foundation/tests/nstask-pty-run-loop.m
-60 src/external/foundation/tests/nstask-qualityofservice-default.m
-60 src/external/foundation/tests/nstask-termination-signal.m
-60 src/external/foundation/tests/nstask-wait-until-exit.m
+60 tests/restricted-loader-path.c
+60 tests/restricted-section.c

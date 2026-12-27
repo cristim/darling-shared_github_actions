@@ -1,2 +1,4 @@
-SUB=src/external/foundation=cristim/darling-foundation@fix/nstask-standard-descriptors-v2
-BUILD=src/external/foundation
+CPU=arm64
+DARLING=cristim/darling@ci-proof/loader-path-tests
+SUB=src/external/dyld=cristim/darling-dyld@ci-proof/loader-path-old
+BUILD=src/external/dyld
