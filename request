@@ -1,5 +1,5 @@
-DISPLAY=1
-DARLING=cristim/darling@ci-proof/usernoted-night
-SUB=src/external/foundation=cristim/darling-foundation@ci-proof/user-notification-night
-BUILD=src/usernoted
-BUILD=src/external/foundation
+DARLING=cristim/darling@feat/imageio-copy-image-source
+SUB=src/external/cocotron=darlinghq/darling-cocotron@master
+BUILD=src/external/cocotron/Onyx2D
+BUILD=src/frameworks/ImageIO
+BUILD=src/frameworks/CoreImage
