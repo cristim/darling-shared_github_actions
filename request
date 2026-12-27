@@ -1,9 +1,5 @@
-DISPLAY=1
-DARLING=cristim/darling@ci-proof/nightly-mig
-SUB=src/external/cocotron=cristim/darling-cocotron@ci-proof/layers-1227
-SUB=src/external/foundation=cristim/darling-foundation@ci-proof/kvc-struct-1227
+SUB=src/external/cocotron=cristim/darling-cocotron@ci-proof/paths-nightly-29
 BUILD=src/external/cocotron/Onyx2D
 BUILD=src/external/cocotron/CoreGraphics
-BUILD=src/external/cocotron/QuartzCore
 BUILD=src/external/cocotron/AppKit
-BUILD=src/external/foundation
+BUILD=src/external/cocotron/QuartzCore
