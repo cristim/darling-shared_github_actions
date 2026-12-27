@@ -1,3 +1,2 @@
-DISPLAY=1
-SUB=src/external/cocotron=cristim/darling-cocotron@ci-proof/toolbar-set-ids-n27d
-BUILD=src/external/cocotron/AppKit
+SUB=src/external/corefoundation=cristim/darling-corefoundation@ci-proof/cfprefs-current-name-4
+BUILD=src/external/corefoundation
