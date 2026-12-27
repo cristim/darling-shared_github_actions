@@ -1,11 +1,5 @@
-60 src/external/cocotron/tests/quartzcore-animation-values.m
-60 src/external/cocotron/tests/quartzcore-animation-transforms.m
-60 src/external/cocotron/tests/quartzcore-shape-layer-stroke-range.m
-60 src/external/cocotron/tests/quartzcore-keyframe-animation-render.m
-120 src/external/cocotron/tests/quartzcore-carenderer-frame.m
-60 src/external/cocotron/tests/quartzcore-layer-dynamic-properties.m
-60 src/external/cocotron/tests/quartzcore-layer-dynamic-overrides.m
-60 src/external/cocotron/tests/appkit-view-extended-range-gl-surface.m
-60 src/external/cocotron/tests/leak-timer.m
-60 src/external/cocotron/tests/leak-reply.m
-60 src/external/cocotron/tests/coregraphics-ellipse-points.c
+60 src/external/foundation/tests/function-expression-format.m
+60 src/external/foundation/tests/predicate-format-values.m
+60 src/external/foundation/tests/predicate-format-functions.m
+60 src/external/foundation/tests/userdefaults-volatile-domains.m
+60 src/external/foundation/tests/userdefaults-object-for-key-in-domain.m

@@ -1,7 +1,5 @@
-DISPLAY=1
 DARLING=cristim/darling@ci-proof/nightly-mig
-SUB=src/external/cocotron=cristim/darling-cocotron@ci-proof/layers-1227
-BUILD=src/external/cocotron/Onyx2D
-BUILD=src/external/cocotron/CoreGraphics
-BUILD=src/external/cocotron/QuartzCore
-BUILD=src/external/cocotron/AppKit
+SUB=src/external/corefoundation=cristim/darling-corefoundation@ci-proof/numbers-for-foundation-554
+SUB=src/external/foundation=cristim/darling-foundation@ci-proof/gt554-defaults
+BUILD=src/external/corefoundation
+BUILD=src/external/foundation
