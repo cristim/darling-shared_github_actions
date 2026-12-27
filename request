@@ -1,4 +1,10 @@
 DISPLAY=1
-SUB=src/external/cocotron=cristim/darling-cocotron@ci-proof/fontbook-marked-undo
+DARLING=cristim/darling@ci-proof/coredata-hosted
+SUB=src/external/foundation=cristim/darling-foundation@ci-proof/notes-text-2
+SUB=src/external/corefoundation=cristim/darling-corefoundation@ci-proof/notes-text-1
+SUB=src/external/cocotron=cristim/darling-cocotron@ci-proof/notes-text-2
+BUILD=src/external/corefoundation
+BUILD=src/external/foundation
 BUILD=src/external/cocotron/AppKit
 BUILD=src/external/cocotron/CoreGraphics
+BUILD=src/external/cocotron/CoreData
