@@ -15,8 +15,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-        - { name: b11, run: 52034581356 }
-        - { name: k1, run: 52026747518 }
+        - { name: b12, run: 52036838499 }
     runs-on: ubuntu-latest
     container:
       image: ubuntu:26.04
