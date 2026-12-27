@@ -1,11 +1,5 @@
-180 src/external/cocotron/tests/aaa-setup-fonts.sh
-90 src/external/cocotron/tests/coretext-color-glyphs.m
-90 src/external/cocotron/tests/coretext-emoji-fallback.m
-90 src/external/cocotron/tests/coretext-emoji-sequences.m
-90 src/external/cocotron/tests/appkit-fix-font-sequences.m
-90 src/external/cocotron/tests/coretext-font-for-uncovered-text.c
-90 src/external/cocotron/tests/coretext-font-for-string.c
-90 src/external/cocotron/tests/coretext-cjk-fallback-language.c
-90 src/external/cocotron/tests/appkit-font-find-font-like.m
-90 src/external/cocotron/tests/appkit-mutable-attributed-string-ranges.m
-90 src/external/cocotron/tests/coretext-draw-glyphs-state.m
+60 src/external/cocotron/tests/quartzcore-keyframe-animation-render.m
+120 src/external/cocotron/tests/quartzcore-carenderer-frame.m
+60 src/external/cocotron/tests/quartzcore-layer-dynamic-properties.m
+60 src/external/foundation/tests/kvc-struct-getters.m
+60 src/external/foundation/tests/kvc-set-proxy-member.m
