@@ -1,8 +1,8 @@
-name: internal-swift
-# The tests of three private Swift frameworks, built by a run of cristim/darling, in a Darling guest.
+name: swiftdata
+# The tests of the SwiftData overlay, built by a run of cristim/darling, in a Darling guest.
 on:
   push:
-    branches: [ ci-proof/internal-swift ]
+    branches: [ ci-proof/swiftdata ]
 permissions:
   contents: read
   actions: read
@@ -36,10 +36,10 @@ jobs:
     - run: rm -f build/display build/overlay*.tar; ls build; bash run.sh setup build
     - uses: actions/download-artifact@v4
       with:
-        name: internal-swift-packages
+        name: swiftdata-guest
         path: /work/art
         repository: cristim/darling
-        run-id: 52054863022
+        run-id: 52076486401
         github-token: ${{ github.token }}
-    - run: apt-get install -yq --no-install-recommends lld > /dev/null; bash ipk.sh ${{ matrix.arch }}
+    - run: bash sd.sh ${{ matrix.arch }}
       timeout-minutes: 20
