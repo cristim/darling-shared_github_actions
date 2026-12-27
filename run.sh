@@ -151,7 +151,7 @@ guest() { # <seconds> <darling arguments>...
 	local -a extra_env=()
 	shift
 	if [[ -n ${use_display:-} ]]; then
-		extra_env=(-u DISPLAY WAYLAND_DISPLAY=wayland-9 XDG_RUNTIME_DIR=/tmp/xrt DARLING_APPKIT_BACKEND=wayland)
+		extra_env=(-u DISPLAY WAYLAND_DISPLAY=wayland-9 XDG_RUNTIME_DIR=/tmp/xrt DARLING_APPKIT_BACKEND=wayland WAYLAND_DEBUG=client)
 	fi
 	timeout -k 10 "$seconds" runuser -u tester -- env ${extra_env[@]+"${extra_env[@]}"} DPREFIX="/prefix/$arm" PATH="$PATH:/opt/darling/bin" darling "$@" < /dev/null
 }
