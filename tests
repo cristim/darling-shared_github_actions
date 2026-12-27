@@ -1,2 +1,3 @@
-60 tests/src/usernotifications_settings_equality.m
-60 tests/src/usernotifications_settings_macos12.m
+60 src/external/corefoundation/tests/preferences-arguments.c
+60 src/external/corefoundation/tests/preferences-container.m
+60 src/external/corefoundation/tests/preferences-current-application-name.m

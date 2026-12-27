@@ -1,2 +1,2 @@
-DARLING=cristim/darling@fix/notification-settings-equality
-BUILD=src/frameworks/UserNotifications
+SUB=src/external/corefoundation=cristim/darling-corefoundation@ci-proof/cfprefs-current-name-5
+BUILD=src/external/corefoundation
