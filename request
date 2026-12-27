@@ -1,4 +1,3 @@
-CPU=arm64
-DARLING=cristim/darling@ci-proof/loader-path-tests3
-SUB=src/external/dyld=cristim/darling-dyld@ci-proof/loader-path-new
-BUILD=src/external/dyld
+DISPLAY=1
+SUB=src/external/foundation=cristim/darling-foundation@ci-proof/nstask-flags
+BUILD=src/external/foundation
