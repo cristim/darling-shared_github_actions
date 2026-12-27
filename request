@@ -1,3 +1,4 @@
-DARLING=cristim/darling@fix/own-wording
-BUILD=src/frameworks/MapKit
-BUILD=src/frameworks/CoreLocation
+DISPLAY=1
+SUB=src/external/cocotron=cristim/darling-cocotron@ci-proof/fontbook-marked-undo
+BUILD=src/external/cocotron/AppKit
+BUILD=src/external/cocotron/CoreGraphics
