@@ -1,5 +1,7 @@
-DARLING=cristim/darling@ci-proof/coredata-hosted
-SUB=src/external/foundation=cristim/darling-foundation@ci-proof/notes-string-compare
-SUB=src/external/cocotron=cristim/darling-cocotron@ci-proof/coredata-hosted-4
-BUILD=src/external/foundation
-BUILD=src/external/cocotron/CoreData
+DISPLAY=1
+DARLING=cristim/darling@ci-proof/nightly-mig
+SUB=src/external/cocotron=cristim/darling-cocotron@ci-proof/layers-1227
+BUILD=src/external/cocotron/Onyx2D
+BUILD=src/external/cocotron/CoreGraphics
+BUILD=src/external/cocotron/QuartzCore
+BUILD=src/external/cocotron/AppKit
