@@ -1,9 +1,3 @@
 DISPLAY=1
-DARLING=cristim/darling@ci-proof/nightly-mig
-SUB=src/external/cocotron=cristim/darling-cocotron@ci-proof/fontbook-emoji
-SUB=src/external/corefoundation=cristim/darling-corefoundation@ci-proof/fontbook-composed-emoji
-BUILD=src/external/corefoundation
-BUILD=src/external/cocotron/Onyx2D
-BUILD=src/external/cocotron/CoreGraphics
-BUILD=src/external/cocotron/CoreText
-BUILD=src/external/cocotron/AppKit
+DARLING=cristim/darling@ci-proof/fontbook-edited-range
+BUILD=src/private-frameworks/UIFoundation

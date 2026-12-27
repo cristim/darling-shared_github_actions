@@ -1,10 +1,6 @@
-180 src/external/cocotron/tests/aaa-setup-fonts.sh
-90 src/external/cocotron/tests/coretext-color-glyphs.m
-90 src/external/cocotron/tests/coretext-emoji-fallback.m
-90 src/external/cocotron/tests/appkit-fix-font-sequences.m
-90 src/external/cocotron/tests/coretext-font-for-uncovered-text.c
-90 src/external/cocotron/tests/coretext-font-for-string.c
-90 src/external/cocotron/tests/coretext-cjk-fallback-language.c
-90 src/external/cocotron/tests/appkit-font-find-font-like.m
-90 src/external/cocotron/tests/appkit-mutable-attributed-string-ranges.m
-90 src/external/cocotron/tests/coretext-draw-glyphs-state.m
+90 tests/src/uifoundation_text_storage_edited_range.m
+90 tests/uifoundation-textstorage-delegate-processing.m
+90 tests/uifoundation-textstorage-private-is-editing.m
+90 tests/src/text_storage_nsinteger.m
+90 tests/src/uifoundation_text_storage_attribute_runs.m
+90 tests/src/uifoundation_layoutmanager_attachment_size.m
