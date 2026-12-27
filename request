@@ -1,4 +1,3 @@
-CPU=arm64
 DARLING=cristim/darling@ci-proof/loader-path-tests
-SUB=src/external/dyld=cristim/darling-dyld@ci-proof/loader-path-old
+SUB=src/external/dyld=cristim/darling-dyld@ci-proof/loader-path-new
 BUILD=src/external/dyld
