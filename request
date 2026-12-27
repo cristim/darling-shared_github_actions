@@ -1,2 +1,5 @@
-SUB=src/external/foundation=cristim/darling-foundation@fix/nstask-inherited-stdio
-BUILD=src/external/foundation
+DISPLAY=1
+DARLING=cristim/darling@ci-proof/apple-bump-night-mig
+SUB=src/external/cocotron=cristim/darling-cocotron@ci-proof/tab-bar-nightly-14
+BUILD=src/external/cocotron
+CPU=x86_64
