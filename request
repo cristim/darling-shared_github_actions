@@ -1,5 +1,6 @@
-DARLING=cristim/darling@ci-proof/guest-read-only-flags
-SUB=src/external/xnu=cristim/darling-xnu@fix/flags-read-only-files
-SUB=src/external/copyfile=cristim/darling-copyfile@fix/size-zero-files
-BUILD=src/external/xnu/darling/src/libsystem_kernel
-BUILD=src/external/copyfile
+DARLING=cristim/darling@ci-proof/nightly-mig
+SUB=src/external/foundation=cristim/darling-foundation@ci-proof/cocoa-errors-nightly
+SUB=src/external/cocotron=cristim/darling-cocotron@ci-proof/own-wording-nightly
+BUILD=src/external/foundation
+BUILD=src/external/cocotron/Onyx2D
+BUILD=src/external/cocotron/CoreGraphics
