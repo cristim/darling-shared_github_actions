@@ -1,5 +1,5 @@
 DISPLAY=1
-SUB=src/external/foundation=cristim/darling-foundation@ci-proof/cocoa-errors3
-SUB=src/external/cocotron=cristim/darling-cocotron@ci-proof/own-wording-coredata2
-BUILD=src/external/foundation
+DARLING=cristim/darling@ci-proof/apple-bump-night-mig
+SUB=src/external/cocotron=cristim/darling-cocotron@ci-proof/tab-bar-nightly-27
 BUILD=src/external/cocotron
+CPU=x86_64
