@@ -1,8 +1,4 @@
-DISPLAY=1
-DARLING=cristim/darling@ci-proof/nightly-mig
-SUB=src/external/foundation=cristim/darling-foundation@ci-proof/cocoa-errors-nightly
-SUB=src/external/cocotron=cristim/darling-cocotron@ci-proof/own-wording-nightly
-BUILD=src/external/foundation
-BUILD=src/external/cocotron/Onyx2D
+DARLING=cristim/darling@ci-proof/coredata-hosted
+SUB=src/external/foundation=cristim/darling-foundation@ci-proof/legacy-ivar-headers
+SUB=src/external/cocotron=cristim/darling-cocotron@ci-proof/coredata-hosted
 BUILD=src/external/cocotron/CoreData
-BUILD=src/external/cocotron/AppKit
