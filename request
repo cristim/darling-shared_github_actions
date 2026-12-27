@@ -1,2 +1,3 @@
-SUB=src/external/corefoundation=cristim/darling-corefoundation@ci-proof/cfprefs-current-name-4
-BUILD=src/external/corefoundation
+SUB=src/external/cocotron=cristim/darling-cocotron@ci-proof/path-is-rect
+BUILD=src/external/cocotron/Onyx2D
+BUILD=src/external/cocotron/CoreGraphics
