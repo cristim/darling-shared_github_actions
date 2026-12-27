@@ -1,4 +1,3 @@
-120 tests/src/corelocation_placemarks.m
-120 tests/src/intents_placemark.m
-120 tests/src/localauthentication_environment.m
-120 tests/src/mapkit_map_items.m
+120 src/external/cocotron/tests/coredata-fetch-sort.m
+120 src/external/cocotron/tests/coredata-sqlite-store.m
+120 src/external/cocotron/tests/coredata-fetch-predicates.m

@@ -1,5 +1,5 @@
-DARLING=cristim/darling@fix/own-wording
-BUILD=src/frameworks/CoreLocation
-BUILD=src/frameworks/Intents
-BUILD=src/frameworks/LocalAuthentication
-BUILD=src/frameworks/MapKit
+DARLING=cristim/darling@ci-proof/in6-gt-headers
+SUB=src/external/cocotron=cristim/darling-cocotron@ci-proof/in6-2501-with
+SUB=src/external/foundation=cristim/darling-foundation@ci-proof/in6-gt2501
+BUILD=src/external/cocotron/CoreData
+BUILD=src/external/foundation
