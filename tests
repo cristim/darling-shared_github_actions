@@ -1,7 +1,4 @@
-90 tests/src/uifoundation_hit_test_tabs.m
-90 tests/src/uifoundation_layoutmanager_attachment_flipped.m
-90 tests/src/uifoundation_layoutmanager_attachment_size.m
-90 tests/src/uifoundation_layoutmanager_character_index_for_point.m
-90 tests/src/uifoundation_layoutmanager_fill_background.m
-90 tests/src/uifoundation_layoutmanager_incremental_layout.m
-90 tests/src/uifoundation_layoutmanager_show_attachment_cell.m
+90 tests/src/carboncore_classic_alias_i386.c
+90 tests/src/file_manager_roman_names_i386.c
+90 tests/src/fs_move_copy_options_i386.c
+90 tests/src/fs_copy_metadata_i386.c
