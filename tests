@@ -1,4 +1,8 @@
-120 tests/loc-guest.sh
-180 tests/ck4.sh
-60 tests/nwactivity_names.c
-60 tests/cloudkit_participant_id.m
+120 tests/src/avfaudio_player_node_files.m
+60 tests/src/avfaudio_player_node_playback.m
+60 tests/src/avfaudio_audio_file.m
+60 src/external/cocotron/tests/appkit-protocols-by-name.m
+60 src/external/cocotron/tests/appkit-delegates-optional.m
+60 src/external/cocotron/tests/quartzcore-layer-dynamic-properties.m
+60 src/external/cocotron/tests/appkit-x11-metal-window-follows-resize.m
+60 src/external/cocotron/tests/appkit-window-application-defined-event.m
