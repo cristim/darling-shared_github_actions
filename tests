@@ -1,5 +1,11 @@
-120 src/external/cocotron/tests/coredata-fetch-sort.m
-120 src/external/cocotron/tests/coredata-sqlite-store.m
-120 src/external/cocotron/tests/coredata-fetch-predicates.m
-120 src/external/cocotron/tests/coredata-merged-deletion.m
-120 src/external/foundation/test/predicate-subquery/PredicateSubquery.m
+120 src/external/foundation/tests/cocoa-error-descriptions.m
+120 src/external/foundation/tests/numberformatter-minimum-maximum.m
+120 src/external/foundation/tests/nsuser-script-task.m
+120 src/external/foundation/tests/nsstring-nil-format-raises.m
+120 src/external/foundation/tests/nsxpc-custom-transport.m
+120 src/external/cocotron/tests/coredata-managed-object-validation.m
+120 src/external/cocotron/tests/coredata-validation-predicates.m
+120 src/external/cocotron/tests/viewcontroller-default-nib.m
+120 src/external/cocotron/tests/appkit-color-dynamic-provider.m
+120 src/external/cocotron/tests/appkit-object-controller-core-data.m
+120 src/external/cocotron/tests/appkit-dynamic-named-color.m

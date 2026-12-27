@@ -1,4 +1,5 @@
-SUB=src/external/cocotron=cristim/darling-cocotron@fix/coredata-own-error-text
-SUB=src/external/foundation=cristim/darling-foundation@fix/own-error-wording-userdefaults
-BUILD=src/external/cocotron/CoreData
+DISPLAY=1
+SUB=src/external/foundation=cristim/darling-foundation@ci-proof/cocoa-errors3
+SUB=src/external/cocotron=cristim/darling-cocotron@ci-proof/own-wording-coredata2
 BUILD=src/external/foundation
+BUILD=src/external/cocotron
