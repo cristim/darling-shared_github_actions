@@ -1,5 +1,5 @@
 DISPLAY=1
 DARLING=cristim/darling@ci-proof/apple-bump-night-mig
-SUB=src/external/cocotron=cristim/darling-cocotron@ci-proof/tab-bar-nightly-8
+SUB=src/external/cocotron=cristim/darling-cocotron@ci-proof/tab-bar-nightly-10
 BUILD=src/external/cocotron
 CPU=x86_64
