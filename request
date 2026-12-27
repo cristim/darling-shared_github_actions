@@ -1,5 +1,6 @@
-DISPLAY=1
-SUB=src/external/cocotron=cristim/darling-cocotron@ci-proof/fontbook-sample-texts
-BUILD=src/external/cocotron/CoreText
-BUILD=src/external/cocotron/Onyx2D
-BUILD=src/external/cocotron/CoreGraphics
+DARLING=cristim/darling@ci-proof/own-words
+SUB=src/external/foundation=cristim/darling-foundation@fix/set-nil-own-words
+BUILD=src/external/foundation
+BUILD=src/frameworks/CoreLocation
+BUILD=src/frameworks/UniformTypeIdentifiers
+CPU=x86_64

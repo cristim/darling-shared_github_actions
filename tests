@@ -1,9 +1,4 @@
-120 src/external/cocotron/tests/coretext-sample-strings.m
-120 src/external/cocotron/tests/coretext-font-book-names.m
-120 src/external/cocotron/tests/coretext-font-default-cascade-list.c
-120 src/external/cocotron/tests/coretext-font-descriptor-names.m
-120 src/external/cocotron/tests/coretext-font-descriptor-visible.m
-120 src/external/cocotron/tests/coretext-font-spi-fail-loud.c
-120 src/external/cocotron/tests/coretext-standard-family-widths.m
-120 src/external/cocotron/tests/coretext-system-ui-font-descriptor.m
-120 src/external/cocotron/tests/coretext-ui-font-types.m
+60 tests/own-words.m
+120 tests/src/uttype_conformance_and_tags.m
+60 tests/src/locationessentials.m
+60 src/external/foundation/tests/kvc-set-values-null.m
