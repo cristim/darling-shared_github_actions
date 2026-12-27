@@ -1,8 +1,8 @@
-name: tab-bar-wm
+name: tab-bar-wayland
 # Built tests of earlier guest-test runs again, with a window manager.
 on:
   push:
-    branches: [ ci-proof/tab-bar-wm ]
+    branches: [ ci-proof/tab-bar-wayland ]
 permissions:
   contents: read
   actions: read

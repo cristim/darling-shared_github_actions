@@ -14,8 +14,3 @@
 120 src/external/cocotron/tests/appkit-theme-frame-update-mouse-tracking.m
 120 src/external/cocotron/tests/appkit-toolbar-custom-view-gesture.m
 120 src/external/cocotron/tests/appkit-window-titlebar-fullscreen-private-setters.m
-120 src/external/cocotron/tests/appkit-window-order-relative.m
-120 src/external/cocotron/tests/appkit-child-window-stacking.m
-120 src/external/cocotron/tests/appkit-x11-window-level-order.m
-120 src/external/cocotron/tests/appkit-inactive-window-order.m
-120 src/external/cocotron/tests/appkit-x11-window-order-resize.m

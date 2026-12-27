@@ -128,7 +128,7 @@ setup() {
 		libwayland-client0 libwayland-cursor0 libcairo2 libfontconfig1 libfreetype6 libgif7 libjpeg-turbo8 \
 		libpng16-16t64 libtiff6 libpulse0 libavcodec62 libavformat62 libavutil60 libswresample6 libswscale9 \
 		libdbus-1-3 libfuse2t64 fuse3 libvulkan1 mesa-vulkan-drivers libllvm21 libgbm1 ocl-icd-libopencl1)
-	if [[ -s $1/display ]]; then pkgs+=(xvfb xfwm4 dbus dbus-x11 x11-utils); fi
+	if [[ -s $1/display ]]; then pkgs+=(xvfb weston wayland-utils); fi
 	apt-get update -q
 	apt-get install -yq --no-install-recommends "${pkgs[@]}" > /dev/null
 	bash "$here/prepare.sh" fetch "$1" macho "host-$(cpu)"
@@ -151,7 +151,7 @@ guest() { # <seconds> <darling arguments>...
 	local -a extra_env=()
 	shift
 	if [[ -n ${use_display:-} ]]; then
-		extra_env=(-u WAYLAND_DISPLAY DISPLAY=:200 DARLING_APPKIT_BACKEND=x11)
+		extra_env=(-u DISPLAY WAYLAND_DISPLAY=wayland-9 XDG_RUNTIME_DIR=/tmp/xrt DARLING_APPKIT_BACKEND=wayland)
 	fi
 	timeout -k 10 "$seconds" runuser -u tester -- env ${extra_env[@]+"${extra_env[@]}"} DPREFIX="/prefix/$arm" PATH="$PATH:/opt/darling/bin" darling "$@" < /dev/null
 }
@@ -252,13 +252,14 @@ all() {
 			sleep 0.1
 		done
 		[[ -S $x11_sock ]] || die "Xvfb did not create $x11_sock (see xvfb.log)"
-		DISPLAY=:200 dbus-run-session -- xfwm4 --compositor=off > "$logs/wm.log" 2>&1 &
+		install -d -o tester -m 700 /tmp/xrt
+		runuser -u tester -- env XDG_RUNTIME_DIR=/tmp/xrt weston --backend=headless --socket=wayland-9 --width=1280 --height=800 --idle-time=0 > "$logs/wm.log" 2>&1 &
 		for wait_i in $(seq 1 50); do
-			DISPLAY=:200 xprop -root _NET_SUPPORTING_WM_CHECK 2>/dev/null | grep -q 'window id' && break
+			[[ -S /tmp/xrt/wayland-9 ]] && break
 			sleep 0.2
 		done
-		DISPLAY=:200 xprop -root _NET_SUPPORTING_WM_CHECK _NET_SUPPORTED | cut -c1-300 | tee "$logs/wm.txt"
-		grep -q 'window id' "$logs/wm.txt" || die "no window manager"
+		runuser -u tester -- env XDG_RUNTIME_DIR=/tmp/xrt WAYLAND_DISPLAY=wayland-9 wayland-info 2>&1 | grep interface | cut -c1-90 | tee "$logs/wm.txt"
+		grep -q xdg_wm_base "$logs/wm.txt" || die "no Wayland compositor"
 	fi
 	for each in "${arms[@]}"; do
 		if [[ $each == after ]]; then
