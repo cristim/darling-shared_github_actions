@@ -1,5 +1,5 @@
-DARLING=cristim/darling@ci-proof/five-guest-2
-SUB=src/external/swift=cristim/darling-swift@ci-proof/five-nightly-2
-BUILD=src/frameworks/CoreLocation
-BUILD=src/frameworks/CloudKit
-BUILD=src/external/swift
+DISPLAY=1
+CPU=x86_64
+SUB=src/external/cocotron=cristim/darling-cocotron@ci-proof/own-texts
+BUILD=src/external/cocotron/AppKit
+BUILD=src/external/cocotron/CoreAutoLayout
