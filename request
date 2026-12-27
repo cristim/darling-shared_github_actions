@@ -1,4 +1,3 @@
-DISPLAY=1
-SUB=src/external/cocotron=cristim/darling-cocotron@ci-proof/fontbook-text-undo
-BUILD=src/external/cocotron/AppKit
-BUILD=src/external/cocotron/CoreGraphics
+DARLING=cristim/darling@ci-proof/file-coordination-tests
+SUB=src/external/foundation=cristim/darling-foundation@ci-proof/file-coordination
+BUILD=src/external/foundation
