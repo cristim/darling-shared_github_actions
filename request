@@ -1,3 +1,11 @@
-DARLING=cristim/darling@ci-proof/loc-guest
-SUB=src/external/swift=cristim/darling-swift@ci-proof/corelocation-updates-nightly
-BUILD=src/external/swift
+DISPLAY=1
+DARLING=cristim/darling@ci-proof/player-files
+SUB=src/external/cocotron=cristim/darling-cocotron@ci-proof/appkit-1227-flat4
+SUB=src/external/foundation=cristim/darling-foundation@ci-proof/kvc-struct-1227-flat
+BUILD=src/external/cocotron/Onyx2D
+BUILD=src/external/cocotron/CoreGraphics
+BUILD=src/external/cocotron/QuartzCore
+BUILD=src/external/cocotron/AppKit
+BUILD=src/external/foundation
+BUILD=src/CoreAudio/AudioToolbox
+BUILD=src/frameworks/AVFAudio

@@ -1,1 +1,7 @@
-120 tests/loc-guest.sh
+120 tests/src/avfaudio_player_node_files.m
+60 tests/src/avfaudio_player_node_playback.m
+60 tests/src/avfaudio_audio_file.m
+60 src/external/cocotron/tests/appkit-protocols-by-name.m
+60 src/external/cocotron/tests/appkit-delegates-optional.m
+60 src/external/cocotron/tests/quartzcore-layer-dynamic-properties.m
+60 src/external/cocotron/tests/appkit-x11-metal-window-follows-resize.m
