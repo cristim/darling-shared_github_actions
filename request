@@ -1,6 +1,5 @@
-DISPLAY=1
-SUB=src/external/cocotron=cristim/darling-cocotron@ci-proof/fontbook-character-steps
-SUB=src/external/corefoundation=cristim/darling-corefoundation@ci-proof/fontbook-composed-emoji
-BUILD=src/external/corefoundation
-BUILD=src/external/cocotron/AppKit
-BUILD=src/external/cocotron/CoreGraphics
+DARLING=cristim/darling@ci-proof/coredata-hosted
+SUB=src/external/foundation=cristim/darling-foundation@ci-proof/notes-string-compare
+SUB=src/external/cocotron=cristim/darling-cocotron@ci-proof/coredata-hosted-2
+BUILD=src/external/foundation
+BUILD=src/external/cocotron/CoreData
