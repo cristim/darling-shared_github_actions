@@ -1,3 +1,3 @@
 DISPLAY=1
-SUB=src/external/foundation=cristim/darling-foundation@ci-proof/nstask-flags
+SUB=src/external/foundation=cristim/darling-foundation@ci-proof/nstask-window-direct
 BUILD=src/external/foundation
