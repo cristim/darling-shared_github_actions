@@ -1,7 +1,4 @@
-120 src/external/foundation/tests/cocoa-error-descriptions.m
-120 src/external/foundation/tests/nsfilemanager-copypath-handler.m
-120 src/external/foundation/tests/nsfilemanager-legacy-remove-move-handler.m
-120 src/external/foundation/tests/nscoder-decode-size.m
-60 src/external/cocotron/tests/coregraphics-path-negative-size.c
-60 src/external/cocotron/tests/coregraphics-rounded-path.c
-60 src/external/cocotron/tests/coregraphics-path-stroker.m
+120 tests/src/corelocation_placemarks.m
+120 tests/src/intents_placemark.m
+120 tests/src/localauthentication_environment.m
+120 tests/src/mapkit_map_items.m

@@ -1,6 +1,5 @@
-DARLING=cristim/darling@ci-proof/nightly-mig
-SUB=src/external/foundation=cristim/darling-foundation@ci-proof/cocoa-errors-nightly
-SUB=src/external/cocotron=cristim/darling-cocotron@ci-proof/own-wording-nightly
-BUILD=src/external/foundation
-BUILD=src/external/cocotron/Onyx2D
-BUILD=src/external/cocotron/CoreGraphics
+DARLING=cristim/darling@fix/own-wording
+BUILD=src/frameworks/CoreLocation
+BUILD=src/frameworks/Intents
+BUILD=src/frameworks/LocalAuthentication
+BUILD=src/frameworks/MapKit
