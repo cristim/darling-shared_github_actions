@@ -1,5 +1,6 @@
-DARLING=cristim/darling@feat/imageio-copy-image-source
-SUB=src/external/cocotron=darlinghq/darling-cocotron@master
-BUILD=src/external/cocotron/Onyx2D
-BUILD=src/frameworks/ImageIO
-BUILD=src/frameworks/CoreImage
+DISPLAY=1
+CPU=x86_64
+DARLING=cristim/darling@ci-proof/nightly-mig
+SUB=src/external/foundation=cristim/darling-foundation@ci-proof/notes-text-1
+SUB=src/external/cocotron=cristim/darling-cocotron@ci-proof/notes-text-1
+BUILD=src/external/foundation
