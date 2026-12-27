@@ -1,6 +1,7 @@
-90 tests/src/uifoundation_text_storage_edited_range.m
-90 tests/uifoundation-textstorage-delegate-processing.m
-90 tests/uifoundation-textstorage-private-is-editing.m
-90 tests/src/text_storage_nsinteger.m
-90 tests/src/uifoundation_text_storage_attribute_runs.m
+90 tests/src/uifoundation_hit_test_tabs.m
+90 tests/src/uifoundation_layoutmanager_attachment_flipped.m
 90 tests/src/uifoundation_layoutmanager_attachment_size.m
+90 tests/src/uifoundation_layoutmanager_character_index_for_point.m
+90 tests/src/uifoundation_layoutmanager_fill_background.m
+90 tests/src/uifoundation_layoutmanager_incremental_layout.m
+90 tests/src/uifoundation_layoutmanager_show_attachment_cell.m
