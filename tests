@@ -1,2 +1,4 @@
-60 tests/src/cloudkit_value_names.m
-60 tests/src/cloudkit_value_conversions.m
+120 src/external/foundation/tests/function-expression-format.m
+120 src/external/foundation/tests/predicate-format-functions.m
+120 src/external/foundation/tests/predicate-format-values.m
+120 src/external/foundation/test/predicate-subquery/PredicateSubquery.m
