@@ -1,6 +1,4 @@
 DISPLAY=1
-SUB=src/external/foundation=cristim/darling-foundation@ci-proof/window-trace
-SUB=src/external/cocotron=cristim/darling-cocotron@ci-proof/arm64-draw-nightly
-BUILD=src/external/foundation
-BUILD=src/external/cocotron
-CPU=arm64
+SUB=src/external/cocotron=cristim/darling-cocotron@ci-proof/fontbook-text-undo
+BUILD=src/external/cocotron/AppKit
+BUILD=src/external/cocotron/CoreGraphics
