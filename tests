@@ -1,1 +1,2 @@
-120 tests/src/qd_redirected_port_flush.c
+60 tests/src/usernotifications_settings_equality.m
+60 tests/src/usernotifications_settings_macos12.m
