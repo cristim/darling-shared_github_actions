@@ -1,5 +1,7 @@
+DISPLAY=1
 DARLING=cristim/darling@ci-proof/nightly-mig
-SUB=src/external/corefoundation=cristim/darling-corefoundation@ci-proof/numbers-for-foundation-554
-SUB=src/external/foundation=cristim/darling-foundation@ci-proof/gt554-defaults
+SUB=src/external/cocotron=cristim/darling-cocotron@ci-proof/fontbook-pages
+SUB=src/external/corefoundation=cristim/darling-corefoundation@ci-proof/fontbook-composed-emoji
 BUILD=src/external/corefoundation
-BUILD=src/external/foundation
+BUILD=src/external/cocotron/AppKit
+BUILD=src/external/cocotron/CoreGraphics
