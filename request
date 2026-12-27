@@ -1,7 +1,5 @@
-DISPLAY=1
-DARLING=cristim/darling@ci-proof/apple-bump-night-mig
-SUB=src/external/foundation=darlinghq/darling-foundation@master
-SUB=src/external/cocotron=cristim/darling-cocotron@feat/appkit-window-tab-group
+DARLING=cristim/darling@ci-proof/coredata-hosted
+SUB=src/external/foundation=cristim/darling-foundation@ci-proof/notes-string-compare
+SUB=src/external/cocotron=cristim/darling-cocotron@ci-proof/coredata-hosted-5
 BUILD=src/external/foundation
-BUILD=src/external/cocotron
-CPU=x86_64
+BUILD=src/external/cocotron/CoreData
