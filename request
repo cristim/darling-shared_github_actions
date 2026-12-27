@@ -1,4 +1,5 @@
-DISPLAY=1
-SUB=src/external/cocotron=cristim/darling-cocotron@ci-proof/fontbook-drop-complete
-BUILD=src/external/cocotron/AppKit
-BUILD=src/external/cocotron/CoreGraphics
+DARLING=cristim/darling@ci-proof/guest-read-only-flags
+SUB=src/external/xnu=cristim/darling-xnu@fix/flags-read-only-files
+SUB=src/external/copyfile=cristim/darling-copyfile@fix/size-zero-files
+BUILD=src/external/xnu/darling/src/libsystem_kernel
+BUILD=src/external/copyfile
