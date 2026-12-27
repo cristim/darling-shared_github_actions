@@ -1,1 +1,2 @@
-900 tests/appintents-hosted.sh
+120 src/external/foundation/test/predicate-subquery/PredicateSubquery.m
+120 src/external/foundation/tests/userdefaults-object-for-key-in-domain.m

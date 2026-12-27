@@ -1,3 +1,2 @@
-DARLING=cristim/darling@ci-proof/appintents-hosted
-BUILD=src/diskutil
-CPU=arm64
+SUB=src/external/foundation=cristim/darling-foundation@ci-proof/in6-gt557
+BUILD=src/external/foundation
