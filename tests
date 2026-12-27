@@ -1,7 +1,8 @@
-40 tests/src/filecoordinator-non-file-url.m
-200 tests/src/nsfilecoordinator-access-rules.m
-40 tests/src/nsfilecoordinator-error.m
-40 tests/src/nsfilecoordinator-own-presenter.m
-40 tests/src/nsfilecoordinator-presenter-optional-methods.m
-40 tests/src/nsfilecoordinator-presenter-registry.m
-40 tests/src/nsfilecoordinator-write.m
+120 src/external/cocotron/tests/appkit-window-tab-bar.m
+120 src/external/cocotron/tests/appkit-window-tabbing-api.m
+120 src/external/cocotron/tests/appkit-window-tab-group-membership.m
+120 src/external/cocotron/tests/appkit-modal-key-equivalent.m
+120 src/external/cocotron/tests/appkit-menu-key-equivalents.m
+120 src/external/cocotron/tests/appkit-menu-key-equivalent-shifted-characters.m
+120 src/external/cocotron/tests/appkit-menu-key-equivalent-after-update.m
+120 src/external/cocotron/tests/appkit-keyboard-shortcut.m
