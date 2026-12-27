@@ -1,7 +1,5 @@
 DISPLAY=1
-DARLING=cristim/darling@ci-proof/cachedelete-night
-SUB=src/external/cocotron=cristim/darling-cocotron@ci-proof/appdb-guest-batch-1
-BUILD=src/private-frameworks/CacheDelete
-BUILD=src/external/cocotron/Onyx2D
-BUILD=src/external/cocotron/AppKit
-BUILD=src/external/cocotron/QuartzCore
+DARLING=cristim/darling@ci-proof/apple-bump-night-mig
+SUB=src/external/cocotron=cristim/darling-cocotron@ci-proof/tab-bar-nightly-31
+BUILD=src/external/cocotron
+CPU=x86_64
