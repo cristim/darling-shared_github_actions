@@ -1,2 +1,2 @@
+90 tests/restricted-env-check-guest.sh
 60 tests/restricted-loader-path.c
-60 tests/restricted-section.c
