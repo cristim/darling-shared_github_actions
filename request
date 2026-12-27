@@ -1,8 +1,3 @@
-DARLING=cristim/darling@ci-proof/notes-frameworks-4t
-BUILD=src/private-frameworks/NotesSupport
-BUILD=src/private-frameworks/NotesAnalytics
-BUILD=src/private-frameworks/NotesHTML
-BUILD=src/private-frameworks/NotesShared
-BUILD=src/private-frameworks/NotesUI
-BUILD=src/private-frameworks/NotesEditor
-BUILD=src/private-frameworks/NotesSiriUI
+DARLING=cristim/darling@ci-proof/widgetkit-guest-2
+SUB=src/external/swift=cristim/darling-swift@ci-proof/widgetkit-nightly
+BUILD=src/frameworks/WidgetKit

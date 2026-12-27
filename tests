@@ -1,11 +1,1 @@
-60 tests/src/notessupport.m
-60 tests/src/notesanalytics.m
-60 tests/src/noteshtml.m
-60 tests/src/notesshared.m
-60 tests/src/notesui.m
-60 tests/src/noteseditor.m
-60 tests/src/notessiriui.m
-120 tests/src/packed/noteseditor_swift_arm64.sh
-120 tests/src/packed/notesshared_swift_arm64.sh
-120 tests/src/packed/notessiriui_swift_arm64.sh
-120 tests/src/packed/notesui_swift_arm64.sh
+120 tests/widgetkit-guest.sh
