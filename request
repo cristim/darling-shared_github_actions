@@ -1,5 +1,2 @@
-DARLING=cristim/darling@ci-proof/nightly-mig
-SUB=src/external/corefoundation=cristim/darling-corefoundation@ci-proof/numbers-for-foundation-554
-SUB=src/external/foundation=cristim/darling-foundation@ci-proof/in6-gt554
-BUILD=src/external/corefoundation
-BUILD=src/external/foundation
+SUB=src/external/IOKitUser=cristim/darling-iokituser@ci-proof/ppc-iokitd
+BUILD=src/external/IOKitUser
