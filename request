@@ -1,5 +1,6 @@
 DISPLAY=1
-CPU=x86_64
-SUB=src/external/cocotron=cristim/darling-cocotron@ci-proof/own-texts
+SUB=src/external/cocotron=cristim/darling-cocotron@ci-proof/appkit-1228-b
+BUILD=src/external/cocotron/Onyx2D
+BUILD=src/external/cocotron/CoreGraphics
+BUILD=src/external/cocotron/QuartzCore
 BUILD=src/external/cocotron/AppKit
-BUILD=src/external/cocotron/CoreAutoLayout

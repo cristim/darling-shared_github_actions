@@ -1,3 +1,6 @@
-60 src/external/cocotron/tests/appkit-workspace-file-labels.m
-60 src/external/cocotron/tests/appkit-visual-format.m
-60 src/external/cocotron/tests/format-error-text.m
+60 src/external/cocotron/tests/appkit-window-application-defined-event.m
+60 src/external/cocotron/tests/quartzcore-layer-animation-redraws.m
+60 src/external/cocotron/tests/quartzcore-layer-dynamic-properties.m
+60 src/external/cocotron/tests/quartzcore-layer-dynamic-overrides.m
+60 src/external/cocotron/tests/quartzcore-carenderer-frame.m
+60 src/external/cocotron/tests/quartzcore-layer-presentation-values.m
