@@ -1,3 +1,2 @@
-SUB=src/external/cocotron=cristim/darling-cocotron@ci-proof/path-is-rect
-BUILD=src/external/cocotron/Onyx2D
-BUILD=src/external/cocotron/CoreGraphics
+DARLING=cristim/darling@ci-proof/cksync-guest-3
+BUILD=src/frameworks/CloudKit

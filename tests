@@ -1,7 +1,1 @@
-60 src/external/cocotron/tests/coregraphics-path-is-rect.c
-60 src/external/cocotron/tests/coregraphics-path-element-counts.c
-60 src/external/cocotron/tests/coregraphics-rounded-path.c
-60 src/external/cocotron/tests/coregraphics-path-boolean.m
-60 src/external/cocotron/tests/coregraphics-path-stroker.m
-60 src/external/cocotron/tests/onyx2d-path-clip.m
-60 src/external/cocotron/tests/coretext-frame-layout.m
+120 tests/cksync-guest.sh
