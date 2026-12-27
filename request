@@ -1,8 +1,5 @@
-DISPLAY=1
-CPU=x86_64
-DARLING=cristim/darling@ci-proof/nightly-mig
-SUB=src/external/foundation=cristim/darling-foundation@ci-proof/notes-text-1
-SUB=src/external/cocotron=cristim/darling-cocotron@ci-proof/notes-text-1
-BUILD=src/external/foundation
-BUILD=src/external/cocotron/AppKit
-BUILD=src/external/cocotron/CoreGraphics
+DARLING=cristim/darling@ci-proof/imageio-property-names
+SUB=src/external/cocotron=darlinghq/darling-cocotron@master
+BUILD=src/external/cocotron/Onyx2D
+BUILD=src/frameworks/ImageIO
+BUILD=src/frameworks/CoreImage
