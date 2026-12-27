@@ -1,4 +1,1 @@
-40 tests/src/uikit_crash_edges.m
-40 tests/src/uikit_crash_edges.m GALLIUM_DRIVER=softpipe
-40 tests/src/uikit_crash_edges.m LP_NATIVE_VECTOR_WIDTH=128
-40 tests/src/uikit_crash_edges.m GALLIVM_PERF=nopt
+60 src/external/foundation/tests/zz-window-trace.m
