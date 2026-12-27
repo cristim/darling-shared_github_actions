@@ -252,12 +252,14 @@ all() {
 			sleep 0.1
 		done
 		[[ -S $x11_sock ]] || die "Xvfb did not create $x11_sock (see xvfb.log)"
-		install -d -o tester -m 700 /tmp/xrt
-		runuser -u tester -- env XDG_RUNTIME_DIR=/tmp/xrt weston --backend=headless --socket=wayland-9 --width=1280 --height=800 --idle-time=0 > "$logs/wm.log" 2>&1 &
+		useradd -m compositor # stop() kills the processes of tester
+		install -d -o compositor -m 755 /tmp/xrt
+		runuser -u compositor -- env XDG_RUNTIME_DIR=/tmp/xrt weston --backend=headless --socket=wayland-9 --width=1280 --height=800 --idle-time=0 > "$logs/wm.log" 2>&1 &
 		for wait_i in $(seq 1 50); do
 			[[ -S /tmp/xrt/wayland-9 ]] && break
 			sleep 0.2
 		done
+		chmod 777 /tmp/xrt /tmp/xrt/wayland-9
 		runuser -u tester -- env XDG_RUNTIME_DIR=/tmp/xrt WAYLAND_DISPLAY=wayland-9 wayland-info 2>&1 | grep interface | cut -c1-90 | tee "$logs/wm.txt"
 		grep -q xdg_wm_base "$logs/wm.txt" || die "no Wayland compositor"
 	fi
