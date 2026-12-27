@@ -1,3 +1,4 @@
-120 src/external/cocotron/tests/coredata-fetch-sort.m
-120 src/external/cocotron/tests/coredata-sqlite-store.m
-120 src/external/cocotron/tests/coredata-fetch-predicates.m
+120 src/external/foundation/tests/function-expression-format.m
+120 src/external/foundation/tests/predicate-format-functions.m
+120 src/external/foundation/tests/predicate-format-values.m
+120 src/external/foundation/test/predicate-subquery/PredicateSubquery.m
