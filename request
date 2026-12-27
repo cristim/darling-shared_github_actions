@@ -1,6 +1,4 @@
-DARLING=cristim/darling@ci-proof/own-words
-SUB=src/external/foundation=cristim/darling-foundation@fix/set-nil-own-words
+SUB=src/external/cocotron=cristim/darling-cocotron@fix/coredata-own-error-text
+SUB=src/external/foundation=cristim/darling-foundation@fix/own-error-wording-userdefaults
+BUILD=src/external/cocotron/CoreData
 BUILD=src/external/foundation
-BUILD=src/frameworks/CoreLocation
-BUILD=src/frameworks/UniformTypeIdentifiers
-CPU=x86_64
