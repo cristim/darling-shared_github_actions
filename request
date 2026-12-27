@@ -1,6 +1,8 @@
-DISPLAY=1
-SUB=src/external/cocotron=cristim/darling-cocotron@ci-proof/appkit-1228-b
-BUILD=src/external/cocotron/Onyx2D
-BUILD=src/external/cocotron/CoreGraphics
-BUILD=src/external/cocotron/QuartzCore
-BUILD=src/external/cocotron/AppKit
+DARLING=cristim/darling@ci-proof/notes-frameworks-4t
+BUILD=src/private-frameworks/NotesSupport
+BUILD=src/private-frameworks/NotesAnalytics
+BUILD=src/private-frameworks/NotesHTML
+BUILD=src/private-frameworks/NotesShared
+BUILD=src/private-frameworks/NotesUI
+BUILD=src/private-frameworks/NotesEditor
+BUILD=src/private-frameworks/NotesSiriUI
