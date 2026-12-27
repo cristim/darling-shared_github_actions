@@ -1,2 +1,5 @@
-SUB=src/external/IOKitUser=cristim/darling-iokituser@ci-proof/ppc-iokitd
-BUILD=src/external/IOKitUser
+DARLING=cristim/darling@ci-proof/coredata-hosted
+SUB=src/external/foundation=cristim/darling-foundation@ci-proof/notes-string-compare
+SUB=src/external/cocotron=cristim/darling-cocotron@ci-proof/coredata-hosted-4
+BUILD=src/external/foundation
+BUILD=src/external/cocotron/CoreData
