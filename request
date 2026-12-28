@@ -1,8 +1,4 @@
-DISPLAY=1
-DARLING=cristim/darling@ci-proof/gamecenterui-guest
-SUB=src/external/swift=cristim/darling-swift@ci-proof/appstore-nightly
-BUILD=src/external/swift
-BUILD=src/private-frameworks/JetEngine
-BUILD=src/private-frameworks/JetUI
-BUILD=src/private-frameworks/_JetEngine_SwiftUI
-BUILD=src/private-frameworks/GameCenterUI
+DARLING=cristim/darling@ci-proof/xcode-corere
+SUB=src/external/cocotron=cristim/darling-cocotron@ci-proof/xcode-corere-in6
+BUILD=src/external/cocotron/CoreGraphics
+BUILD=src/external/cocotron/Onyx2D
