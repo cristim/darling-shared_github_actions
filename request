@@ -1,4 +1,4 @@
-DARLING=cristim/darling@ci-proof/xcode-corere
-SUB=src/external/cocotron=cristim/darling-cocotron@ci-proof/xcode-corere-in6
-BUILD=src/external/cocotron/CoreGraphics
-BUILD=src/external/cocotron/Onyx2D
+DARLING=cristim/darling@ci-proof/xcode-73a-stubs-3
+BUILD=src/private-frameworks/ktrace
+BUILD=src/private-frameworks/PhysicsKit
+BUILD=src/libtailspin
