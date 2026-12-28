@@ -1,3 +1,4 @@
-DARLING=cristim/darling@ci-proof/xcode-73a-swift
-SUB=src/external/swift=cristim/darling-swift@ci-proof/xcode-73a-swift
-BUILD=src/external/swift
+DARLING=cristim/darling@ci-proof/xcode-73a-cg
+SUB=src/external/cocotron=cristim/darling-cocotron@ci-proof/xcode-73a-cg
+BUILD=src/external/cocotron/CoreGraphics
+BUILD=src/frameworks/Accelerate
