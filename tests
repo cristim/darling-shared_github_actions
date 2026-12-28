@@ -1,2 +1,7 @@
-60 tests/src/coregraphics-private-fail-loud.c
-60 tests/src/vimage_vector_half.c
+90 tests/appstore-jetengine.sh
+120 tests/appstore-jetengine-swiftui.sh
+90 tests/appstore-jetui-layout.sh
+120 tests/appstore-jetui-views.sh
+90 tests/appstore-jetui-content.sh
+90 tests/appstore-uikit.sh
+60 tests/appstore-universalhid.sh
