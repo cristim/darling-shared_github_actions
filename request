@@ -1,6 +1,9 @@
 DISPLAY=1
-DARLING=cristim/darling@ci-proof/usernoted-1228
-SUB=src/external/foundation=cristim/darling-foundation@ci-proof/user-notification-1228
-BUILD=src/usernoted
-BUILD=src/external/foundation
-BUILD=src/frameworks/UserNotifications
+DARLING=cristim/darling@ci-proof/notes-frameworks-5t
+BUILD=src/private-frameworks/NotesSupport
+BUILD=src/private-frameworks/NotesAnalytics
+BUILD=src/private-frameworks/NotesHTML
+BUILD=src/private-frameworks/NotesShared
+BUILD=src/private-frameworks/NotesUI
+BUILD=src/private-frameworks/NotesEditor
+BUILD=src/private-frameworks/NotesSiriUI
