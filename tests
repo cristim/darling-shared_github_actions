@@ -1,1 +1,11 @@
-120 tests/widgetkit-guest.sh
+90 tests/comb_names.c
+60 tests/comb_pkpasses.m
+90 tests/src/small_private_frameworks.m
+120 tests/comb_smallswift.sh
+120 tests/comb_extension.sh
+120 tests/comb_undo.sh
+120 tests/comb_coredata.sh
+120 tests/comb_uttype.sh
+120 tests/comb_appstate.sh
+120 tests/comb_teadb.sh
+120 tests/comb_feedback.sh
