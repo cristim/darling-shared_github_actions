@@ -1,7 +1,3 @@
-90 tests/appstore-jetengine.sh
-120 tests/appstore-jetengine-swiftui.sh
-90 tests/appstore-jetui-layout.sh
-120 tests/appstore-jetui-views.sh
-90 tests/appstore-jetui-content.sh
-90 tests/appstore-uikit.sh
-60 tests/appstore-universalhid.sh
+120 tests/src/nsusernotification_delivery.m
+120 tests/src/nsusernotification_scheduled.m
+60 src/external/foundation/tests/nsusernotification-properties.m

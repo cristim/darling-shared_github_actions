@@ -1,9 +1,6 @@
 DISPLAY=1
-DARLING=cristim/darling@ci-proof/appstore-guest
-SUB=src/external/swift=cristim/darling-swift@ci-proof/appstore-nightly
-BUILD=src/external/swift
-BUILD=src/private-frameworks/JetEngine
-BUILD=src/private-frameworks/JetUI
-BUILD=src/private-frameworks/_JetEngine_SwiftUI
-BUILD=src/private-frameworks/UIKitCore
-BUILD=src/frameworks/UIKit
+DARLING=cristim/darling@ci-proof/usernoted-1228
+SUB=src/external/foundation=cristim/darling-foundation@ci-proof/user-notification-1228
+BUILD=src/usernoted
+BUILD=src/external/foundation
+BUILD=src/frameworks/UserNotifications
