@@ -1,1 +1,4 @@
-60 src/external/foundation/tests/home-directory-override.m
+120 tests/src/nsusernotification_delivery.m
+120 tests/src/nsusernotification_scheduled.m
+60 src/external/foundation/tests/nsusernotification-properties.m
+60 src/external/cocotron/tests/appkit-font-descriptor-matching.m

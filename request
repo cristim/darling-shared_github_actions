@@ -1,2 +1,9 @@
-SUB=src/external/foundation=cristim/darling-foundation@ci-proof/home-override
+DISPLAY=1
+DARLING=cristim/darling@ci-proof/usernoted-1228
+SUB=src/external/foundation=cristim/darling-foundation@ci-proof/user-notification-1228
+SUB=src/external/cocotron=cristim/darling-cocotron@ci-proof/font-descriptors-1228
+BUILD=src/external/cocotron/Onyx2D
+BUILD=src/external/cocotron/AppKit
+BUILD=src/usernoted
 BUILD=src/external/foundation
+BUILD=src/frameworks/UserNotifications
