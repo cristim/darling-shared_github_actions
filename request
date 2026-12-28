@@ -1,5 +1,2 @@
-DISPLAY=1
-DARLING=cristim/darling@ci-proof/fontbook-text-7
-SUB=src/external/cocotron=cristim/darling-cocotron@ci-proof/fontbook-text-7
-BUILD=src/private-frameworks/UIFoundation
-BUILD=src/external/cocotron/CoreText
+SUB=src/external/foundation=cristim/darling-foundation@ci-proof/home-override
+BUILD=src/external/foundation
