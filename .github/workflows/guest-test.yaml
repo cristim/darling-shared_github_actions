@@ -31,15 +31,15 @@ jobs:
       with:
         name: build
         path: build
-        run-id: 52049995704
+        run-id: 52196050089
         github-token: ${{ github.token }}
-    - run: rm -f build/display build/overlay*.tar; ls build; bash run.sh setup build
+    - run: rm -f build/display; ls build; bash run.sh setup build && tar -xf build/overlay.tar -C / --keep-directory-symlink --no-overwrite-dir
     - uses: actions/download-artifact@v4
       with:
         name: swiftdata-guest
         path: /work/art
         repository: cristim/darling
-        run-id: 52186176741
+        run-id: 52189821734
         github-token: ${{ github.token }}
     - run: bash sd.sh ${{ matrix.arch }}
       timeout-minutes: 20
