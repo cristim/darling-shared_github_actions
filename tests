@@ -1,2 +1,2 @@
-90 tests/appstore-gamecenterui.sh
-90 tests/appstore-gamecenterui-jet.sh
+60 tests/src/xcode_nl_names.m
+60 tests/src/xcode_modelcatalog_names.m
