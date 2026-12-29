@@ -1,4 +1,5 @@
-DARLING=cristim/darling@ci-proof/xcode-tipkit
-SUB=src/external/swift=cristim/darling-swift@ci-proof/xcode-tipkit
-SUB=src/external/cocotron=cristim/darling-cocotron@e2e829ffa8b6caab1c06a9d381146705518aac21
+DISPLAY=1
+DARLING=cristim/darling@ci-proof/bugs2-guest
+SUB=src/external/swift=cristim/darling-swift@fix/urlsession-bytes-cancel
 BUILD=src/external/swift
+BUILD=src/private-frameworks/UIKitCore
