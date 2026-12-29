@@ -1,3 +1,4 @@
-DARLING=cristim/darling@ci-proof/xcode-previewsui
-SUB=src/external/swift=cristim/darling-swift@ci-proof/xcode-previewsui
+DARLING=cristim/darling@ci-proof/xcode-tipkit
+SUB=src/external/swift=cristim/darling-swift@ci-proof/xcode-tipkit
+SUB=src/external/cocotron=cristim/darling-cocotron@e2e829ffa8b6caab1c06a9d381146705518aac21
 BUILD=src/external/swift
