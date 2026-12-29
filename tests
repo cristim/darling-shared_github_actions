@@ -1,6 +1,1 @@
-60 tests/src/notessupport.m
-60 tests/src/notesanalytics.m
-60 tests/src/noteshtml.m
-60 tests/src/notesshared.m
-60 tests/src/notesui.m
-60 tests/src/noteseditor.m
+60 tests/src/xcode_previewsui_names.m
