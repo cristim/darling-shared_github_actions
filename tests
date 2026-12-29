@@ -1,3 +1,6 @@
-60 tests/src/ktrace_placeholder.m
-60 tests/src/physicskit_placeholder.m
-60 tests/src/libtailspin_placeholder.c
+60 tests/src/notessupport.m
+60 tests/src/notesanalytics.m
+60 tests/src/noteshtml.m
+60 tests/src/notesshared.m
+60 tests/src/notesui.m
+60 tests/src/noteseditor.m
